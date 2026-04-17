@@ -543,13 +543,13 @@ h2 em { font-style: italic; color: var(--heat-br); }
     <h1>
       <span class="stack">
         <span>Systematic favorability mapping</span>
-        <span class="plus">Â·</span>
+        <span class="plus">·</span>
         <span>quantitative, reproducible, auditable</span>
       </span>
     </h1>
     <p class="hero-lede">
       A commercial-grade desktop application for <strong>geothermal exploration geoscientists</strong>. Ingest heterogeneous
-      evidence â€” heat-flow points, fault traces, lithology polygons, geochemistry, seismicity â€” score each into a common
+      evidence — heat-flow points, fault traces, lithology polygons, geochemistry, seismicity — score each into a common
       [0, 1] favorability scale, propagate with explicit spatial influence, and combine into a composite
       prospectivity surface with <strong>quantified uncertainty</strong>.
     </p>
@@ -712,7 +712,7 @@ h2 em { font-style: italic; color: var(--heat-br); }
   <div class="eyebrow"><span class="num">01</span> The Framework</div>
   <h2>A geothermal play exists where <em>three independent elements</em> coincide in space.</h2>
   <p class="section-lede">
-    Unlike petroleum systems â€” where buoyant hydrocarbons migrate through a chargeâ€“trapâ€“seal architecture â€” geothermal
+    Unlike petroleum systems — where buoyant hydrocarbons migrate through a charge–trap–seal architecture — geothermal
     systems are <strong>static coincidence problems</strong>. The question is not whether a fluid has accumulated;
     it is whether sufficient heat, open permeability, and circulating fluid occupy the same rock volume. The PFA application
     treats each element as an independent risk surface, scores it from geoscience evidence, and combines the three into
@@ -772,14 +772,14 @@ h2 em { font-style: italic; color: var(--heat-br); }
       </h3>
       <p style="font-size:15px;color:var(--text-dim);line-height:1.75;margin-bottom:18px">
         A critical implementation rule: favorability scoring is applied at the data point, then the <em>scored</em>
-        surface is interpolated. Reversing this order â€” interpolating raw data, then scoring â€” violates Jensen's
+        surface is interpolated. Reversing this order — interpolating raw data, then scoring — violates Jensen's
         inequality for any non-linear scoring function, and it smooths genuine anomalies into the background.
       </p>
       <p style="font-size:15px;color:var(--text-dim);line-height:1.75">
         Element confidence is tracked as a separate surface, propagated independently via
-        <strong style="color:var(--text);font-weight:500">kernel density estimation</strong> with Sheatherâ€“Jones
+        <strong style="color:var(--text);font-weight:500">kernel density estimation</strong> with Sheather–Jones
         bandwidth. Well-drilled regions show high confidence; frontier basins show low confidence. The composite
-        output carries both signals â€” never one without the other.
+        output carries both signals — never one without the other.
       </p>
     </div>
   </div>
@@ -804,7 +804,7 @@ h2 em { font-style: italic; color: var(--heat-br); }
       </div>
       <div class="element-tag">Element Â· I</div>
       <div class="element-title">Heat</div>
-      <div class="element-subtitle">thermal anomaly Â· magmatic / radiogenic / crustal</div>
+      <div class="element-subtitle">thermal anomaly · magmatic / radiogenic / crustal</div>
       <p class="element-body">
         Does anomalous heat reach the exploration depth? The PFA stack aggregates direct measurements (heat-flow wells,
         BHT, equilibrated temperature logs) with proxy evidence: Quaternary volcanism proximity, crustal thinning,
@@ -812,11 +812,11 @@ h2 em { font-style: italic; color: var(--heat-br); }
         and regional thermal gradient gridding.
       </p>
       <ul class="element-proxies">
-        <li><span>Heat flow Â· BHT corrected</span><span class="kind">points Â· raster</span></li>
-        <li><span>Quaternary volcanic proximity</span><span class="kind">polygon Â· KDE</span></li>
+        <li><span>Heat flow · BHT corrected</span><span class="kind">points · raster</span></li>
+        <li><span>Quaternary volcanic proximity</span><span class="kind">polygon · KDE</span></li>
         <li><span>Radiogenic heat production</span><span class="kind">lithology lookup</span></li>
         <li><span>Curie-point depth</span><span class="kind">magnetic inversion</span></li>
-        <li><span>Gradient from temperature logs</span><span class="kind">points Â· kriging</span></li>
+        <li><span>Gradient from temperature logs</span><span class="kind">points · kriging</span></li>
       </ul>
     </div>
 
@@ -849,11 +849,11 @@ h2 em { font-style: italic; color: var(--heat-br); }
         from the Structure Library, and layers in stress regime favorability and seismicity-derived strain.
       </p>
       <ul class="element-proxies">
-        <li><span>Fault density (KDE)</span><span class="kind">lines Â· raster</span></li>
+        <li><span>Fault density (KDE)</span><span class="kind">lines · raster</span></li>
         <li><span>Fault slip-tendency</span><span class="kind">stress inversion</span></li>
         <li><span>Fracture susceptibility</span><span class="kind">lithology lookup</span></li>
-        <li><span>Earthquake hypocenter density</span><span class="kind">points Â· KDE</span></li>
-        <li><span>Strain rate Â· geodetic</span><span class="kind">GPS / InSAR raster</span></li>
+        <li><span>Earthquake hypocenter density</span><span class="kind">points · KDE</span></li>
+        <li><span>Strain rate · geodetic</span><span class="kind">GPS / InSAR raster</span></li>
       </ul>
     </div>
 
@@ -867,7 +867,7 @@ h2 em { font-style: italic; color: var(--heat-br); }
           <circle cx="38" cy="44" r="2" fill="#fff" opacity=".4"/>
         </svg>
       </div>
-      <div class="element-tag">Element Â· III</div>
+      <div class="element-tag">Element · III</div>
       <div class="element-title">Fluid</div>
       <div class="element-subtitle">meteoric recharge Â· geochemical signal</div>
       <p class="element-body">
