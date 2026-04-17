@@ -202,9 +202,9 @@ h2 strong{font-weight:600;color:var(--accent)}
       <span class="sub">Import. Grid. Transform. Visualize.<br>Your data, your machine, your control.</span>
     </h1>
     <p class="hero-lede">
-      A native desktop GIS built for geoscientists who work with <strong>subsurface and surface data</strong> â€”
-      rasters, vectors, grids, points, polygons â€” and need precise control over coordinate reference systems,
-      raster algebra, contouring, hillshade, and 3D visualization. No cloud. No subscription. No compromise.
+      A native desktop GIS built for geoscientists who work with <strong>subsurface and surface data</strong> —
+      rasters, vectors, grids, points, polygons — and need precise control over coordinate reference systems,
+      raster algebra, contouring, hillshade, and 3D visualization. No cloud. No latency. No compromise.
     </p>
     <div class="hero-cta">
       <a href="#import" class="btn-primary">Explore features
@@ -349,7 +349,7 @@ h2 strong{font-weight:600;color:var(--accent)}
 <div class="strip">
   <div class="strip-item">
     <div class="strip-num">12<span class="unit">+</span></div>
-    <div class="strip-label">Import formats<br>vector Â· raster Â· tabular</div>
+    <div class="strip-label">Import formats<br>vector — raster — tabular</div>
   </div>
   <div class="strip-item">
     <div class="strip-num">35<span class="unit">+</span></div>
@@ -374,8 +374,8 @@ h2 strong{font-weight:600;color:var(--accent)}
   <div class="eyebrow"><span class="num">01</span> Data Import</div>
   <h2>Your data is in six different formats from three decades. <strong>Bring all of it.</strong></h2>
   <p class="section-lede">
-    Meridian reads what geoscientists actually produce: Shapefiles from state surveys, GeoTIFFs from satellite
-    compilations, ZMap+ grids from legacy geostatistics packages, CPS-3 surfaces, CSVs exported from spreadsheets.
+    Meridian GIS reads what geoscientists actually produce: Shapefiles from state surveys, GeoTIFFs from satellite
+    compilations, ZMap+ and CPS-3 grids from legacy geostatistics packages, CSVs exported from spreadsheets.
     Every import establishes a Coordinate Reference System, computes statistics, and registers the layer with
     full provenance in the project database.
   </p>
@@ -425,7 +425,7 @@ h2 strong{font-weight:600;color:var(--accent)}
   <div style="margin-top:40px;padding:24px 28px;background:var(--panel);border:1px solid var(--border-l);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center">
     <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);min-width:80px">ON IMPORT</div>
     <div style="font-size:14px;color:var(--text-dim);line-height:1.7">
-      Every layer is registered in the embedded H2+H2GIS project database with: CRS assignment (auto-detected from file metadata or user-specified), bounding box, descriptive statistics for numeric rasters, feature count for vectors, import timestamp, and source file path. <strong style="color:var(--text)">Provenance is not optional â€” it is structural.</strong>
+      Every layer is registered in the embedded H2+H2GIS project database with: CRS assignment (auto-detected from file metadata or user-specified), bounding box, descriptive statistics for numeric rasters, feature count for vectors, import timestamp, and source file path. <strong style="color:var(--text)">Provenance is not optional — it is structural.</strong>
     </div>
   </div>
 </section>
@@ -436,7 +436,7 @@ h2 strong{font-weight:600;color:var(--accent)}
   <h2>35+ grid operations. Non-destructive. <strong>Preview before you commit.</strong></h2>
   <p class="section-lede">
     The Raster Edit Studio is a dockable toolbox organized into seven operation categories. Every operation produces
-    a <strong>new layer</strong> â€” the input is never modified. Live preview updates the map in real time as you adjust
+    a <strong>new layer</strong> — the input is never modified. Live preview updates the map in real time as you adjust
     parameters. A Chain button lets you pipe one output directly into the next operation without re-selecting.
     Full provenance chain recorded: what grid, what operation, what parameters, when.
   </p>
@@ -497,15 +497,15 @@ h2 strong{font-weight:600;color:var(--accent)}
     <div class="studio-card">
       <div class="studio-card-title">Classify &amp; Combine</div>
       <ul class="studio-ops">
-        <li><span class="op-name">Binary threshold</span><span class="op-desc">Above/below â†’ 1/0</span></li>
-        <li><span class="op-name">Multi-class reclassify</span><span class="op-desc">N breakpoints â†’ N+1 classes</span></li>
+        <li><span class="op-name">Binary threshold</span><span class="op-desc">Above/below — 1/0</span></li>
+        <li><span class="op-name">Multi-class reclassify</span><span class="op-desc">N breakpoints — N+1 classes</span></li>
         <li><span class="op-name">Percentile classification</span><span class="op-desc">Quartile / decile / custom</span></li>
-        <li><span class="op-name">CDF transform</span><span class="op-desc">Continuous â†’ cumulative [0, 1]</span></li>
-        <li><span class="op-name">Grid arithmetic</span><span class="op-desc">A + B, A âˆ’ B, A Ã— B, A Ã· B</span></li>
+        <li><span class="op-name">CDF transform</span><span class="op-desc">Continuous — cumulative [0, 1]</span></li>
+        <li><span class="op-name">Grid arithmetic</span><span class="op-desc">A + B, A — B, A × B, A ÷ B</span></li>
         <li><span class="op-name">Multi-grid min/max/mean</span><span class="op-desc">Cell-wise across N inputs</span></li>
-        <li><span class="op-name">Scalar operations</span><span class="op-desc">Grid Â± Ã— Ã· constant</span></li>
-        <li><span class="op-name">Weighted sum</span><span class="op-desc">Î£(wáµ¢ Ã— Gáµ¢) with weight sliders</span></li>
-        <li><span class="op-name">Geometric mean</span><span class="op-desc">âˆ Gáµ¢<sup>wáµ¢</sup></span></li>
+        <li><span class="op-name">Scalar operations</span><span class="op-desc">Grid ± × ÷ constant</span></li>
+        <li><span class="op-name">Weighted sum</span><span class="op-desc">Σ(wᵢ × Gᵢ) with weight sliders</span></li>
+        <li><span class="op-name">Geometric mean</span><span class="op-desc">∏ Gᵢ<sup>wᵢ</sup></span></li>
       </ul>
     </div>
     <div class="studio-card">
@@ -525,11 +525,11 @@ h2 strong{font-weight:600;color:var(--accent)}
     <div class="studio-card">
       <div class="studio-card-title">Geometry</div>
       <ul class="studio-ops">
-        <li><span class="op-name">Clip to polygon</span><span class="op-desc">Mask outside â†’ NODATA</span></li>
-        <li><span class="op-name">Inverse clip</span><span class="op-desc">Mask inside â†’ NODATA</span></li>
+        <li><span class="op-name">Clip to polygon</span><span class="op-desc">Mask outside — NODATA</span></li>
+        <li><span class="op-name">Inverse clip</span><span class="op-desc">Mask inside — NODATA</span></li>
         <li><span class="op-name">Mask by grid</span><span class="op-desc">Copy NODATA pattern from mask</span></li>
         <li><span class="op-name">Resample to match</span><span class="op-desc">Align to reference grid geometry</span></li>
-        <li><span class="op-name">Subdivide / Refine</span><span class="op-desc">Increase resolution 2Ã—â€“4Ã—</span></li>
+        <li><span class="op-name">Subdivide / Refine</span><span class="op-desc">Increase resolution 2×–4×</span></li>
         <li><span class="op-name">Coarsen / Decimate</span><span class="op-desc">Reduce with aggregation</span></li>
         <li><span class="op-name">Mosaic / Merge</span><span class="op-desc">Stitch adjacent grids, blend overlap</span></li>
       </ul>
@@ -538,13 +538,13 @@ h2 strong{font-weight:600;color:var(--accent)}
       <div class="studio-card-title">Analyze</div>
       <ul class="studio-ops">
         <li><span class="op-name">Slope</span><span class="op-desc">1st derivative magnitude (Â°/ratio)</span></li>
-        <li><span class="op-name">Aspect</span><span class="op-desc">Downhill compass bearing (0â€“360Â°)</span></li>
+        <li><span class="op-name">Aspect</span><span class="op-desc">Downhill compass bearing (0°-360°)</span></li>
         <li><span class="op-name">Curvature</span><span class="op-desc">2nd derivative: profile + plan</span></li>
         <li><span class="op-name">Hillshade</span><span class="op-desc">Illumination relief: azimuth + altitude</span></li>
         <li><span class="op-name">Contour generation</span><span class="op-desc">Isolines as vector layer</span></li>
         <li><span class="op-name">Distance to data</span><span class="op-desc">Euclidean distance from non-null</span></li>
         <li><span class="op-name">Volume / Area</span><span class="op-desc">Above/below datum computation</span></li>
-        <li><span class="op-name">Difference grid</span><span class="op-desc">A âˆ’ B cell-by-cell</span></li>
+        <li><span class="op-name">Difference grid</span><span class="op-desc">A − B cell-by-cell</span></li>
         <li><span class="op-name">Cross-plot</span><span class="op-desc">Grid-vs-grid spatial correlation</span></li>
       </ul>
     </div>
@@ -565,7 +565,7 @@ h2 strong{font-weight:600;color:var(--accent)}
     </div>
     <div style="font-size:13px;color:var(--text-dim);line-height:1.7">
       <strong style="color:var(--text)">Non-destructive by default.</strong> Every operation creates a new layer. NODATA propagates
-      safely through arithmetic â€” any cell touching NODATA produces NODATA unless you explicitly handle it with
+      safely through arithmetic — any cell touching NODATA produces NODATA unless you explicitly handle it with
       <code style="font-family:var(--mono);color:var(--accent);font-size:12px;background:var(--header);padding:1px 4px">COALESCE()</code> or
       <code style="font-family:var(--mono);color:var(--accent);font-size:12px;background:var(--header);padding:1px 4px">ISNULL()</code>.
       Diagnostic warnings fire when operations look suspect (smoothing an already-smoothed grid, dividing by a near-zero surface).
@@ -768,7 +768,7 @@ h2 strong{font-weight:600;color:var(--accent)}
       <div class="viz-info">
         <div class="viz-tag">raster display</div>
         <div class="viz-title">Color Ramps &amp; Stretch</div>
-        <p class="viz-desc">10 named colormaps including viridis (default, color-blind safe), plasma, magma, inferno, cividis, terrain, grayscale. Flip/reverse toggle. 4 stretch methods: percentile clip (P2â€“P98), min-max, Â±2Ïƒ, histogram equalize.</p>
+        <p class="viz-desc">10 named colormaps including viridis (default, color-blind safe), plasma, magma, inferno, cividis, terrain, grayscale. Flip/reverse toggle. 4 stretch methods: percentile clip (P2-P98), min-max, ±2σ, histogram equalize.</p>
       </div>
     </div>
 
@@ -809,7 +809,7 @@ h2 strong{font-weight:600;color:var(--accent)}
   <p class="section-lede">
     Every imported vector layer receives display properties from the <strong>Layer Display Defaults</strong> system.
     Point layers cycle through an 8-color palette so successive imports are visually distinct without manual intervention.
-    Every property â€” shape, size, fill, stroke, opacity, dash â€” is per-layer overridable in the Layer Properties dialog.
+    Every property — shape, size, fill, stroke, opacity, dash — is per-layer overridable in the Layer Properties dialog.
     All color selection uses the Standard Color Chooser with Favorites, Crayola, Web Colors, and Custom tabs.
   </p>
 
@@ -821,7 +821,7 @@ h2 strong{font-weight:600;color:var(--accent)}
           <div class="styling-label">Raster</div>
           <div class="styling-value">
             <div class="ramp-bar" style="background:linear-gradient(to right,#440154,#3b528b,#21918c,#5ec962,#fde725);margin-bottom:6px"></div>
-            Viridis Â· Percentile clip (P2â€“P98) Â· Opacity 1.0 Â· Hillshade off Â· Flip ramp toggle
+            Viridis · Percentile clip (P2—P98) · Opacity 1.0 · Hillshade off · Flip ramp toggle
           </div>
         </div>
         <div class="styling-row">
@@ -834,7 +834,7 @@ h2 strong{font-weight:600;color:var(--accent)}
               <div class="symbol-chip"><svg width="12" height="12"><polygon points="6,1.5 10.5,6 6,10.5 1.5,6" fill="#5aaa7a" stroke="#fff" stroke-width=".6"/></svg></div>
               <div class="symbol-chip"><svg width="12" height="12"><polygon points="6,1 9,4 12,4 10,7 11,11 6,9 1,11 2,7 0,4 3,4" fill="#9a6aaa" stroke="#fff" stroke-width=".5"/></svg></div>
             </div>
-            12 shapes (circle, square, triangle, diamond, pentagon, hexagon, cross+, crossÃ—, star-5, star-6, arrow, inv-triangle) Â· 2â€“20px size Â· 8-color cycling palette Â· per-layer override
+            12 shapes (circle, square, triangle, diamond, pentagon, hexagon, cross+, cross×, star-5, star-6, arrow, inv-triangle) · 2–20px size · 8-color cycling palette · per-layer override
           </div>
         </div>
         <div class="styling-row">
@@ -846,13 +846,13 @@ h2 strong{font-weight:600;color:var(--accent)}
               <svg width="50" height="12"><line x1="0" y1="6" x2="50" y2="6" stroke="#8a8aaa" stroke-width="2" stroke-dasharray="2,3"/></svg>
               <svg width="50" height="12"><line x1="0" y1="6" x2="50" y2="6" stroke="#8a8aaa" stroke-width="2" stroke-dasharray="8,3,2,3"/></svg>
             </div>
-            4 dash patterns (solid, dashed, dotted, dash-dot) Â· 0.5â€“6px width Â· 8-color cycling palette
+            4 dash patterns (solid, dashed, dotted, dash-dot) · 0.5–6px width · 8-color cycling palette
           </div>
         </div>
         <div class="styling-row">
           <div class="styling-label">Polygons</div>
           <div class="styling-value">
-            Fill + stroke with independent opacity Â· 8-color cycling palette Â· overlap preview in defaults dialog
+            Fill + stroke with independent opacity · 8-color cycling palette · overlap preview in defaults dialog
           </div>
         </div>
       </div>
@@ -869,7 +869,7 @@ h2 strong{font-weight:600;color:var(--accent)}
         </div>
         <div style="padding:14px 18px;background:var(--panel);border:1px solid var(--border-l)">
           <div style="font-family:var(--mono);font-size:11px;color:var(--cyan);margin-bottom:6px">Crayola</div>
-          <div style="font-size:13px;color:var(--text-dim);line-height:1.5">96 named, visually distinct swatches. Fast selection when exact color doesn't matter â€” just "give me a blue."</div>
+          <div style="font-size:13px;color:var(--text-dim);line-height:1.5">96 named, visually distinct swatches. Fast selection when exact color doesn't matter — just "give me a blue."</div>
         </div>
         <div style="padding:14px 18px;background:var(--panel);border:1px solid var(--border-l)">
           <div style="font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:6px">Web Colors</div>
@@ -890,7 +890,7 @@ h2 strong{font-weight:600;color:var(--accent)}
   <h2>When the built-in operations aren't enough: <strong>write your own grid algebra.</strong></h2>
   <p class="section-lede">
     Free-form algebraic expressions with named grid references, conditional logic, and NODATA-safe functions.
-    Reference any raster by <code style="font-family:var(--mono);color:var(--accent);background:var(--header);padding:1px 5px;font-size:14px">[Grid Name]</code> â€” the
+    Reference any raster by <code style="font-family:var(--mono);color:var(--accent);background:var(--header);padding:1px 5px;font-size:14px">[Grid Name]</code> — the
     expression evaluates cell-by-cell across aligned grids. Validate before executing. Full operator and function library.
   </p>
 
@@ -912,7 +912,7 @@ h2 strong{font-weight:600;color:var(--accent)}
         )
       </div>
       <div style="margin-top:16px;padding:16px 18px;background:rgba(107,170,220,.06);border-left:2px solid var(--accent);font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--text-dim)">
-        <strong style="color:var(--accent)">NODATA safety</strong> â€” Any arithmetic involving a NODATA cell produces NODATA
+        <strong style="color:var(--accent)">NODATA safety</strong> — Any arithmetic involving a NODATA cell produces NODATA
         unless explicitly handled with <code style="color:var(--cyan)">ISNULL()</code> or <code style="color:var(--cyan)">COALESCE()</code>.
         Silently substituting zero for NODATA is a common source of erroneous results.
       </div>
@@ -920,20 +920,20 @@ h2 strong{font-weight:600;color:var(--accent)}
     <div>
       <div style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px">Function Reference</div>
       <ul class="expr-fn-list">
-        <li><span class="expr-fn-name">IF(cond, then, else)</span><span class="expr-fn-desc">Conditional: returns <em>then</em> if cond â‰  0, <em>else</em> otherwise</span></li>
+        <li><span class="expr-fn-name">IF(cond, then, else)</span><span class="expr-fn-desc">Conditional: returns <em>then</em> if cond ≠ 0, <em>else</em> otherwise</span></li>
         <li><span class="expr-fn-name">ISNULL(x)</span><span class="expr-fn-desc">Returns 1 if x is NODATA, 0 otherwise</span></li>
-        <li><span class="expr-fn-name">COALESCE(a, b, â€¦)</span><span class="expr-fn-desc">First non-NODATA value in the list</span></li>
+        <li><span class="expr-fn-name">COALESCE(a, b, …)</span><span class="expr-fn-desc">First non-NODATA value in the list</span></li>
         <li><span class="expr-fn-name">CLAMP(x, lo, hi)</span><span class="expr-fn-desc">Restrict x to [lo, hi] range</span></li>
-        <li><span class="expr-fn-name">MIN(a, b, â€¦)</span><span class="expr-fn-desc">Element-wise minimum across grids</span></li>
-        <li><span class="expr-fn-name">MAX(a, b, â€¦)</span><span class="expr-fn-desc">Element-wise maximum across grids</span></li>
+        <li><span class="expr-fn-name">MIN(a, b, …)</span><span class="expr-fn-desc">Element-wise minimum across grids</span></li>
+        <li><span class="expr-fn-name">MAX(a, b, …)</span><span class="expr-fn-desc">Element-wise maximum across grids</span></li>
         <li><span class="expr-fn-name">ABS / SQRT / LOG</span><span class="expr-fn-desc">Absolute value, square root, natural log</span></li>
         <li><span class="expr-fn-name">POW(x, n)</span><span class="expr-fn-desc">x raised to the power n</span></li>
         <li><span class="expr-fn-name">LOG10(x)</span><span class="expr-fn-desc">Base-10 logarithm</span></li>
-        <li><span class="expr-fn-name">EXP(x)</span><span class="expr-fn-desc">Exponential: eË£</span></li>
+        <li><span class="expr-fn-name">EXP(x)</span><span class="expr-fn-desc">Exponential: eˣ</span></li>
       </ul>
       <div style="margin-top:20px;font-size:13px;color:var(--text-dim);line-height:1.7">
-        <strong style="color:var(--text)">Operators:</strong> <code style="font-family:var(--mono);color:var(--accent)">+ âˆ’ Ã— / ^</code> arithmetic,
-        <code style="font-family:var(--mono);color:var(--accent)">&gt; &lt; &gt;= &lt;= == !=</code> comparison (â†’ 1/0),
+        <strong style="color:var(--text)">Operators:</strong> <code style="font-family:var(--mono);color:var(--accent)">+ − × / ^</code> arithmetic,
+        <code style="font-family:var(--mono);color:var(--accent)">&gt; &lt; &gt;= &lt;= == !=</code> comparison (→ 1/0),
         <code style="font-family:var(--mono);color:var(--accent)">AND OR NOT</code> logical.
       </div>
     </div>
@@ -946,15 +946,15 @@ h2 strong{font-weight:600;color:var(--accent)}
   <h2>Native. Offline. <strong>Single-file projects.</strong></h2>
 
   <div class="specs-wrap">
-    <div class="specs-row"><div class="specs-label">Platform</div><div class="specs-value"><strong>Java 21 Â· JavaFX 25</strong> Â· Native desktop: Windows, macOS, Linux. Single-file installer or portable zip. No browser, no cloud, no telemetry.</div></div>
-    <div class="specs-row"><div class="specs-label">Spatial Engine</div><div class="specs-value"><strong>GeoTools 34.2</strong> Â· GridCoverage2D raster model Â· StreamingRenderer Â· SLD-based styling Â· on-the-fly reprojection via <strong>MathTransform</strong>.</div></div>
-    <div class="specs-row"><div class="specs-label">Database</div><div class="specs-value"><strong>H2 2.x + H2GIS</strong> embedded Â· single-file <code style="color:var(--accent)">.meridian</code> project Â· pure Java, zero external install. Layer registry, vector features, statistics, provenance, and display styles all stored transactionally. Raster tiles on filesystem, indexed by the database.</div></div>
-    <div class="specs-row"><div class="specs-label">CRS Support</div><div class="specs-value"><strong>6,000+ EPSG codes</strong> Â· geographic and projected CRS Â· user-defined CRS via WKT2 Â· gridded datum transforms (NTv2) Â· per-layer CRS Â· automatic reprojection warnings when layers have mismatched systems.</div></div>
-    <div class="specs-row"><div class="specs-label">Import</div><div class="specs-value"><strong>Vector:</strong> Shapefile, GeoJSON, KML Â· <strong>Raster:</strong> GeoTIFF, BigTIFF, ZMap+, CPS-3, ESRI ASCII, Surfer 6/7 Â· <strong>Tabular:</strong> CSV, TSV, Excel (.xlsx)</div></div>
-    <div class="specs-row"><div class="specs-label">Export</div><div class="specs-value"><strong>Raster:</strong> GeoTIFF (Cloud-Optimized), ZMap+ Â· <strong>Vector:</strong> Shapefile, GeoJSON Â· <strong>Map:</strong> PNG, PDF composition Â· <strong>Contours:</strong> Shapefile, GeoJSON (vector isolines with Z-attribute)</div></div>
+    <div class="specs-row"><div class="specs-label">Platform</div><div class="specs-value">Native desktop: Windows, macOS, Linux. Single-file installer or portable zip. No browser, no cloud, no telemetry.</div></div>
+    <div class="specs-row"><div class="specs-label">Spatial Engine</div><div class="specs-value">GridCoverage2D raster model · StreamingRenderer · SLD-based styling · on-the-fly reprojection via <strong>MathTransform</strong>.</div></div>
+    <div class="specs-row"><div class="specs-label">Database</div><div class="specs-value"><strong>H2 2.x + H2GIS</strong> embedded · single-file <code style="color:var(--accent)">.meridian</code> project · pure Java, zero external install. Layer registry, vector features, statistics, provenance, and display styles all stored transactionally. Raster tiles on filesystem, indexed by the database.</div></div>
+    <div class="specs-row"><div class="specs-label">CRS Support</div><div class="specs-value"><strong>6,000+ EPSG codes</strong> · geographic and projected CRS · user-defined CRS via WKT2 · gridded datum transforms (NTv2) · per-layer CRS · automatic reprojection warnings when layers have mismatched systems.</div></div>
+    <div class="specs-row"><div class="specs-label">Import</div><div class="specs-value"><strong>Vector:</strong> Shapefile, GeoJSON, KML · <strong>Raster:</strong> GeoTIFF, BigTIFF, ZMap+, CPS-3, ESRI ASCII, Surfer 6/7 · <strong>Tabular:</strong> CSV, TSV, Excel (.xlsx)</div></div>
+    <div class="specs-row"><div class="specs-label">Export</div><div class="specs-value"><strong>Raster:</strong> GeoTIFF (Cloud-Optimized), ZMap+ · <strong>Vector:</strong> Shapefile, GeoJSON · <strong>Map:</strong> PNG, PDF composition · <strong>Contours:</strong> Shapefile, GeoJSON (vector isolines with Z-attribute)</div></div>
     <div class="specs-row"><div class="specs-label">Raster Studio</div><div class="specs-value">35+ operations across 7 tabs: Classify, Combine, Smooth, Transform, Geometry, Analyze, Expression. Non-destructive. Live preview. Chain button. Full provenance chain. Diagnostic warnings.</div></div>
-    <div class="specs-row"><div class="specs-label">Visualization</div><div class="specs-value">Hillshade Â· isocontouring Â· slope/aspect/curvature Â· 3D perspective Â· 10 named colormaps Â· 4 stretch methods Â· 12 point symbols Â· 4 dash patterns Â· 8-color cycling palette.</div></div>
-    <div class="specs-row"><div class="specs-label">Performance</div><div class="specs-value">Tiled raster I/O for gigapixel coverages. Concurrent rendering. Layer tree queries &lt; 50 ms. Viewport intersection via H2GIS ST_Intersects. Target: &lt; 500 ms redraw on parameter change for a 2000Ã—2000 grid.</div></div>
+    <div class="specs-row"><div class="specs-label">Visualization</div><div class="specs-value">Hillshade · isocontouring · slope/aspect/curvature · 3D perspective · 10 named colormaps · 4 stretch methods · 12 point symbols · 4 dash patterns · 8-color cycling palette.</div></div>
+    <div class="specs-row"><div class="specs-label">Performance</div><div class="specs-value">Tiled raster I/O for gigapixel coverages. Concurrent rendering. Layer tree queries &lt; 50 ms. Viewport intersection via H2GIS ST_Intersects. Target: &lt; 500 ms redraw on parameter change for a 2000×2000 grid.</div></div>
     <div class="specs-row"><div class="specs-label">Accessibility</div><div class="specs-value">WCAG 2.1 AA contrast throughout. Viridis default ramp (color-blind safe). State communicated by text, not color alone. Full keyboard navigation. IBM Plex Sans / Mono font system.</div></div>
   </div>
 </section>
@@ -964,8 +964,7 @@ h2 strong{font-weight:600;color:var(--accent)}
   <div class="eyebrow" style="justify-content:center;display:flex"><span class="num">07</span> Get Started</div>
   <h2>A GIS that respects <strong>your data and your machine</strong>.</h2>
   <p class="section-lede">
-    Meridian is a standalone product. Optional domain modules â€” petroleum, geothermal, carbon capture, mining â€”
-    extend the platform with specialized scoring, library, and combination workflows. Start with the base.
+    Meridian GIS is a standalone product with optional domain modules. Start with the base.
     Add domains when you need them.
   </p>
   <div class="cta-row">
@@ -974,7 +973,7 @@ h2 strong{font-weight:600;color:var(--accent)}
     </a>
     <a href="#" class="btn-secondary">View documentation</a>
   </div>
-  <div class="cta-note">Windows Â· macOS Â· Linux Â· Java 21 runtime bundled</div>
+  <div class="cta-note">Windows · macOS · Linux · Java 25 runtime bundled</div>
 </section>
 
 <!-- â•â•â•â•â•â•â• FOOTER â•â•â•â•â•â•â• -->
@@ -1014,7 +1013,7 @@ h2 strong{font-weight:600;color:var(--accent)}
     </ul>
   </div>
   <div class="foot-copy">
-    <div>Â© 2026 Meridian Geoscience Ltd</div>
+    <div>© 2026 Meridian Geoscience Ltd</div>
     <div>v1.0</div>
   </div>
 </footer>
