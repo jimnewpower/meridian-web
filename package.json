@@ -1,0 +1,16 @@
+{
+  "name": "meridian-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Heroku-ready web application for the Meridian geothermal landing page.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node src/server/index.js",
+    "dev": "node --watch src/server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

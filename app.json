@@ -1,0 +1,17 @@
+{
+  "name": "meridian-web",
+  "description": "Meridian geothermal landing page deployed as a static Express app on Heroku.",
+  "repository": "https://example.com/meridian-web",
+  "keywords": [
+    "node",
+    "express",
+    "heroku",
+    "geothermal"
+  ],
+  "env": {
+    "NODE_ENV": {
+      "description": "Runtime environment for the web server.",
+      "value": "production"
+    }
+  }
+}
