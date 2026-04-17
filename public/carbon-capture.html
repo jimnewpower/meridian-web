@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon Capture &amp; Storage Suitability — PFA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,200;0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #0a1420;
+  --bg-deep:    #050a12;
+  --panel:      #0f1c2a;
+  --section:    #1a2a3a;
+  --header:     #0c1824;
+  --border:     #2a3a4a;
+  --border-l:   #1a2a3a;
+  --accent:     #5a8ab5;
+  --accent-dim: #2e5578;
+  --accent-br:  #7ab0d8;
+  --text:       #c8d4e0;
+  --text-dim:   #8aa0b4;
+  --text-faint: #4a6a8a;
+  --text-muted: #5a7a9a;
+  --green:      #5BA855;
+  --amber:      #C97B1A;
+  --red:        #D4553A;
+  /* CCS element triad */
+  --inject:     #5a9dd4;
+  --inject-br:  #8ac0f0;
+  --inject-deep:#1c3a5a;
+  --contain:    #8a7aaa;
+  --contain-br: #b0a0d0;
+  --contain-deep:#3a2e5a;
+  --capacity:   #4ecdc4;
+  --capacity-br:#7eeee6;
+  --capacity-deep:#1a4a46;
+  /* domain accent */
+  --ccs:        #4ecdc4;
+  --ccs-br:     #7eeee6;
+  /* viridis stops */
+  --viridis-0:  #440154;
+  --viridis-25: #3b528b;
+  --viridis-50: #21918c;
+  --viridis-75: #5ec962;
+  --viridis-100:#fde725;
+  --sans: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+  --serif:'IBM Plex Serif', Georgia, serif;
+  --mono: 'IBM Plex Mono', 'Consolas', 'Menlo', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--ccs); color: var(--bg); }
+
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(78,205,196,.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(78,205,196,.02) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 1;
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle at 25% 40%, rgba(90,157,212,.05) 0%, transparent 40%),
+                    radial-gradient(circle at 75% 60%, rgba(138,122,170,.04) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ───── nav ───── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(10,20,32,.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-l);
+  z-index: 100;
+  padding: 14px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  letter-spacing: .08em; color: var(--text);
+}
+.logo .mark { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
+.logo .mark svg { width: 20px; height: 20px; }
+.logo .sep { color: var(--text-faint); }
+.logo .domain { color: var(--ccs-br); font-weight: 400; }
+nav ul { display: flex; gap: 32px; list-style: none; font-size: 12px; font-family: var(--mono); letter-spacing: .05em; }
+nav ul a { color: var(--text-dim); text-decoration: none; transition: color .15s; }
+nav ul a:hover { color: var(--text); }
+.nav-cta {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--bg);
+  background: var(--ccs-br); padding: 8px 16px; border: none; cursor: pointer;
+  text-transform: uppercase; transition: background .15s;
+}
+.nav-cta:hover { background: var(--ccs); color: var(--text); }
+
+/* ───── hero ───── */
+.hero {
+  position: relative; min-height: 100vh; padding: 160px 48px 80px;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;
+  z-index: 2; overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; right: -200px; top: 50%;
+  width: 800px; height: 800px; transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(78,205,196,.12) 0%, rgba(78,205,196,.02) 40%, transparent 70%);
+  pointer-events: none; z-index: -1; filter: blur(20px);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ccs-br); margin-bottom: 40px;
+  padding: 6px 12px; border: 1px solid rgba(78,205,196,.3);
+  background: rgba(78,205,196,.05); width: fit-content;
+}
+.hero-tag::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ccs-br); box-shadow: 0 0 10px var(--ccs-br);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+h1 {
+  font-family: var(--serif); font-weight: 200;
+  font-size: clamp(44px,5.6vw,80px); line-height: 1.02;
+  letter-spacing: -.02em; margin-bottom: 32px; color: var(--text);
+}
+h1 em { font-style: italic; font-weight: 300; color: var(--ccs-br); }
+h1 .stack {
+  display: block; font-family: var(--sans); font-size: .42em; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .16em; color: var(--text-dim); margin-top: 20px;
+}
+h1 .stack span { display: inline-block; margin-right: 18px; }
+h1 .stack .plus { color: var(--text-faint); margin: 0 4px; }
+.hero-lede { font-size: 17px; color: var(--text-dim); max-width: 560px; margin-bottom: 40px; line-height: 1.65; }
+.hero-lede strong { color: var(--text); font-weight: 500; }
+.hero-cta { display: flex; gap: 16px; align-items: center; }
+.btn-primary, .btn-secondary {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .12em;
+  text-transform: uppercase; padding: 14px 24px; border: none; cursor: pointer;
+  transition: all .2s; text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-primary { background: var(--ccs-br); color: var(--bg); }
+.btn-primary:hover { background: #fff; }
+.btn-secondary { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+.btn-secondary:hover { color: var(--text); border-color: var(--accent); }
+.hero-viz { position: relative; width: 100%; }
+.hero-viz svg { width: 100%; height: auto; display: block; }
+.hero-meta {
+  display: flex; justify-content: space-between; margin-top: 16px;
+  font-family: var(--mono); font-size: 10px; color: var(--text-faint);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* ───── stats strip ───── */
+.strip {
+  position: relative; z-index: 2; padding: 40px 48px;
+  border-top: 1px solid var(--border-l); border-bottom: 1px solid var(--border-l);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px;
+  background: rgba(10,20,32,.5);
+}
+.strip-item { border-left: 2px solid var(--inject); padding-left: 20px; }
+.strip-item:nth-child(2) { border-color: var(--contain); }
+.strip-item:nth-child(3) { border-color: var(--capacity); }
+.strip-item:nth-child(4) { border-color: var(--accent); }
+.strip-num {
+  font-family: var(--serif); font-weight: 300; font-size: 46px; line-height: 1; color: var(--text);
+  display: flex; align-items: baseline; gap: 6px;
+}
+.strip-num .unit { font-family: var(--mono); font-size: 13px; color: var(--text-dim); font-weight: 400; }
+.strip-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); margin-top: 10px; }
+
+/* ───── sections ───── */
+section { position: relative; z-index: 2; padding: 120px 48px; max-width: 1440px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ccs-br); margin-bottom: 20px; display: inline-flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: "§"; color: var(--text-faint); }
+.eyebrow .num { color: var(--text-faint); font-weight: 300; }
+h2 {
+  font-family: var(--serif); font-weight: 300; font-size: clamp(32px,3.8vw,52px);
+  line-height: 1.1; letter-spacing: -.01em; margin-bottom: 32px; max-width: 900px;
+}
+h2 em { font-style: italic; color: var(--ccs-br); }
+h3 { font-family: var(--sans); font-weight: 500; font-size: 16px; letter-spacing: .02em; margin-bottom: 12px; color: var(--text); }
+.section-lede { font-size: 17px; color: var(--text-dim); max-width: 760px; line-height: 1.7; margin-bottom: 60px; }
+.section-lede strong { color: var(--text); font-weight: 500; }
+
+/* ───── three-element section ───── */
+.elements-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 80px; align-items: center; }
+.coincidence-viz { width: 100%; }
+.coincidence-viz svg { width: 100%; height: auto; }
+.elements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-l); border: 1px solid var(--border-l); }
+.element-card { background: var(--panel); padding: 36px 32px; position: relative; }
+.element-card.inject   { border-top: 3px solid var(--inject); }
+.element-card.contain  { border-top: 3px solid var(--contain); }
+.element-card.capacity { border-top: 3px solid var(--capacity); }
+.element-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 8px; }
+.element-title { font-family: var(--serif); font-weight: 300; font-size: 34px; letter-spacing: -.01em; margin-bottom: 6px; }
+.element-card.inject  .element-title { color: var(--inject-br); }
+.element-card.contain  .element-title { color: var(--contain-br); }
+.element-card.capacity .element-title { color: var(--capacity-br); }
+.element-subtitle { font-family: var(--sans); font-size: 12px; color: var(--text-faint); margin-bottom: 24px; font-style: italic; }
+.element-icon { margin-bottom: 18px; }
+.element-icon svg { width: 80px; height: 80px; }
+.element-body { font-size: 14px; color: var(--text-dim); line-height: 1.65; margin-bottom: 24px; }
+.element-proxies { list-style: none; border-top: 1px solid var(--border-l); padding-top: 20px; }
+.element-proxies li { display: grid; grid-template-columns: 1fr auto; padding: 7px 0; font-size: 12px; font-family: var(--mono); color: var(--text-dim); border-bottom: 1px solid var(--border-l); }
+.element-proxies li:last-child { border-bottom: none; }
+.element-proxies .kind { color: var(--text-faint); font-size: 10px; letter-spacing: .06em; }
+
+/* ───── evidence grid ───── */
+.evidence-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.evidence-card { background: var(--panel); border: 1px solid var(--border-l); padding: 0; transition: border-color .2s; display: flex; flex-direction: column; }
+.evidence-card:hover { border-color: var(--accent-dim); }
+.evidence-viz { height: 180px; border-bottom: 1px solid var(--border-l); position: relative; overflow: hidden; }
+.evidence-viz svg { width: 100%; height: 100%; display: block; }
+.evidence-meta { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }
+.evidence-kind { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px; }
+.evidence-name { font-family: var(--sans); font-weight: 500; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+.evidence-desc { font-size: 12px; color: var(--text-dim); line-height: 1.55; flex: 1; }
+.evidence-format { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-l); display: flex; gap: 8px; flex-wrap: wrap; }
+.format-chip { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); background: var(--header); padding: 3px 7px; border: 1px solid var(--border-l); }
+
+/* ───── pipeline section ───── */
+.pipeline-section { background: linear-gradient(180deg, transparent 0%, rgba(15,28,42,.5) 50%, transparent 100%); }
+.pipeline-diagram { margin-top: 20px; padding: 40px; background: var(--panel); border: 1px solid var(--border-l); overflow-x: auto; }
+.pipeline-diagram svg { width: 100%; height: auto; min-width: 900px; }
+.pipeline-detail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 60px; }
+.pipeline-step { padding: 28px; background: var(--panel); border: 1px solid var(--border-l); border-top: 2px solid var(--inject-br); }
+.pipeline-step:nth-child(2) { border-top-color: var(--contain-br); }
+.pipeline-step:nth-child(3) { border-top-color: var(--capacity-br); }
+.pipeline-num { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--text-faint); margin-bottom: 8px; }
+.pipeline-title { font-family: var(--serif); font-weight: 300; font-size: 26px; margin-bottom: 16px; color: var(--text); }
+.pipeline-body { font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+.pipeline-body code { font-family: var(--mono); background: var(--header); padding: 2px 6px; border: 1px solid var(--border-l); font-size: 12px; color: var(--ccs-br); }
+.callout { margin-top: 20px; padding: 16px 18px; background: rgba(78,205,196,.08); border-left: 2px solid var(--ccs-br); font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--text-dim); }
+.callout strong { color: var(--ccs-br); font-weight: 500; }
+
+/* ───── composite ───── */
+.composite-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; }
+.composite-viz { background: var(--panel); border: 1px solid var(--border-l); padding: 24px; }
+.composite-viz svg { width: 100%; height: auto; display: block; }
+.composite-title { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-l); }
+.combination-list { list-style: none; }
+.combination-list li { padding: 18px 0; border-bottom: 1px solid var(--border-l); display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: start; }
+.combination-list .method-name { font-family: var(--mono); font-size: 13px; color: var(--ccs-br); font-weight: 500; letter-spacing: .03em; }
+.combination-list .method-formula { font-family: var(--mono); font-size: 11px; color: var(--text-faint); display: block; margin-top: 4px; }
+.combination-list .method-desc { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+.combination-list .method-desc strong { color: var(--text); font-weight: 500; }
+.ccs-recommend { background: rgba(78,205,196,.06); border-left: 2px solid var(--ccs-br); padding: 18px; margin-top: 24px; font-size: 13px; color: var(--text-dim); line-height: 1.6; font-family: var(--sans); }
+.ccs-recommend strong { color: var(--ccs-br); display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ───── confidence ───── */
+.confidence-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center; }
+.confidence-viz-wrap { background: var(--panel); border: 1px solid var(--border-l); padding: 0; }
+.conf-triptych { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--border-l); }
+.conf-panel { border-right: 1px solid var(--border-l); padding: 16px; }
+.conf-panel:last-child { border-right: none; }
+.conf-panel-title { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
+.conf-panel svg { width: 100%; height: auto; }
+.conf-legend { padding: 20px; font-family: var(--mono); font-size: 11px; color: var(--text-dim); }
+.conf-principles { list-style: none; }
+.conf-principles li { padding: 14px 0; border-bottom: 1px solid var(--border-l); font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+.conf-principles li:last-child { border-bottom: none; }
+.conf-principles strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; }
+
+/* ───── case study ───── */
+.case-study { background: linear-gradient(180deg, transparent 0%, rgba(15,28,42,.6) 50%, transparent 100%); }
+.case-header { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: end; margin-bottom: 60px; }
+.case-citation { font-family: var(--mono); font-size: 12px; color: var(--text-faint); line-height: 1.7; border-left: 2px solid var(--border); padding-left: 16px; }
+.case-citation span { display: block; color: var(--ccs-br); margin-top: 8px; letter-spacing: .02em; }
+.case-viz-container { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; background: var(--panel); border: 1px solid var(--border-l); padding: 32px; }
+.case-map svg { width: 100%; height: auto; display: block; }
+.case-caption { font-family: var(--mono); font-size: 10px; color: var(--text-faint); margin-top: 12px; letter-spacing: .05em; }
+.case-table { font-family: var(--mono); font-size: 12px; }
+.case-table-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-l); }
+.case-row { display: grid; grid-template-columns: 1fr auto; padding: 10px 0; border-bottom: 1px solid var(--border-l); align-items: center; gap: 12px; }
+.case-row .layer-name { color: var(--text-dim); }
+.case-row .layer-weight { color: var(--text); font-weight: 500; }
+.case-row.element { margin-top: 16px; padding: 10px 12px; background: var(--header); border-bottom: none; border-left: 3px solid var(--inject-br); }
+.case-row.element:nth-of-type(4) { border-left-color: var(--contain-br); }
+.case-row.element:nth-of-type(8) { border-left-color: var(--capacity-br); }
+.case-row.element .layer-name { color: var(--text); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
+
+/* ───── specs table ───── */
+.specs-wrap { border: 1px solid var(--border-l); background: var(--panel); }
+.specs-row { display: grid; grid-template-columns: 1fr 3fr; padding: 20px 32px; border-bottom: 1px solid var(--border-l); align-items: start; }
+.specs-row:last-child { border-bottom: none; }
+.specs-row:nth-child(even) { background: rgba(12,24,36,.4); }
+.specs-label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ccs-br); padding-top: 2px; }
+.specs-value { font-family: var(--mono); font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+.specs-value strong { color: var(--text); font-weight: 500; }
+
+/* ───── CTA ───── */
+.cta-section { padding: 140px 48px; text-align: center; position: relative; overflow: hidden; }
+.cta-section::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(78,205,196,.1) 0%, transparent 50%); z-index: -1; }
+.cta-section h2 { margin: 0 auto 24px; max-width: 900px; text-align: center; }
+.cta-section .section-lede { margin: 0 auto 48px; text-align: center; }
+.cta-row { display: flex; gap: 16px; justify-content: center; align-items: center; }
+.cta-note { font-family: var(--mono); font-size: 11px; color: var(--text-faint); margin-top: 32px; letter-spacing: .08em; }
+
+/* ───── footer ───── */
+footer {
+  border-top: 1px solid var(--border-l); padding: 48px 48px 28px;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+  font-family: var(--mono); font-size: 12px; color: var(--text-dim);
+  background: var(--header); position: relative; z-index: 2;
+}
+footer .foot-title { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 14px; }
+footer ul { list-style: none; }
+footer ul li { padding: 4px 0; }
+footer a { color: var(--text-dim); text-decoration: none; }
+footer a:hover { color: var(--text); }
+.foot-brand { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 18px; color: var(--text); margin-bottom: 10px; }
+.foot-copy { font-size: 11px; color: var(--text-faint); grid-column: 1/-1; padding-top: 24px; border-top: 1px solid var(--border-l); display: flex; justify-content: space-between; }
+
+/* ───── animation + responsive ───── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width:1100px) {
+  .hero { grid-template-columns:1fr; padding:140px 32px 60px; }
+  .hero-viz { margin-top:40px; }
+  .strip { grid-template-columns:1fr 1fr; gap:32px; padding:32px; }
+  section { padding:80px 32px; }
+  .elements-intro,.composite-grid,.confidence-grid,.case-header,.case-viz-container { grid-template-columns:1fr; gap:40px; }
+  .elements-grid,.evidence-grid { grid-template-columns:1fr 1fr; }
+  .pipeline-detail { grid-template-columns:1fr; }
+  nav { padding:14px 24px; }
+  nav ul { display:none; }
+  footer { grid-template-columns:1fr 1fr; padding:32px 24px; }
+}
+@media (max-width:600px) {
+  .strip { grid-template-columns:1fr; }
+  .elements-grid,.evidence-grid { grid-template-columns:1fr; }
+  .hero-cta { flex-direction:column; align-items:stretch; }
+  h1 .stack span { display:block; margin:8px 0; }
+  h1 .stack .plus { display:none; }
+  nav { padding:12px 16px; }
+  section { padding:60px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav>
+  <div class="logo">
+    <span class="mark">
+      <svg viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10 1v18M1 10h18" stroke="currentColor" stroke-width=".8" opacity=".5"/>
+        <circle cx="10" cy="10" r="3.5" fill="#4ecdc4"/>
+        <circle cx="10" cy="10" r="1.4" fill="#0a1420"/>
+      </svg>
+    </span>
+    <span>PFA</span>
+    <span class="sep">/</span>
+    <span class="domain">CARBON CAPTURE &amp; STORAGE</span>
+  </div>
+  <ul>
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#evidence">Evidence</a></li>
+    <li><a href="#scoring">Scoring</a></li>
+    <li><a href="#composite">Composite</a></li>
+    <li><a href="#confidence">Confidence</a></li>
+    <li><a href="#case">Case Study</a></li>
+    <li><a href="#specs">Specs</a></li>
+  </ul>
+  <button class="nav-cta">Request Demo</button>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<header class="hero">
+  <div class="hero-copy">
+    <div class="hero-tag">CCS Play Fairway Analysis</div>
+    <h1>
+      Find the <em>reservoir</em>.<br>
+      Prove the <em>seal</em>.<br>
+      Quantify the <em>capacity</em>.
+      <span class="stack">
+        <span>CO₂ storage site suitability mapping</span>
+        <span class="plus">·</span>
+        <span>systematic, auditable, defensible</span>
+      </span>
+    </h1>
+    <p class="hero-lede">
+      A commercial-grade desktop application for <strong>geoscientists evaluating CO₂ sequestration sites</strong>.
+      Score heterogeneous evidence — well logs, seismic horizons, fault maps, caprock mineralogy, formation pressure —
+      into a common [0, 1] suitability scale and combine into a composite storage favorability surface with
+      <strong>quantified uncertainty and full audit trail</strong>.
+    </p>
+    <div class="hero-cta">
+      <a href="#framework" class="btn-primary">See the framework
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a>
+      <a href="#case" class="btn-secondary">Illinois Basin case</a>
+    </div>
+  </div>
+
+  <!-- Hero SVG: CCS cross-section — injection well, CO2 plume, caprock, monitoring well -->
+  <div class="hero-viz">
+    <svg viewBox="0 0 620 520" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0c1824"/>
+          <stop offset="100%" stop-color="#1a2a3a"/>
+        </linearGradient>
+        <linearGradient id="overburden" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2a3a4a"/>
+          <stop offset="100%" stop-color="#1e2e3e"/>
+        </linearGradient>
+        <radialGradient id="plume" cx="38%" cy="60%" r="45%">
+          <stop offset="0%" stop-color="#4ecdc4" stop-opacity=".8"/>
+          <stop offset="40%" stop-color="#4ecdc4" stop-opacity=".4"/>
+          <stop offset="70%" stop-color="#4ecdc4" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="#4ecdc4" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="caprock" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8a7aaa" stop-opacity=".65"/>
+          <stop offset="100%" stop-color="#5a4a7a" stop-opacity=".45"/>
+        </linearGradient>
+        <linearGradient id="reservoir" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5a9dd4" stop-opacity=".25"/>
+          <stop offset="100%" stop-color="#5a9dd4" stop-opacity=".1"/>
+        </linearGradient>
+        <linearGradient id="basement" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a1e26"/>
+          <stop offset="100%" stop-color="#101418"/>
+        </linearGradient>
+      </defs>
+
+      <!-- sky -->
+      <rect width="620" height="75" fill="url(#sky)"/>
+
+      <!-- surface -->
+      <rect x="0" y="75" width="620" height="445" fill="url(#overburden)"/>
+
+      <!-- stratigraphy layers -->
+      <g stroke="#3a4a5a" stroke-width=".8" fill="none" opacity=".6">
+        <path d="M0 115 Q160 108 320 118 T620 120"/>
+        <path d="M0 160 Q160 155 320 162 T620 164" stroke-dasharray="3,3"/>
+        <path d="M0 200 Q160 196 320 205 T620 208"/>
+        <path d="M0 250 Q160 246 320 255 T620 258" stroke-dasharray="3,3"/>
+      </g>
+
+      <!-- CAPROCK / SEAL LAYER -->
+      <path d="M0 290 Q160 282 320 292 T620 296 L620 322 Q460 316 320 318 Q160 320 0 316 Z" fill="url(#caprock)"/>
+      <path d="M0 290 Q160 282 320 292 T620 296" stroke="#b0a0d0" stroke-width="2" fill="none"/>
+      <path d="M0 316 Q160 320 320 318 T620 322" stroke="#b0a0d0" stroke-width="1" fill="none" opacity=".5"/>
+
+      <!-- RESERVOIR / STORAGE FORMATION -->
+      <path d="M0 322 Q160 320 320 318 T620 322 L620 400 Q460 398 320 402 Q160 405 0 400 Z" fill="url(#reservoir)"/>
+
+      <!-- CO₂ plume (beneath caprock, spreading laterally) -->
+      <ellipse cx="250" cy="345" rx="140" ry="40" fill="url(#plume)"/>
+      <!-- plume contours -->
+      <ellipse cx="250" cy="345" rx="140" ry="40" fill="none" stroke="#4ecdc4" stroke-width=".7" stroke-dasharray="3,3" opacity=".6"/>
+      <ellipse cx="250" cy="345" rx="100" ry="28" fill="none" stroke="#7eeee6" stroke-width=".7" stroke-dasharray="3,3" opacity=".5"/>
+      <ellipse cx="250" cy="345" rx="55" ry="16" fill="none" stroke="#7eeee6" stroke-width=".7" opacity=".5"/>
+      <!-- plume buoyancy arrows -->
+      <g stroke="#7eeee6" stroke-width="1" fill="#7eeee6" opacity=".7">
+        <path d="M220 365 L220 330" stroke-linecap="round"/>
+        <polygon points="218,325 220,318 222,325"/>
+        <path d="M260 362 L260 332" stroke-linecap="round" opacity=".5"/>
+        <polygon points="258,327 260,320 262,327" opacity=".5"/>
+      </g>
+
+      <!-- BASEMENT -->
+      <path d="M0 400 Q160 405 320 402 T620 400 L620 520 L0 520 Z" fill="url(#basement)"/>
+
+      <!-- Injection well -->
+      <g>
+        <rect x="243" y="20" width="5" height="370" fill="#4ecdc4" opacity=".7"/>
+        <rect x="244" y="20" width="3" height="370" fill="#7eeee6" opacity=".4"/>
+        <!-- wellhead -->
+        <rect x="237" y="15" width="17" height="12" fill="#4ecdc4" rx="2"/>
+        <rect x="240" y="8" width="11" height="7" fill="#7eeee6" rx="1"/>
+        <!-- perforations in reservoir -->
+        <g stroke="#7eeee6" stroke-width="1.5" opacity=".8">
+          <line x1="248" y1="330" x2="258" y2="328"/>
+          <line x1="248" y1="340" x2="258" y2="338"/>
+          <line x1="248" y1="350" x2="258" y2="348"/>
+          <line x1="248" y1="360" x2="258" y2="358"/>
+          <line x1="243" y1="335" x2="233" y2="333"/>
+          <line x1="243" y1="345" x2="233" y2="343"/>
+          <line x1="243" y1="355" x2="233" y2="353"/>
+        </g>
+      </g>
+
+      <!-- Monitoring well -->
+      <g>
+        <rect x="453" y="30" width="3" height="290" fill="#8aa0b4" opacity=".5"/>
+        <rect x="449" y="25" width="11" height="8" fill="#8aa0b4" rx="1"/>
+        <!-- sensor symbols -->
+        <circle cx="455" cy="260" r="3" fill="none" stroke="#8ac0f0" stroke-width="1"/>
+        <circle cx="455" cy="300" r="3" fill="none" stroke="#8ac0f0" stroke-width="1"/>
+        <circle cx="455" cy="340" r="3" fill="none" stroke="#8ac0f0" stroke-width="1"/>
+      </g>
+
+      <!-- Fault (potential leakage pathway — containment risk) -->
+      <g stroke="#d4553a" stroke-width="1.6" fill="none" opacity=".7">
+        <path d="M510 120 L480 420"/>
+      </g>
+      <g stroke="#d4553a" stroke-width="1" opacity=".4">
+        <line x1="498" y1="260" x2="490" y2="265"/>
+        <line x1="494" y1="300" x2="486" y2="305"/>
+        <line x1="490" y1="340" x2="482" y2="345"/>
+      </g>
+
+      <!-- depth axis -->
+      <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#4a6a8a">
+        <text x="8" y="80">0 m</text>
+        <text x="8" y="165">500 m</text>
+        <text x="8" y="255">1000 m</text>
+        <text x="8" y="340">1500 m</text>
+        <text x="8" y="420">2000 m</text>
+      </g>
+
+      <!-- formation labels -->
+      <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#c8d4e0" letter-spacing=".05em">
+        <text x="245" y="8" text-anchor="middle" fill="#7eeee6" font-weight="500">INJECTION WELL</text>
+        <text x="455" y="20" text-anchor="middle" fill="#8ac0f0" font-size="8">MONITORING WELL</text>
+        <text x="80" y="140" fill="#8aa0b4" font-size="8">OVERBURDEN</text>
+        <text x="130" y="305" fill="#b0a0d0" font-weight="500">CAPROCK / PRIMARY SEAL</text>
+        <text x="380" y="365" fill="#8ac0f0">STORAGE FORMATION</text>
+        <text x="380" y="378" fill="#5a7a9a" font-size="8">saline aquifer · depleted reservoir</text>
+        <text x="250" y="348" text-anchor="middle" fill="#0a1420" font-weight="500">CO₂ PLUME</text>
+        <text x="520" y="140" fill="#d4553a" font-size="8">FAULT</text>
+        <text x="520" y="152" fill="#d4553a" font-size="7" opacity=".7">(containment risk)</text>
+        <text x="140" y="460" fill="#5a7a9a" font-size="8">PRECAMBRIAN BASEMENT</text>
+      </g>
+    </svg>
+    <div class="hero-meta">
+      <span>fig. 01 · schematic CCS storage site</span>
+      <span>v · e: 2×</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════ STATS STRIP ═══════ -->
+<div class="strip">
+  <div class="strip-item">
+    <div class="strip-num">81</div>
+    <div class="strip-label">Lithology entries<br>CO₂ storage &middot; seal &middot; reactivity</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-num">64</div>
+    <div class="strip-label">Structural domain classes<br>containment &middot; injection safety</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-num">46</div>
+    <div class="strip-label">Hydrogeological units<br>injectivity &middot; caprock &middot; pressure</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-num">10<span class="unit">ctx</span></div>
+    <div class="strip-label">CCS scoring contexts<br>across three attribute libraries</div>
+  </div>
+</div>
+
+<!-- ═══════ FRAMEWORK ═══════ -->
+<section id="framework">
+  <div class="eyebrow"><span class="num">01</span> The Framework</div>
+  <h2>A viable CO₂ storage site requires <em>three independent confirmations</em>.</h2>
+  <p class="section-lede">
+    Unlike petroleum exploration — which asks "did nature accumulate hydrocarbons?" — CCS asks the <strong>engineering-inverse</strong>:
+    can we <em>deliberately place</em> a buoyant fluid underground and guarantee it stays there for millennia? This reversal
+    changes which elements matter. Trap geometry still matters — but the penalty for failure is not a dry hole; it is an
+    atmospheric emission liability. The PFA application decomposes CCS suitability into three independent risk surfaces and
+    combines them into a composite storage favorability map.
+  </p>
+
+  <div class="elements-intro">
+    <div class="coincidence-viz">
+      <svg viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="igrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#5a9dd4" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#5a9dd4" stop-opacity=".05"/>
+          </radialGradient>
+          <radialGradient id="cgrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8a7aaa" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#8a7aaa" stop-opacity=".05"/>
+          </radialGradient>
+          <radialGradient id="vgrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#4ecdc4" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#4ecdc4" stop-opacity=".05"/>
+          </radialGradient>
+        </defs>
+        <circle cx="240" cy="150" r="110" fill="url(#igrad)" stroke="#5a9dd4" stroke-width="1" stroke-opacity=".7"/>
+        <circle cx="170" cy="260" r="110" fill="url(#cgrad)" stroke="#8a7aaa" stroke-width="1" stroke-opacity=".7"/>
+        <circle cx="310" cy="260" r="110" fill="url(#vgrad)" stroke="#4ecdc4" stroke-width="1" stroke-opacity=".7"/>
+        <circle cx="240" cy="235" r="32" fill="#fde725" fill-opacity=".4" stroke="#fde725" stroke-width="1.4"/>
+        <g font-family="IBM Plex Sans, sans-serif" font-weight="500" font-size="14" letter-spacing=".08em">
+          <text x="240" y="60" text-anchor="middle" fill="#8ac0f0">INJECTIVITY</text>
+          <text x="90" y="360" text-anchor="middle" fill="#b0a0d0">CONTAINMENT</text>
+          <text x="390" y="360" text-anchor="middle" fill="#7eeee6">CAPACITY</text>
+        </g>
+        <line x1="240" y1="235" x2="240" y2="385" stroke="#fde725" stroke-width=".8" stroke-dasharray="2,3" opacity=".6"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#fde725">
+          <text x="240" y="403" text-anchor="middle" letter-spacing=".1em">VIABLE STORAGE SITE</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#4a6a8a" letter-spacing=".05em">
+          <text x="240" y="410" text-anchor="middle">∩ I ∩ C ∩ V</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h3 style="font-family:var(--serif);font-weight:300;font-size:24px;margin-bottom:18px;color:var(--text)">
+        The penalty for containment failure is asymmetric.
+      </h3>
+      <p style="font-size:15px;color:var(--text-dim);line-height:1.75;margin-bottom:18px">
+        In petroleum PFA, a false positive is a dry hole — an economic loss, not a regulatory one. In CCS, a false positive
+        on containment is a <strong style="color:var(--text)">CO₂ leakage event</strong> that invalidates the carbon credits,
+        triggers remediation, and potentially damages freshwater aquifers. The scoring framework must reflect this asymmetry:
+        containment elements carry <strong style="color:var(--text)">non-negotiable minimum thresholds</strong> that no amount
+        of injectivity or capacity can compensate for.
+      </p>
+      <p style="font-size:15px;color:var(--text-dim);line-height:1.75">
+        Confidence surfaces are computed independently for each element via <strong style="color:var(--text)">kernel density estimation</strong>
+        with Sheather–Jones bandwidth. Well-characterized formations show high confidence; frontier saline aquifers with sparse
+        well control show low. The composite output carries both favorability and confidence — regulators see exactly where
+        data supports the interpretation and where it does not.
+      </p>
+    </div>
+  </div>
+
+  <div class="elements-grid">
+
+    <!-- INJECTIVITY -->
+    <div class="element-card inject">
+      <div class="element-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="36" y="5" width="8" height="55" rx="2" fill="#5a9dd4" opacity=".7"/>
+          <rect x="32" y="2" width="16" height="8" rx="2" fill="#8ac0f0"/>
+          <!-- injection perfs -->
+          <g stroke="#8ac0f0" stroke-width="1.5" opacity=".8">
+            <line x1="44" y1="42" x2="58" y2="38"/><line x1="44" y1="50" x2="56" y2="48"/>
+            <line x1="36" y1="44" x2="22" y2="40"/><line x1="36" y1="52" x2="24" y2="50"/>
+          </g>
+          <!-- pressure arrows -->
+          <g stroke="#5a9dd4" stroke-width="1.2" fill="#5a9dd4" opacity=".6">
+            <path d="M40 62 L40 75" stroke-linecap="round"/>
+            <polygon points="38,72 40,78 42,72"/>
+          </g>
+          <rect x="10" y="58" width="60" height="18" rx="3" fill="#5a9dd4" fill-opacity=".15" stroke="#5a9dd4" stroke-width=".8"/>
+        </svg>
+      </div>
+      <div class="element-tag">Element · I</div>
+      <div class="element-title">Injectivity</div>
+      <div class="element-subtitle">permeability · pressure margin · wellbore access</div>
+      <p class="element-body">
+        Can CO₂ be injected at commercial rate (≥ 1 Mt/yr per well) without fracturing the caprock?
+        The system scores formation permeability, pressure differential from hydrostatic, and the
+        <span style="font-family:var(--mono);font-size:11px;color:var(--inject-br)">co2_injectivity_class</span>
+        from the Hydrogeology Library. Drill-stem test data and core permeability provide direct evidence;
+        lithology polygons scored via <span style="font-family:var(--mono);font-size:11px;color:var(--inject-br)">co2_storage_class</span>
+        provide indirect proxy.
+      </p>
+      <ul class="element-proxies">
+        <li><span>Core / DST permeability</span><span class="kind">points · wells</span></li>
+        <li><span>Formation pressure (MDT/RFT)</span><span class="kind">points · interp.</span></li>
+        <li><span>Lithology (co2_storage_class)</span><span class="kind">polygon lookup</span></li>
+        <li><span>Hydrogeology (co2_injectivity)</span><span class="kind">polygon lookup</span></li>
+        <li><span>Porosity from logs</span><span class="kind">points · kriging</span></li>
+      </ul>
+    </div>
+
+    <!-- CONTAINMENT -->
+    <div class="element-card contain">
+      <div class="element-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- seal layer -->
+          <rect x="5" y="28" width="70" height="18" rx="2" fill="#8a7aaa" fill-opacity=".5" stroke="#b0a0d0" stroke-width="1.2"/>
+          <!-- reservoir below -->
+          <rect x="5" y="50" width="70" height="24" rx="2" fill="#5a9dd4" fill-opacity=".15" stroke="#5a9dd4" stroke-width=".8"/>
+          <!-- CO2 arrows hitting seal and stopping -->
+          <g stroke="#4ecdc4" stroke-width="1.2" fill="#4ecdc4" opacity=".7">
+            <path d="M25 62 L25 48" stroke-linecap="round"/>
+            <polygon points="23,50 25,44 27,50"/>
+            <path d="M40 60 L40 48" stroke-linecap="round"/>
+            <polygon points="38,50 40,44 42,50"/>
+            <path d="M55 62 L55 48" stroke-linecap="round"/>
+            <polygon points="53,50 55,44 57,50"/>
+          </g>
+          <!-- block symbols on seal -->
+          <g fill="#b0a0d0" font-family="IBM Plex Mono" font-size="8" font-weight="600">
+            <text x="40" y="40" text-anchor="middle">✕  ✕  ✕</text>
+          </g>
+          <!-- overburden -->
+          <rect x="5" y="8" width="70" height="16" rx="2" fill="#2a3a4a" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="element-tag">Element · II</div>
+      <div class="element-title">Containment</div>
+      <div class="element-subtitle">seal integrity · fault seal · wellbore integrity</div>
+      <p class="element-body">
+        Will CO₂ remain permanently sequestered over millennia? This is the <strong style="color:var(--text)">non-negotiable</strong> element.
+        The system evaluates caprock thickness and mineralogy via
+        <span style="font-family:var(--mono);font-size:11px;color:var(--contain-br)">co2_seal_class</span>,
+        structural integrity via <span style="font-family:var(--mono);font-size:11px;color:var(--contain-br)">containment_integrity_class</span>,
+        and the density of legacy well penetrations that breach the seal horizon — each abandoned wellbore is a potential leakage pathway.
+      </p>
+      <ul class="element-proxies">
+        <li><span>Caprock thickness (isopach)</span><span class="kind">raster · seismic</span></li>
+        <li><span>Caprock lithology (co2_seal)</span><span class="kind">polygon lookup</span></li>
+        <li><span>Structural integrity</span><span class="kind">polygon lookup</span></li>
+        <li><span>Fault seal risk</span><span class="kind">lines · proximity</span></li>
+        <li><span>Legacy well penetrations</span><span class="kind">points · KDE</span></li>
+      </ul>
+    </div>
+
+    <!-- CAPACITY -->
+    <div class="element-card capacity">
+      <div class="element-icon">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- formation volume -->
+          <rect x="10" y="20" width="60" height="40" rx="3" fill="#4ecdc4" fill-opacity=".15" stroke="#4ecdc4" stroke-width="1"/>
+          <!-- pore space dots -->
+          <g fill="#4ecdc4" opacity=".6">
+            <circle cx="22" cy="32" r="2.5"/><circle cx="34" cy="28" r="3"/>
+            <circle cx="48" cy="34" r="2.2"/><circle cx="60" cy="30" r="2.8"/>
+            <circle cx="26" cy="44" r="2.8"/><circle cx="40" cy="42" r="3.2"/>
+            <circle cx="54" cy="46" r="2.5"/><circle cx="18" cy="52" r="2"/>
+            <circle cx="44" cy="54" r="2.2"/><circle cx="62" cy="50" r="2"/>
+          </g>
+          <!-- volume label -->
+          <g font-family="IBM Plex Mono" font-size="8" fill="#7eeee6">
+            <text x="40" y="72" text-anchor="middle">Mt CO₂</text>
+          </g>
+        </svg>
+      </div>
+      <div class="element-tag">Element · III</div>
+      <div class="element-title">Capacity</div>
+      <div class="element-subtitle">pore volume · mineral trapping · pressure budget</div>
+      <p class="element-body">
+        Is there sufficient accessible pore volume for the project's injection target? The system computes effective
+        storage capacity from formation thickness × porosity × area × efficiency factor. Long-term security is assessed
+        via <span style="font-family:var(--mono);font-size:11px;color:var(--capacity-br)">co2_reactivity_class</span>
+        (mineral trapping potential) and <span style="font-family:var(--mono);font-size:11px;color:var(--capacity-br)">pressure_management_class</span>
+        from the Hydrogeology Library — formations that dissipate pressure buildup score higher.
+      </p>
+      <ul class="element-proxies">
+        <li><span>Formation thickness (isopach)</span><span class="kind">raster · seismic</span></li>
+        <li><span>Porosity (log-derived)</span><span class="kind">points · kriging</span></li>
+        <li><span>Mineral trapping (co2_reactivity)</span><span class="kind">lithology lookup</span></li>
+        <li><span>Pressure management</span><span class="kind">hydrogeo lookup</span></li>
+        <li><span>Formation water salinity</span><span class="kind">points · interp.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EVIDENCE LAYERS ═══════ -->
+<section id="evidence">
+  <div class="eyebrow"><span class="num">02</span> Evidence Layers</div>
+  <h2>Subsurface data is sparse, heterogeneous, and <em>never sufficient</em>. The system handles that.</h2>
+  <p class="section-lede">
+    CCS site characterization draws from petroleum legacy (well logs, 2D/3D seismic, core analysis) and new-purpose
+    datasets (formation pressure surveys, caprock integrity testing, geomechanical models, aquifer pressure monitoring).
+    The PFA importer handles each format, projects into a chosen CRS, and tracks provenance. Missing data is surfaced
+    honestly — the confidence surface reveals gaps rather than hiding them.
+  </p>
+
+  <div class="evidence-grid">
+
+    <!-- Porosity/Permeability logs -->
+    <div class="evidence-card">
+      <div class="evidence-viz">
+        <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#0c1824"/>
+          <defs>
+            <radialGradient id="pk1" cx="38%" cy="42%" r="35%">
+              <stop offset="0%" stop-color="#5a9dd4" stop-opacity=".5"/>
+              <stop offset="100%" stop-color="#5a9dd4" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pk2" cx="68%" cy="60%" r="28%">
+              <stop offset="0%" stop-color="#8ac0f0" stop-opacity=".45"/>
+              <stop offset="100%" stop-color="#8ac0f0" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="240" height="180" fill="url(#pk1)"/>
+          <rect width="240" height="180" fill="url(#pk2)"/>
+          <g><circle cx="80" cy="75" r="4" fill="#8ac0f0" stroke="#0c1824" stroke-width="1"/>
+            <circle cx="120" cy="55" r="3.5" fill="#5a9dd4" stroke="#0c1824" stroke-width="1"/>
+            <circle cx="55" cy="100" r="3" fill="#4ecdc4" stroke="#0c1824" stroke-width="1"/>
+            <circle cx="160" cy="90" r="4" fill="#8ac0f0" stroke="#0c1824" stroke-width="1"/>
+            <circle cx="175" cy="120" r="3" fill="#5a9dd4" stroke="#0c1824" stroke-width="1"/>
+            <circle cx="100" cy="130" r="3.5" fill="#4ecdc4" stroke="#0c1824" stroke-width="1"/>
+            <circle cx="40" cy="45" r="2.5" fill="#3b528b" stroke="#0c1824" stroke-width="1"/>
+            <circle cx="200" cy="50" r="2.5" fill="#3b528b" stroke="#0c1824" stroke-width="1"/>
+            <circle cx="140" cy="150" r="2.5" fill="#3b528b" stroke="#0c1824" stroke-width="1"/>
+          </g>
+          <g transform="translate(12, 164)">
+            <defs><linearGradient id="pkbar" x1="0" x2="1"><stop offset="0%" stop-color="#3b528b"/><stop offset="50%" stop-color="#5a9dd4"/><stop offset="100%" stop-color="#8ac0f0"/></linearGradient></defs>
+            <rect width="60" height="4" fill="url(#pkbar)"/>
+            <text x="0" y="-2" font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4">0.1</text>
+            <text x="64" y="-2" font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4">800 mD</text>
+          </g>
+        </svg>
+      </div>
+      <div class="evidence-meta">
+        <div class="evidence-kind">point · petrophysical</div>
+        <div class="evidence-name">Porosity &amp; Permeability</div>
+        <p class="evidence-desc">Core-plug and well-log-derived porosity and permeability at storage formation depth. Scored with monotonic-increasing function — higher permeability means higher injectivity potential.</p>
+        <div class="evidence-format"><span class="format-chip">LAS</span><span class="format-chip">CSV</span><span class="format-chip">SHP</span></div>
+      </div>
+    </div>
+
+    <!-- Caprock isopach -->
+    <div class="evidence-card">
+      <div class="evidence-viz">
+        <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#0c1824"/>
+          <defs>
+            <linearGradient id="capiso" x1=".2" y1=".3" x2=".8" y2=".7">
+              <stop offset="0%" stop-color="#b0a0d0" stop-opacity=".6"/>
+              <stop offset="50%" stop-color="#8a7aaa" stop-opacity=".4"/>
+              <stop offset="100%" stop-color="#5a4a7a" stop-opacity=".2"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="180" fill="url(#capiso)"/>
+          <g stroke="#c8d4e0" stroke-width=".6" fill="none" opacity=".5">
+            <path d="M20 40 Q100 60 180 35 T240 50"/>
+            <path d="M0 80 Q100 95 180 80 T240 90"/>
+            <path d="M0 120 Q100 130 180 118 T240 125"/>
+            <path d="M0 155 Q100 162 180 150 T240 158"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="7" fill="#b0a0d0">
+            <text x="180" y="32">20 m</text><text x="165" y="75">50 m</text>
+            <text x="150" y="115">100 m</text><text x="140" y="152">150 m</text>
+          </g>
+          <text font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4" x="12" y="172">caprock thickness · metres</text>
+        </svg>
+      </div>
+      <div class="evidence-meta">
+        <div class="evidence-kind">raster · stratigraphic</div>
+        <div class="evidence-name">Caprock Thickness</div>
+        <p class="evidence-desc">Isopach of the primary seal formation from seismic interpretation. Thicker caprock = better containment. Scored with monotonic-increasing function with a minimum-thickness cutoff below which the score is zero.</p>
+        <div class="evidence-format"><span class="format-chip">GeoTIFF</span><span class="format-chip">ZMAP</span></div>
+      </div>
+    </div>
+
+    <!-- Fault traces (containment risk) -->
+    <div class="evidence-card">
+      <div class="evidence-viz">
+        <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#0c1824"/>
+          <defs>
+            <radialGradient id="fdr" cx="55%" cy="50%" r="30%">
+              <stop offset="0%" stop-color="#d4553a" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#d4553a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="240" height="180" fill="url(#fdr)"/>
+          <g stroke="#d4553a" stroke-width="1.3" fill="none" opacity=".85" stroke-linecap="round">
+            <path d="M80 20 L120 160"/><path d="M130 30 L160 170"/>
+            <path d="M170 40 L140 140"/><path d="M30 80 L200 120"/>
+            <path d="M50 150 L220 70"/>
+          </g>
+          <g stroke="#d4553a" stroke-width=".7" opacity=".5">
+            <line x1="100" y1="85" x2="106" y2="78"/>
+            <line x1="145" y1="95" x2="151" y2="88"/>
+          </g>
+        </svg>
+      </div>
+      <div class="evidence-meta">
+        <div class="evidence-kind">line · structural risk</div>
+        <div class="evidence-name">Fault Traces &amp; Seal Risk</div>
+        <p class="evidence-desc">Faults that breach the caprock are leakage pathways. Scored with <strong>monotonic-decreasing</strong> function — closer to fault = lower containment. The Structure Library's containment_integrity_class adds kinematic context.</p>
+        <div class="evidence-format"><span class="format-chip">SHP</span><span class="format-chip">GeoJSON</span></div>
+      </div>
+    </div>
+
+    <!-- Legacy well penetrations -->
+    <div class="evidence-card">
+      <div class="evidence-viz">
+        <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#0c1824"/>
+          <defs>
+            <radialGradient id="wd1" cx="30%" cy="40%" r="25%">
+              <stop offset="0%" stop-color="#c97b1a" stop-opacity=".4"/>
+              <stop offset="100%" stop-color="#c97b1a" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="wd2" cx="65%" cy="55%" r="20%">
+              <stop offset="0%" stop-color="#c97b1a" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#c97b1a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="240" height="180" fill="url(#wd1)"/>
+          <rect width="240" height="180" fill="url(#wd2)"/>
+          <!-- well symbols (X marks) -->
+          <g stroke="#c97b1a" stroke-width="1.2" opacity=".8">
+            <g transform="translate(60,60)"><line x1="-4" y1="-4" x2="4" y2="4"/><line x1="4" y1="-4" x2="-4" y2="4"/></g>
+            <g transform="translate(80,80)"><line x1="-4" y1="-4" x2="4" y2="4"/><line x1="4" y1="-4" x2="-4" y2="4"/></g>
+            <g transform="translate(45,95)"><line x1="-4" y1="-4" x2="4" y2="4"/><line x1="4" y1="-4" x2="-4" y2="4"/></g>
+            <g transform="translate(75,50)"><line x1="-4" y1="-4" x2="4" y2="4"/><line x1="4" y1="-4" x2="-4" y2="4"/></g>
+            <g transform="translate(155,100)"><line x1="-4" y1="-4" x2="4" y2="4"/><line x1="4" y1="-4" x2="-4" y2="4"/></g>
+            <g transform="translate(170,80)"><line x1="-4" y1="-4" x2="4" y2="4"/><line x1="4" y1="-4" x2="-4" y2="4"/></g>
+            <g transform="translate(140,120)"><line x1="-4" y1="-4" x2="4" y2="4"/><line x1="4" y1="-4" x2="-4" y2="4"/></g>
+            <g transform="translate(100,140)"><line x1="-4" y1="-4" x2="4" y2="4"/><line x1="4" y1="-4" x2="-4" y2="4"/></g>
+            <g transform="translate(200,55)"><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="3" y1="-3" x2="-3" y2="3"/></g>
+            <g transform="translate(30,140)"><line x1="-3" y1="-3" x2="3" y2="3"/><line x1="3" y1="-3" x2="-3" y2="3"/></g>
+          </g>
+          <text font-family="IBM Plex Mono" font-size="7" fill="#c97b1a" x="12" y="172">legacy well density · KDE</text>
+        </svg>
+      </div>
+      <div class="evidence-meta">
+        <div class="evidence-kind">point · containment risk</div>
+        <div class="evidence-name">Legacy Well Penetrations</div>
+        <p class="evidence-desc">Every well that penetrates the caprock is a potential leakage conduit. Abandoned wells with unknown cement condition are the highest risk. Scored with <strong>monotonic-decreasing</strong>: higher well density = worse containment.</p>
+        <div class="evidence-format"><span class="format-chip">CSV</span><span class="format-chip">SHP</span></div>
+      </div>
+    </div>
+
+    <!-- Formation thickness -->
+    <div class="evidence-card">
+      <div class="evidence-viz">
+        <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#0c1824"/>
+          <defs>
+            <linearGradient id="isop" x1=".1" y1=".2" x2=".9" y2=".8">
+              <stop offset="0%" stop-color="#4ecdc4" stop-opacity=".55"/>
+              <stop offset="40%" stop-color="#21918c" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#0c1824" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="180" fill="url(#isop)"/>
+          <g stroke="#7eeee6" stroke-width=".6" fill="none" opacity=".5">
+            <path d="M10 30 Q80 50 150 25 T240 40"/>
+            <path d="M0 70 Q80 85 150 68 T240 75"/>
+            <path d="M0 110 Q80 120 150 108 T240 115"/>
+            <path d="M0 145 Q80 155 150 142 T240 150"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="7" fill="#7eeee6">
+            <text x="200" y="27">200 m</text><text x="200" y="68">150 m</text>
+            <text x="200" y="108">100 m</text><text x="200" y="145">50 m</text>
+          </g>
+        </svg>
+      </div>
+      <div class="evidence-meta">
+        <div class="evidence-kind">raster · stratigraphic</div>
+        <div class="evidence-name">Formation Thickness</div>
+        <p class="evidence-desc">Isopach of the storage formation from well tops and seismic mapping. Combined with porosity to estimate total accessible pore volume for CO₂ storage capacity computation.</p>
+        <div class="evidence-format"><span class="format-chip">GeoTIFF</span><span class="format-chip">ZMAP</span></div>
+      </div>
+    </div>
+
+    <!-- Lithology polygons -->
+    <div class="evidence-card">
+      <div class="evidence-viz">
+        <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#0c1824"/>
+          <polygon points="0,0 120,0 140,80 90,130 0,120" fill="#c4a366" stroke="#c8d4e0" stroke-width=".6" opacity=".85"/>
+          <polygon points="120,0 240,0 240,90 180,100 140,80" fill="#5a5a6a" stroke="#c8d4e0" stroke-width=".6" opacity=".85"/>
+          <polygon points="0,120 90,130 130,180 0,180" fill="#a0836a" stroke="#c8d4e0" stroke-width=".6" opacity=".85"/>
+          <polygon points="90,130 140,80 180,100 200,160 130,180" fill="#7a8a7a" stroke="#c8d4e0" stroke-width=".6" opacity=".85"/>
+          <polygon points="180,100 240,90 240,180 200,160" fill="#6a4a5a" stroke="#c8d4e0" stroke-width=".6" opacity=".85"/>
+          <g font-family="IBM Plex Mono" font-size="7" fill="#0c1824" font-weight="600">
+            <text x="45" y="55">SED-CL-SSQ</text>
+            <text x="160" y="45">SED-CL-SHL</text>
+            <text x="35" y="155">SED-CB-LST</text>
+          </g>
+        </svg>
+      </div>
+      <div class="evidence-meta">
+        <div class="evidence-kind">polygon · compositional</div>
+        <div class="evidence-name">Reservoir Lithology</div>
+        <p class="evidence-desc">Polygon layer with <code style="font-family:var(--mono);font-size:11px;color:var(--ccs-br)">lith_code</code> attributes. Auto-scores from the Lithology Library using co2_storage_class, co2_seal_class, and co2_reactivity_class for the three CCS contexts.</p>
+        <div class="evidence-format"><span class="format-chip">SHP</span><span class="format-chip">GeoJSON</span></div>
+      </div>
+    </div>
+
+    <!-- Seismicity / induced seismicity risk -->
+    <div class="evidence-card">
+      <div class="evidence-viz">
+        <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#0c1824"/>
+          <!-- baseline seismicity -->
+          <g>
+            <circle cx="50" cy="60" r="1.5" fill="#fde725" fill-opacity=".5"/>
+            <circle cx="130" cy="45" r="1.5" fill="#fde725" fill-opacity=".5"/>
+            <circle cx="180" cy="80" r="1.5" fill="#fde725" fill-opacity=".5"/>
+            <circle cx="90" cy="120" r="2" fill="#c97b1a" fill-opacity=".4" stroke="#c97b1a" stroke-width=".6"/>
+            <circle cx="160" cy="140" r="1.5" fill="#fde725" fill-opacity=".5"/>
+            <circle cx="200" cy="110" r="2" fill="#c97b1a" fill-opacity=".4" stroke="#c97b1a" stroke-width=".6"/>
+            <circle cx="70" cy="150" r="1.5" fill="#fde725" fill-opacity=".5"/>
+            <circle cx="210" cy="40" r="1.5" fill="#fde725" fill-opacity=".5"/>
+          </g>
+          <!-- injection zone exclusion radius -->
+          <circle cx="120" cy="90" r="45" fill="none" stroke="#d4553a" stroke-width=".8" stroke-dasharray="3,3" opacity=".6"/>
+          <text font-family="IBM Plex Mono" font-size="7" fill="#d4553a" x="128" y="54" opacity=".7">exclusion zone</text>
+          <text font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4" x="12" y="172">baseline seismicity · Mw</text>
+        </svg>
+      </div>
+      <div class="evidence-meta">
+        <div class="evidence-kind">point · geomechanical</div>
+        <div class="evidence-name">Baseline Seismicity</div>
+        <p class="evidence-desc">Pre-injection seismicity catalog for induced-seismicity risk baseline. Areas with existing seismicity on critically-stressed faults near the injection zone score lower for injection safety.</p>
+        <div class="evidence-format"><span class="format-chip">CSV</span><span class="format-chip">QuakeML</span></div>
+      </div>
+    </div>
+
+    <!-- Mineralogy / XRD -->
+    <div class="evidence-card">
+      <div class="evidence-viz">
+        <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#0c1824"/>
+          <!-- stacked bar chart representing mineral composition -->
+          <g transform="translate(20,20)">
+            <g font-family="IBM Plex Mono" font-size="7" fill="#5a7a9a">
+              <text x="-2" y="14" text-anchor="end">A</text>
+              <text x="-2" y="44" text-anchor="end">B</text>
+              <text x="-2" y="74" text-anchor="end">C</text>
+              <text x="-2" y="104" text-anchor="end">D</text>
+              <text x="-2" y="134" text-anchor="end">E</text>
+            </g>
+            <!-- sample bars: quartz(gray) + feldspar(blue) + clay(amber) + carbonate(green) -->
+            <g><rect x="2" y="4" width="80" height="18" fill="#8aa0b4" opacity=".6"/>
+              <rect x="82" y="4" width="30" height="18" fill="#5a9dd4" opacity=".6"/>
+              <rect x="112" y="4" width="20" height="18" fill="#c97b1a" opacity=".6"/>
+              <rect x="132" y="4" width="50" height="18" fill="#5cc4a3" opacity=".6"/></g>
+            <g><rect x="2" y="34" width="60" height="18" fill="#8aa0b4" opacity=".6"/>
+              <rect x="62" y="34" width="45" height="18" fill="#5a9dd4" opacity=".6"/>
+              <rect x="107" y="34" width="15" height="18" fill="#c97b1a" opacity=".6"/>
+              <rect x="122" y="34" width="60" height="18" fill="#5cc4a3" opacity=".6"/></g>
+            <g><rect x="2" y="64" width="120" height="18" fill="#8aa0b4" opacity=".6"/>
+              <rect x="122" y="64" width="40" height="18" fill="#5a9dd4" opacity=".6"/>
+              <rect x="162" y="64" width="20" height="18" fill="#c97b1a" opacity=".6"/></g>
+            <g><rect x="2" y="94" width="70" height="18" fill="#8aa0b4" opacity=".6"/>
+              <rect x="72" y="94" width="50" height="18" fill="#5a9dd4" opacity=".6"/>
+              <rect x="122" y="94" width="10" height="18" fill="#c97b1a" opacity=".6"/>
+              <rect x="132" y="94" width="48" height="18" fill="#5cc4a3" opacity=".6"/></g>
+            <g><rect x="2" y="124" width="90" height="18" fill="#8aa0b4" opacity=".6"/>
+              <rect x="92" y="124" width="25" height="18" fill="#5a9dd4" opacity=".6"/>
+              <rect x="117" y="124" width="40" height="18" fill="#c97b1a" opacity=".6"/>
+              <rect x="157" y="124" width="25" height="18" fill="#5cc4a3" opacity=".6"/></g>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="7" transform="translate(20,162)">
+            <rect x="0" y="0" width="8" height="8" fill="#8aa0b4" opacity=".6"/><text x="12" y="7" fill="#8aa0b4">Qtz</text>
+            <rect x="40" y="0" width="8" height="8" fill="#5a9dd4" opacity=".6"/><text x="52" y="7" fill="#5a9dd4">Fsp</text>
+            <rect x="80" y="0" width="8" height="8" fill="#c97b1a" opacity=".6"/><text x="92" y="7" fill="#c97b1a">Clay</text>
+            <rect x="120" y="0" width="8" height="8" fill="#5cc4a3" opacity=".6"/><text x="132" y="7" fill="#5cc4a3">Carb</text>
+          </g>
+        </svg>
+      </div>
+      <div class="evidence-meta">
+        <div class="evidence-kind">point · geochemical</div>
+        <div class="evidence-name">Mineralogy (XRD)</div>
+        <p class="evidence-desc">Whole-rock X-ray diffraction from core samples. Carbonate and feldspar content drives mineral trapping (co2_reactivity_class). Clay content degrades injectivity. Used for both capacity and injectivity scoring.</p>
+        <div class="evidence-format"><span class="format-chip">CSV</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SCORING PIPELINE ═══════ -->
+<section id="scoring" class="pipeline-section">
+  <div class="eyebrow"><span class="num">03</span> Scoring Pipeline</div>
+  <h2>From <em>well logs and seismic picks</em> to a calibrated storage suitability surface.</h2>
+  <p class="section-lede">
+    The same three-stage pipeline as other PFA domains: <strong>score</strong> evidence at its native geometry,
+    <strong>propagate</strong> through a spatial model, <strong>combine</strong> across elements. The CCS-specific
+    insight is that some evidence scores in the <strong>reversed direction</strong> — legacy well density, fault
+    proximity, and baseline seismicity are all monotonic-<em>decreasing</em>: more is worse.
+  </p>
+
+  <div class="pipeline-detail">
+    <div class="pipeline-step">
+      <div class="pipeline-num">STAGE 01</div>
+      <div class="pipeline-title">Evidence scoring</div>
+      <p class="pipeline-body">
+        Continuous data (porosity, thickness, pressure) → configurable scoring functions. Categorical polygons (lithology,
+        structure, hydrogeology) → auto-populated from the three CCS scoring contexts across two attribute libraries:
+        <code>co2_storage_class</code> + <code>co2_seal_class</code> + <code>co2_reactivity_class</code> from the
+        Lithology Library (81 entries) and <code>containment_integrity_class</code> + <code>injection_safety_class</code>
+        + <code>storage_volume_class</code> from the Structure Library (64 entries). The Hydrogeology Library adds four
+        more CCS contexts. All mappings editable, all overrides tracked per-scenario.
+      </p>
+      <div class="callout">
+        <strong>Reversed scoring</strong> — Legacy well density is scored with a monotonic-decreasing function: higher
+        density = lower containment suitability. The system detects reversed-direction scoring and inverts the score
+        colormap accordingly, so red always means "unfavorable" on the map.
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="pipeline-num">STAGE 02</div>
+      <div class="pipeline-title">Spatial influence</div>
+      <p class="pipeline-body">
+        Point evidence propagated via Gaussian decay, IDW, or kriging. Anisotropy first-class — CCS formations
+        frequently have directional permeability controlled by depositional or structural fabric. Polygon layers
+        center-point rasterized. Background value: <code>agnostic 0.5</code> by default, but CCS projects
+        often justify <code>pessimistic 0.0</code> for containment — "absence of evidence on seal integrity is
+        not evidence of good seal."
+      </p>
+      <div class="callout">
+        <strong>CCS-specific background</strong> — For the Containment element, the recommended background
+        is <code>pessimistic (0.0)</code>. Unexplored areas should not be assumed to have adequate seal.
+        This inverts the geothermal convention and must be set deliberately.
+      </div>
+    </div>
+    <div class="pipeline-step">
+      <div class="pipeline-num">STAGE 03</div>
+      <div class="pipeline-title">Multi-criteria combination</div>
+      <p class="pipeline-body">
+        Per-element: weighted geometric mean across proxies. Across elements: the <code>weighted geometric mean</code>
+        is the CCS default because it is non-compensatory — a site cannot trade containment for capacity — but less
+        punishing than pure multiplication when data are sparse. The <code>minimum</code> operator is a conservative
+        alternative for regulatory submissions where every element must independently exceed a threshold.
+      </p>
+      <div class="callout">
+        <strong>For CCS</strong> — Containment receives the highest element weight and the strictest threshold.
+        The system supports <code>minimum-with-threshold</code>: any cell where the Containment score falls
+        below a user-specified cutoff (e.g., 0.3) is forced to zero regardless of other element scores.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ COMPOSITE ═══════ -->
+<section id="composite">
+  <div class="eyebrow"><span class="num">04</span> Composite Suitability</div>
+  <h2>The regulator needs one map. <em>Build it from three.</em></h2>
+
+  <div class="composite-grid">
+    <div class="composite-viz">
+      <div class="composite-title">CCRS — Composite Storage Suitability Surface</div>
+      <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="virccs" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#440154"/><stop offset="33%" stop-color="#3b528b"/>
+            <stop offset="66%" stop-color="#21918c"/><stop offset="100%" stop-color="#fde725"/>
+          </linearGradient>
+          <radialGradient id="ccsspot" cx="55%" cy="35%" r="25%">
+            <stop offset="0%" stop-color="#fde725"/><stop offset="50%" stop-color="#5ec962" stop-opacity=".7"/>
+            <stop offset="100%" stop-color="#21918c" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ccsspot2" cx="30%" cy="60%" r="20%">
+            <stop offset="0%" stop-color="#5ec962" stop-opacity=".7"/>
+            <stop offset="100%" stop-color="#5ec962" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(30, 30)">
+          <rect width="360" height="300" fill="#440154"/>
+          <g opacity=".6">
+            <rect x="0" y="0" width="360" height="80" fill="#3b528b" opacity=".3"/>
+            <rect x="60" y="40" width="240" height="100" fill="#21918c" opacity=".3"/>
+            <rect x="100" y="80" width="200" height="80" fill="#5ec962" opacity=".25"/>
+            <rect x="0" y="180" width="360" height="120" fill="#3b528b" opacity=".25"/>
+          </g>
+          <ellipse cx="200" cy="100" rx="65" ry="40" fill="url(#ccsspot)"/>
+          <ellipse cx="200" cy="100" rx="30" ry="18" fill="#fde725" opacity=".9"/>
+          <ellipse cx="120" cy="180" rx="40" ry="25" fill="url(#ccsspot2)"/>
+          <!-- fault exclusion zone -->
+          <g stroke="#d4553a" stroke-width="1.2" fill="none" opacity=".7">
+            <path d="M290 30 L270 270"/>
+          </g>
+          <rect x="258" y="30" width="24" height="240" fill="#d4553a" opacity=".08"/>
+          <!-- prospect annotation -->
+          <g transform="translate(200, 100)">
+            <circle r="5" fill="none" stroke="#fff" stroke-width="1.3"/>
+            <line x1="5" y1="-5" x2="45" y2="-35" stroke="#fff" stroke-width=".8"/>
+            <text x="48" y="-38" font-family="IBM Plex Mono" font-size="9" fill="#fff" letter-spacing=".05em">SITE A</text>
+            <text x="48" y="-28" font-family="IBM Plex Mono" font-size="8" fill="#fde725">CCRS = 0.78</text>
+          </g>
+          <g transform="translate(120, 180)">
+            <circle r="4" fill="none" stroke="#fff" stroke-width="1"/>
+            <line x1="-4" y1="4" x2="-20" y2="20" stroke="#fff" stroke-width=".8"/>
+            <text x="-22" y="32" font-family="IBM Plex Mono" font-size="9" fill="#5ec962" text-anchor="end">SITE B</text>
+            <text x="-22" y="22" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4" text-anchor="end">CCRS = 0.54</text>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="7" fill="#d4553a">
+            <text x="284" y="150" transform="rotate(90,284,150)">FAULT EXCLUSION</text>
+          </g>
+          <rect width="360" height="300" fill="none" stroke="#2a3a4a"/>
+        </g>
+        <g transform="translate(30, 345)">
+          <rect width="360" height="8" fill="url(#virccs)"/>
+          <g font-family="IBM Plex Mono" font-size="9" fill="#8aa0b4">
+            <text x="0" y="22">0.0</text><text x="90" y="22">0.25</text>
+            <text x="175" y="22">0.50</text><text x="260" y="22">0.75</text>
+            <text x="342" y="22">1.0</text>
+            <text x="180" y="-2" text-anchor="middle" fill="#5a7a9a">CCRS storage suitability</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <ul class="combination-list">
+        <li>
+          <div><div class="method-name">GEOMETRIC MEAN</div><div class="method-formula">P = ∏ pᵢ<sup>wᵢ</sup></div></div>
+          <div class="method-desc"><strong>CCS default.</strong> Non-compensatory weighted AND. A site with excellent injectivity cannot compensate for poor containment. Weights control relative influence: containment typically weighted highest (0.40–0.50).</div>
+        </li>
+        <li>
+          <div><div class="method-name">MINIMUM</div><div class="method-formula">P = min(p₁, p₂, … pₙ)</div></div>
+          <div class="method-desc">The <strong>conservative regulatory choice</strong>. Composite equals the weakest element. Particularly appropriate for Class VI permit submissions where every element must independently demonstrate adequacy.</div>
+        </li>
+        <li>
+          <div><div class="method-name">MIN-WITH-THRESHOLD</div><div class="method-formula">P = min(…) if all pᵢ ≥ τ, else 0</div></div>
+          <div class="method-desc">Extension: any element below a hard cutoff τ forces the cell to zero. <strong>Containment cutoff = 0.3 is recommended</strong> — sites with marginal seal should not appear on a suitability map regardless of other factors.</div>
+        </li>
+        <li>
+          <div><div class="method-name">WEIGHTS OF EVIDENCE</div><div class="method-formula">log(P/1−P) = Σ Wᵢ⁺</div></div>
+          <div class="method-desc">Bayesian posterior calibrated against <strong>known successful storage analogs</strong> (Sleipner, Quest, Decatur). Requires a training dataset of confirmed storage sites and non-sites. Valuable for mature basins.</div>
+        </li>
+      </ul>
+      <div class="ccs-recommend">
+        <strong>CCS recommendation</strong>
+        Default to <code style="font-family:var(--mono);color:var(--ccs-br)">weighted geometric mean</code> with Containment at ≥ 0.40 weight.
+        For regulatory submissions, switch to <code style="font-family:var(--mono);color:var(--ccs-br)">minimum-with-threshold</code> (τ = 0.3 on Containment).
+        Always run weight-perturbation sensitivity — if rank order flips with ±15% weight shift, the discrimination is too weak for site selection.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONFIDENCE ═══════ -->
+<section id="confidence">
+  <div class="eyebrow"><span class="num">05</span> Confidence &amp; Uncertainty</div>
+  <h2>Regulators ask: <em>"How do you know?"</em> The confidence surface answers.</h2>
+  <p class="section-lede">
+    A Class VI permit application requires demonstration that characterization data adequately constrains the subsurface
+    model. The PFA system generates a <strong>per-element confidence surface</strong> via KDE, then combines them into a
+    composite confidence map. Low-confidence zones become targets for additional characterization wells — the
+    system tells you <em>where</em> to invest in more data, not just where to inject.
+  </p>
+  <div class="confidence-grid">
+    <div class="confidence-viz-wrap">
+      <div class="conf-triptych">
+        <div class="conf-panel">
+          <div class="conf-panel-title">Suitability</div>
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="cfav" cx="55%" cy="40%" r="38%"><stop offset="0%" stop-color="#fde725"/><stop offset="35%" stop-color="#5ec962"/><stop offset="70%" stop-color="#21918c"/><stop offset="100%" stop-color="#3b528b"/></radialGradient></defs>
+            <rect width="200" height="150" fill="#440154"/><rect width="200" height="150" fill="url(#cfav)" opacity=".9"/>
+          </svg>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">viridis · [0–1]</div>
+        </div>
+        <div class="conf-panel">
+          <div class="conf-panel-title">Confidence (KDE)</div>
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="ckde" cx="50%" cy="45%" r="28%"><stop offset="0%" stop-color="#fff" stop-opacity=".85"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ckde2" cx="70%" cy="35%" r="18%"><stop offset="0%" stop-color="#fff" stop-opacity=".65"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="#0c1824"/><rect width="200" height="150" fill="url(#ckde)"/><rect width="200" height="150" fill="url(#ckde2)"/>
+            <g fill="#4ecdc4"><circle cx="100" cy="68" r="1.8"/><circle cx="85" cy="78" r="1.8"/><circle cx="110" cy="60" r="1.8"/><circle cx="140" cy="52" r="1.8"/><circle cx="95" cy="55" r="1.5"/><circle cx="150" cy="50" r="1.5"/></g>
+          </svg>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">grayscale · well density</div>
+        </div>
+        <div class="conf-panel">
+          <div class="conf-panel-title">Confidence-Weighted</div>
+          <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="cw" cx="55%" cy="40%" r="38%"><stop offset="0%" stop-color="#fde725"/><stop offset="35%" stop-color="#5ec962"/><stop offset="70%" stop-color="#21918c"/><stop offset="100%" stop-color="#3b528b"/></radialGradient>
+              <radialGradient id="calpha" cx="50%" cy="45%" r="32%"><stop offset="0%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".88"/></radialGradient>
+            </defs>
+            <rect width="200" height="150" fill="#0c1824"/><rect width="200" height="150" fill="url(#cw)" opacity=".9"/><rect width="200" height="150" fill="url(#calpha)"/>
+          </svg>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">suitability × confidence</div>
+        </div>
+      </div>
+      <div class="conf-legend">
+        <div style="line-height:1.7">
+          Low-confidence zones visually fade via alpha blending. For CCS, low-confidence cells directly identify where
+          <strong style="color:var(--text)">additional characterization wells</strong> are needed before a Class VI
+          permit can be defensibly submitted.
+        </div>
+      </div>
+    </div>
+    <div>
+      <ul class="conf-principles">
+        <li><strong>KDE confidence</strong>Gaussian kernel with Sheather–Jones bandwidth, domain-bounded by the project AOI polygon. Bandwidth decoupled from interpolation decay. Each evidence type contributes independently to the confidence of its parent element.</li>
+        <li><strong>Containment-specific threshold</strong>The system flags cells where Containment confidence is below a user-specified minimum (e.g., 0.4). These are "data gap" zones — the suitability score may be high, but it is unreliable because characterization data is insufficient to confirm seal.</li>
+        <li><strong>Weight-perturbation ensemble</strong>Monte Carlo mode: perturb weights ±15% across N realizations. If a site's rank flips between top-5 and bottom-half, the discrimination is too weak. The system reports rank-stability per cell.</li>
+        <li><strong>Regulatory provenance</strong>Every parameter — kernel, bandwidth, decay, background, weight, threshold — serialized to the H2 project database as a JSON provenance blob. The audit report exports to DOCX or Markdown for permit documentation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CASE STUDY: Illinois Basin ═══════ -->
+<section id="case" class="case-study">
+  <div class="eyebrow"><span class="num">06</span> Case Study</div>
+  <div class="case-header">
+    <div>
+      <h2 style="margin-bottom:14px">The Illinois Basin — <em>the proving ground for onshore CCS.</em></h2>
+      <p style="font-size:16px;color:var(--text-dim);line-height:1.7;max-width:700px">
+        The ADM Decatur project injected over one million tonnes of CO₂ into the Cambrian Mt. Simon Sandstone,
+        sealed by the Eau Claire Shale, with comprehensive monitoring confirming containment. The Illinois Basin is
+        the best-characterized onshore CCS target in North America: dense well control, 2D/3D seismic, core data,
+        and a complete stratigraphic framework. The PFA application loads these evidence layers natively and can
+        reproduce — and extend — the published suitability analysis.
+      </p>
+    </div>
+    <div class="case-citation">
+      <div>Finley, R.J. et al., 2014.</div>
+      <div>An assessment of geological carbon</div>
+      <div>sequestration options in the Illinois Basin.</div>
+      <div style="margin-top:10px">U.S. DOE MGSC Partnership.</div>
+      <div>Mt. Simon Sandstone injection &amp; monitoring.</div>
+      <span>Illinois State Geological Survey · Reviewed</span>
+    </div>
+  </div>
+  <div class="case-viz-container">
+    <div class="case-map">
+      <svg viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vircaseccs" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#440154"/><stop offset="33%" stop-color="#3b528b"/>
+            <stop offset="66%" stop-color="#21918c"/><stop offset="85%" stop-color="#5ec962"/>
+            <stop offset="100%" stop-color="#fde725"/>
+          </linearGradient>
+          <radialGradient id="ib1" cx="45%" cy="45%" r="20%">
+            <stop offset="0%" stop-color="#fde725"/><stop offset="100%" stop-color="#fde725" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ib2" cx="55%" cy="60%" r="18%">
+            <stop offset="0%" stop-color="#5ec962" stop-opacity=".8"/><stop offset="100%" stop-color="#5ec962" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="560" height="460" fill="#0a1420"/>
+        <!-- basin outline -->
+        <path d="M120 60 Q250 40, 400 80 Q480 120, 490 240 Q500 370, 380 420 Q250 460, 150 400 Q80 340, 80 220 Q80 100, 120 60 Z"
+              fill="#3b528b" opacity=".3" stroke="#5a7a9a" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- inner basin (deeper, better reservoir) -->
+        <path d="M180 120 Q280 100, 380 140 Q430 180, 430 280 Q430 360, 340 380 Q260 400, 190 360 Q140 310, 140 220 Q140 150, 180 120 Z"
+              fill="#21918c" opacity=".45"/>
+        <!-- sweet spots -->
+        <ellipse cx="270" cy="220" rx="60" ry="45" fill="url(#ib1)"/>
+        <ellipse cx="270" cy="220" rx="28" ry="20" fill="#fde725" opacity=".85"/>
+        <ellipse cx="320" cy="300" rx="45" ry="30" fill="url(#ib2)"/>
+        <!-- coordinate grid -->
+        <g stroke="#2a3a4a" stroke-width=".3" opacity=".4">
+          <line x1="140" y1="40" x2="140" y2="440"/><line x1="280" y1="40" x2="280" y2="440"/>
+          <line x1="420" y1="40" x2="420" y2="440"/>
+          <line x1="60" y1="140" x2="500" y2="140"/><line x1="60" y1="280" x2="500" y2="280"/>
+          <line x1="60" y1="420" x2="500" y2="420"/>
+        </g>
+        <!-- Decatur site marker -->
+        <g transform="translate(270, 220)">
+          <circle r="5" fill="none" stroke="#fff" stroke-width="1.3"/>
+          <line x1="5" y1="-5" x2="50" y2="-40" stroke="#fff" stroke-width=".8"/>
+          <text x="54" y="-44" font-family="IBM Plex Mono" font-size="9" fill="#fff" letter-spacing=".05em">ADM DECATUR</text>
+          <text x="54" y="-33" font-family="IBM Plex Mono" font-size="8" fill="#fde725">CCRS 0.82 · 1 Mt injected</text>
+        </g>
+        <g transform="translate(320, 300)">
+          <circle r="4" fill="none" stroke="#5ec962" stroke-width="1"/>
+          <line x1="4" y1="4" x2="25" y2="25" stroke="#5ec962" stroke-width=".8"/>
+          <text x="28" y="28" font-family="IBM Plex Mono" font-size="9" fill="#5ec962" letter-spacing=".05em">VERMILION CO.</text>
+          <text x="28" y="38" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">CCRS 0.61 · prospective</text>
+        </g>
+        <!-- state labels -->
+        <g font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a" letter-spacing=".08em">
+          <text x="270" y="90" text-anchor="middle">ILLINOIS</text>
+          <text x="430" y="200">INDIANA</text>
+          <text x="130" y="350">MISSOURI</text>
+          <text x="350" y="420">KENTUCKY</text>
+        </g>
+        <!-- title -->
+        <g transform="translate(40, 30)">
+          <text font-family="IBM Plex Mono" font-size="10" fill="#7eeee6" letter-spacing=".08em">ILLINOIS BASIN · MT. SIMON CCRS</text>
+          <text y="12" font-family="IBM Plex Mono" font-size="8" fill="#4a6a8a" letter-spacing=".04em">EPSG:32616 · combination=WGM · background=0.0 (containment)</text>
+        </g>
+        <!-- north arrow + scale -->
+        <g transform="translate(500, 80)"><path d="M0 -18 L-6 8 L0 2 L6 8 Z" fill="#c8d4e0"/><text x="0" y="22" font-family="IBM Plex Mono" font-size="8" fill="#c8d4e0" text-anchor="middle">N</text></g>
+        <g transform="translate(60, 430)">
+          <line x1="0" y1="0" x2="80" y2="0" stroke="#c8d4e0" stroke-width="1"/>
+          <line x1="0" y1="-3" x2="0" y2="3" stroke="#c8d4e0"/><line x1="40" y1="-3" x2="40" y2="3" stroke="#c8d4e0"/><line x1="80" y1="-3" x2="80" y2="3" stroke="#c8d4e0"/>
+          <text x="0" y="14" font-family="IBM Plex Mono" font-size="8" fill="#c8d4e0">0</text>
+          <text x="40" y="14" font-family="IBM Plex Mono" font-size="8" fill="#c8d4e0" text-anchor="middle">50</text>
+          <text x="80" y="14" font-family="IBM Plex Mono" font-size="8" fill="#c8d4e0" text-anchor="middle">100 km</text>
+        </g>
+        <g transform="translate(40, 450)">
+          <rect width="480" height="6" fill="url(#vircaseccs)"/>
+          <text x="0" y="-2" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">0.0</text>
+          <text x="480" y="-2" text-anchor="end" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">1.0 suitability</text>
+        </g>
+      </svg>
+      <div class="case-caption">
+        Composite storage suitability surface for the Illinois Basin Mt. Simon Sandstone. ADM Decatur site (1 Mt CO₂ injected, monitoring confirmed containment)
+        occupies the highest-scoring zone. Illustrative — not registered to source data.
+      </div>
+    </div>
+    <div class="case-table">
+      <div class="case-table-title">Scenario Manifest · 12 Layers · 3 Elements</div>
+      <div class="case-row element"><span class="layer-name">Injectivity</span><span class="layer-weight" style="color:var(--inject-br)">w = 0.30</span></div>
+      <div class="case-row"><span class="layer-name">Core permeability (DST)</span><span class="layer-weight">0.35</span></div>
+      <div class="case-row"><span class="layer-name">Porosity (log-derived)</span><span class="layer-weight">0.30</span></div>
+      <div class="case-row"><span class="layer-name">Formation pressure (MDT)</span><span class="layer-weight">0.20</span></div>
+      <div class="case-row"><span class="layer-name">Lithology (co2_storage)</span><span class="layer-weight">0.15</span></div>
+      <div class="case-row element"><span class="layer-name">Containment</span><span class="layer-weight" style="color:var(--contain-br)">w = 0.45</span></div>
+      <div class="case-row"><span class="layer-name">Eau Claire thickness</span><span class="layer-weight">0.35</span></div>
+      <div class="case-row"><span class="layer-name">Caprock lithology (co2_seal)</span><span class="layer-weight">0.25</span></div>
+      <div class="case-row"><span class="layer-name">Fault proximity (inverted)</span><span class="layer-weight">0.25</span></div>
+      <div class="case-row"><span class="layer-name">Legacy well density (inverted)</span><span class="layer-weight">0.15</span></div>
+      <div class="case-row element"><span class="layer-name">Capacity</span><span class="layer-weight" style="color:var(--capacity-br)">w = 0.25</span></div>
+      <div class="case-row"><span class="layer-name">Mt. Simon thickness</span><span class="layer-weight">0.40</span></div>
+      <div class="case-row"><span class="layer-name">Effective porosity grid</span><span class="layer-weight">0.35</span></div>
+      <div class="case-row"><span class="layer-name">Mineral trapping (co2_react.)</span><span class="layer-weight">0.25</span></div>
+      <div style="margin-top:24px;padding:14px 12px;background:rgba(78,205,196,.06);border-left:2px solid var(--ccs-br);font-size:11px;color:var(--text-dim);line-height:1.6">
+        <strong style="color:var(--ccs-br);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px">Combination</strong>
+        Per-element: weighted geometric mean. Across elements: <strong style="color:var(--text);font-family:var(--mono)">weighted geometric mean</strong> (Containment w=0.45, Injectivity w=0.30, Capacity w=0.25).
+        Background: pessimistic (0.0) for Containment; agnostic (0.5) for others. The Decatur site scored highest consistently across 200 weight-perturbation runs (±15%).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SPECS ═══════ -->
+<section id="specs">
+  <div class="eyebrow"><span class="num">07</span> Technical Specifications</div>
+  <h2>Desktop. <em>Air-gapped if needed.</em> Your subsurface model stays yours.</h2>
+  <p class="section-lede">
+    CCS characterization data is often commercially sensitive or subject to pre-competitive agreements. The application
+    is fully offline-capable with an embedded spatial database — no cloud upload, no third-party dependency. Project files
+    can be version-controlled and submitted alongside a Class VI permit application as auditable records.
+  </p>
+  <div class="specs-wrap">
+    <div class="specs-row"><div class="specs-label">Platform</div><div class="specs-value"><strong>Java 21 · JavaFX 25</strong> · Native desktop: Windows, macOS, Linux. Single-file installer. No browser, no cloud.</div></div>
+    <div class="specs-row"><div class="specs-label">Spatial Engine</div><div class="specs-value"><strong>GeoTools 34.2</strong> · GridCoverage2D raster model · EPSG database (6,000+ CRS) · on-the-fly reprojection.</div></div>
+    <div class="specs-row"><div class="specs-label">Database</div><div class="specs-value"><strong>H2 2.x + H2GIS</strong> embedded · single-file <code style="color:var(--ccs-br)">.pfa</code> project. 317 attribute library entries across Lithology (81), Structure (64), Alteration (52), Hydrogeology (46), and GDE (74) tables — 49 scoring contexts across 4 domains.</div></div>
+    <div class="specs-row"><div class="specs-label">CCS Scoring</div><div class="specs-value"><strong>10 CCS-specific scoring contexts</strong> across three libraries: co2_storage_class, co2_seal_class, co2_reactivity_class (Lithology) · containment_integrity_class, injection_safety_class, storage_volume_class (Structure) · co2_storage_capacity_class, co2_injectivity_class, caprock_quality_class, pressure_management_class (Hydrogeology).</div></div>
+    <div class="specs-row"><div class="specs-label">Input Formats</div><div class="specs-value"><strong>Vector</strong> — Shapefile, GeoJSON, KML · <strong>Raster</strong> — GeoTIFF, ZMAP+, ASCII Grid, Surfer · <strong>Well</strong> — LAS 2.0/3.0, CSV · <strong>Tabular</strong> — CSV, TSV, Excel.</div></div>
+    <div class="specs-row"><div class="specs-label">Combination</div><div class="specs-value">Weighted geometric mean · multiplication · minimum · minimum-with-threshold · OWA · weights-of-evidence. Sensitivity: Monte Carlo weight perturbation with rank-stability report.</div></div>
+    <div class="specs-row"><div class="specs-label">Confidence</div><div class="specs-value">KDE (Sheather–Jones bandwidth, Silverman fallback). Domain-bounded. Kriging variance alternative. Composite confidence: weighted mean or minimum.</div></div>
+    <div class="specs-row"><div class="specs-label">Audit Trail</div><div class="specs-value">Every scenario serialized to project database. Full provenance: scoring functions, decay parameters, weights, backgrounds, thresholds. Exportable as DOCX or Markdown for permit documentation.</div></div>
+    <div class="specs-row"><div class="specs-label">Accessibility</div><div class="specs-value">WCAG 2.1 AA contrast. Viridis default ramp (color-blind-safe). Text labels on all color-coded indicators. Full keyboard navigation.</div></div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta-section">
+  <div class="eyebrow" style="justify-content:center;display:flex"><span class="num">08</span> Get In Touch</div>
+  <h2>Built for <em>permanent sequestration</em>. <br>Not adapted from petroleum risk.</h2>
+  <p class="section-lede">
+    We are working with CCS operators, Class VI permit applicants, and DOE-funded research partnerships.
+    If you are characterizing a saline aquifer, evaluating a depleted reservoir, or building a regional
+    storage atlas — we should talk.
+  </p>
+  <div class="cta-row">
+    <a href="#" class="btn-primary">Request a demo
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+    </a>
+    <a href="#" class="btn-secondary">Download data sheet</a>
+  </div>
+  <div class="cta-note">Class VI permit support · DOE partnership ready</div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div>
+    <div class="foot-brand">Play Fairway Analysis</div>
+    <div style="color:var(--text-faint);font-size:11px;line-height:1.6;max-width:340px">
+      A commercial desktop application for systematic favorability mapping.
+      Multi-domain: petroleum, geothermal, CCS, and mining.
+    </div>
+  </div>
+  <div>
+    <div class="foot-title">Domains</div>
+    <ul>
+      <li><a href="#">Petroleum</a></li>
+      <li><a href="#">Geothermal</a></li>
+      <li><a href="#framework">Carbon Capture</a></li>
+      <li><a href="#">Mining</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="foot-title">Technical</div>
+    <ul>
+      <li><a href="#specs">Specifications</a></li>
+      <li><a href="#">Data model</a></li>
+      <li><a href="#">Scoring engine</a></li>
+      <li><a href="#">API reference</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="foot-title">Resources</div>
+    <ul>
+      <li><a href="#">Documentation</a></li>
+      <li><a href="#">Case studies</a></li>
+      <li><a href="#">Release notes</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  <div class="foot-copy">
+    <div>© 2026 PFA Application · Java 21 · JavaFX 25 · GeoTools 34.2 · H2GIS</div>
+    <div>v0.1.0-dev · CCS Domain Module</div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('section, .strip-item, .element-card, .evidence-card, .pipeline-step').forEach(el => {
+  el.classList.add('reveal'); io.observe(el);
+});
+</script>
+</body>
+</html>
