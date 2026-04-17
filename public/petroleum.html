@@ -1,90 +1,80 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Petroleum Play Fairway Analysis — Meridian Geoscience Ltd</title>
+<title>Petroleum Play Fairway Analysis â€” Meridian Geoscience Ltd</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,200;0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
 <style>
 :root {
   --bg:#0a1420;--panel:#0f1c2a;--section:#1a2a3a;--header:#0c1824;
   --border:#2a3a4a;--border-l:#1a2a3a;--accent:#5a8ab5;--accent-dim:#2e5578;--accent-br:#7ab0d8;
   --text:#c8d4e0;--text-dim:#8aa0b4;--text-faint:#4a6a8a;
   --green:#5BA855;--amber:#C97B1A;--red:#D4553A;
-  /* petroleum accent: warm gold */
   --petro:#d4a84b;--petro-br:#f0cc7a;--petro-deep:#5a4420;
-  /* five element colors (from wireframe) */
   --el-res:#2E86AB;--el-src:#D4553A;--el-seal:#7B9E42;--el-trap:#C97B1A;--el-chg:#9B59B6;
   --viridis-0:#440154;--viridis-25:#3b528b;--viridis-50:#21918c;--viridis-75:#5ec962;--viridis-100:#fde725;
   --sans:'IBM Plex Sans',-apple-system,system-ui,sans-serif;
   --serif:'IBM Plex Serif',Georgia,serif;
   --mono:'IBM Plex Mono','Consolas','Menlo',monospace;
+  --page-selection: var(--petro);
+  --overlay-grid-image: linear-gradient(to right,rgba(212,168,75,.02) 1px,transparent 1px),linear-gradient(to bottom,rgba(212,168,75,.02) 1px,transparent 1px);
+  --overlay-glow-image: radial-gradient(circle at 20% 30%,rgba(212,168,75,.04) 0%,transparent 40%),radial-gradient(circle at 80% 70%,rgba(155,89,182,.03) 0%,transparent 40%);
+  --nav-link-gap: 28px;
+  --hero-columns: 1.1fr 1fr;
+  --hero-gap: 48px;
+  --hero-glow-top: 50%;
+  --hero-glow-right: -200px;
+  --hero-glow-left: auto;
+  --hero-glow-width: 800px;
+  --hero-glow-height: 800px;
+  --hero-glow-transform: translateY(-50%);
+  --hero-glow: radial-gradient(circle,rgba(212,168,75,.12) 0%,rgba(212,168,75,.02) 40%,transparent 70%);
+  --hero-tag-color: var(--petro-br);
+  --hero-tag-border: rgba(212,168,75,.3);
+  --hero-tag-bg: rgba(212,168,75,.05);
+  --hero-tag-dot: var(--petro-br);
+  --hero-meta-margin-top: 16px;
+  --hero-lede-max-width: 560px;
+  --btn-primary-bg: var(--petro-br);
+  --eyebrow-color: var(--petro-br);
+  --logo-domain-color: var(--petro-br);
+  --h1-font: var(--serif);
+  --h1-size: clamp(44px,5.6vw,80px);
+  --h2-font: var(--serif);
+  --h2-size: clamp(32px,3.8vw,52px);
+  --section-lede-margin-bottom: 60px;
+  --strip-columns: repeat(5,1fr);
+  --strip-gap: 40px;
+  --strip-item-padding-left: 18px;
+  --strip-number-font: var(--serif);
+  --strip-number-weight: 300;
+  --strip-number-size: 42px;
+  --strip-unit-size: 12px;
+  --strip-label-size: 10px;
+  --strip-label-margin-top: 8px;
+  --specs-accent: var(--petro-br);
+  --cta-glow: radial-gradient(ellipse at center,rgba(212,168,75,.1) 0%,transparent 50%);
+  --foot-brand-font: var(--serif);
+  --foot-brand-weight: 300;
+  --foot-brand-style: italic;
+  --foot-brand-margin-bottom: 10px;
+  --strip-columns-tablet: repeat(3,1fr);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);font-weight:400;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:var(--petro);color:var(--bg)}
-body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(to right,rgba(212,168,75,.02) 1px,transparent 1px),linear-gradient(to bottom,rgba(212,168,75,.02) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;z-index:1}
-body::after{content:"";position:fixed;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(212,168,75,.04) 0%,transparent 40%),radial-gradient(circle at 80% 70%,rgba(155,89,182,.03) 0%,transparent 40%);pointer-events:none;z-index:0}
 
-nav{position:fixed;top:0;left:0;right:0;background:rgba(10,20,32,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-l);z-index:100;padding:14px 48px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--text);text-decoration:none}
-.logo .mark{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center}
-.logo .mark svg{width:20px;height:20px}
-.logo .sep{color:var(--text-faint)}
-.logo .domain{color:var(--petro-br);font-weight:400}
-nav ul{display:flex;gap:28px;list-style:none;font-size:12px;font-family:var(--mono);letter-spacing:.05em}
-nav ul a{color:var(--text-dim);text-decoration:none;transition:color .15s}
-nav ul a:hover{color:var(--text)}
-.nav-cta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--bg);background:var(--petro-br);padding:8px 16px;border:none;cursor:pointer;text-transform:uppercase;transition:background .15s}
 .nav-cta:hover{background:var(--petro);color:var(--text)}
-
-.hero{position:relative;min-height:100vh;padding:160px 48px 80px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;z-index:2;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-200px;top:50%;width:800px;height:800px;transform:translateY(-50%);background:radial-gradient(circle,rgba(212,168,75,.12) 0%,rgba(212,168,75,.02) 40%,transparent 70%);pointer-events:none;z-index:-1;filter:blur(20px)}
-.hero-tag{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--petro-br);margin-bottom:40px;padding:6px 12px;border:1px solid rgba(212,168,75,.3);background:rgba(212,168,75,.05);width:fit-content}
-.hero-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--petro-br);box-shadow:0 0 10px var(--petro-br);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-h1{font-family:var(--serif);font-weight:200;font-size:clamp(44px,5.6vw,80px);line-height:1.02;letter-spacing:-.02em;margin-bottom:32px;color:var(--text)}
 h1 em{font-style:italic;font-weight:300;color:var(--petro-br)}
-h1 .stack{display:block;font-family:var(--sans);font-size:.42em;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--text-dim);margin-top:20px}
-h1 .stack span{display:inline-block;margin-right:18px}
-h1 .stack .plus{color:var(--text-faint);margin:0 4px}
-.hero-lede{font-size:17px;color:var(--text-dim);max-width:560px;margin-bottom:40px;line-height:1.65}
-.hero-lede strong{color:var(--text);font-weight:500}
-.hero-cta{display:flex;gap:16px;align-items:center}
-.btn-primary,.btn-secondary{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 24px;border:none;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
-.btn-primary{background:var(--petro-br);color:var(--bg)}
-.btn-primary:hover{background:#fff}
-.btn-secondary{background:transparent;color:var(--text-dim);border:1px solid var(--border)}
-.btn-secondary:hover{color:var(--text);border-color:var(--accent)}
-.hero-viz{position:relative;width:100%}
-.hero-viz svg{width:100%;height:auto;display:block}
-.hero-meta{display:flex;justify-content:space-between;margin-top:16px;font-family:var(--mono);font-size:10px;color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase}
+h2 em{font-style:italic;color:var(--petro-br)}
 
-.strip{position:relative;z-index:2;padding:40px 48px;border-top:1px solid var(--border-l);border-bottom:1px solid var(--border-l);display:grid;grid-template-columns:repeat(5,1fr);gap:40px;background:rgba(10,20,32,.5)}
-.strip-item{padding-left:18px}
 .strip-item:nth-child(1){border-left:2px solid var(--el-res)}
 .strip-item:nth-child(2){border-left:2px solid var(--el-src)}
 .strip-item:nth-child(3){border-left:2px solid var(--el-seal)}
 .strip-item:nth-child(4){border-left:2px solid var(--el-trap)}
 .strip-item:nth-child(5){border-left:2px solid var(--el-chg)}
-.strip-num{font-family:var(--serif);font-weight:300;font-size:42px;line-height:1;color:var(--text);display:flex;align-items:baseline;gap:4px}
-.strip-num .unit{font-family:var(--mono);font-size:12px;color:var(--text-dim);font-weight:400}
-.strip-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-top:8px}
 
-section{position:relative;z-index:2;padding:120px 48px;max-width:1440px;margin:0 auto}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--petro-br);margin-bottom:20px;display:inline-flex;align-items:center;gap:10px}
-.eyebrow::before{content:"§";color:var(--text-faint)}
-.eyebrow .num{color:var(--text-faint);font-weight:300}
-h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.8vw,52px);line-height:1.1;letter-spacing:-.01em;margin-bottom:32px;max-width:900px}
-h2 em{font-style:italic;color:var(--petro-br)}
-h3{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.02em;margin-bottom:12px;color:var(--text)}
-.section-lede{font-size:17px;color:var(--text-dim);max-width:760px;line-height:1.7;margin-bottom:60px}
-.section-lede strong{color:var(--text);font-weight:500}
-
-/* five-element cards */
 .elements-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:80px;align-items:center}
 .coincidence-viz{width:100%}
 .coincidence-viz svg{width:100%;height:auto}
@@ -109,7 +99,6 @@ h3{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.02em;m
 .element-components li:last-child{border-bottom:none}
 .element-components .kind{color:var(--text-faint);font-size:9px}
 
-/* evidence */
 .evidence-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .evidence-card{background:var(--panel);border:1px solid var(--border-l);display:flex;flex-direction:column;transition:border-color .2s}
 .evidence-card:hover{border-color:var(--accent-dim)}
@@ -122,7 +111,6 @@ h3{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.02em;m
 .evidence-format{margin-top:14px;padding-top:14px;border-top:1px solid var(--border-l);display:flex;gap:8px;flex-wrap:wrap}
 .fmt{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);background:var(--header);padding:3px 7px;border:1px solid var(--border-l)}
 
-/* hierarchy */
 .hierarchy-section{background:linear-gradient(180deg,transparent 0%,rgba(15,28,42,.5) 50%,transparent 100%)}
 .hierarchy-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
 .hierarchy-diagram{background:var(--panel);border:1px solid var(--border-l);padding:32px;overflow-x:auto}
@@ -135,7 +123,6 @@ h3{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.02em;m
 .level-desc{font-size:14px;color:var(--text-dim);line-height:1.65}
 .level-desc strong{color:var(--text);font-weight:500}
 
-/* composite */
 .composite-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
 .composite-viz{background:var(--panel);border:1px solid var(--border-l);padding:24px}
 .composite-viz svg{width:100%;height:auto;display:block}
@@ -149,7 +136,6 @@ h3{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.02em;m
 .petro-recommend{background:rgba(212,168,75,.06);border-left:2px solid var(--petro-br);padding:18px;margin-top:24px;font-size:13px;color:var(--text-dim);line-height:1.6}
 .petro-recommend strong{color:var(--petro-br);display:block;margin-bottom:6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 
-/* confidence */
 .confidence-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}
 .confidence-viz-wrap{background:var(--panel);border:1px solid var(--border-l)}
 .conf-triptych{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border-l)}
@@ -163,7 +149,6 @@ h3{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.02em;m
 .conf-principles li:last-child{border-bottom:none}
 .conf-principles strong{display:block;color:var(--text);font-weight:500;margin-bottom:4px;font-family:var(--mono);font-size:12px;letter-spacing:.05em}
 
-/* case study */
 .case-study{background:linear-gradient(180deg,transparent 0%,rgba(15,28,42,.6) 50%,transparent 100%)}
 .case-header{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:end;margin-bottom:60px}
 .case-citation{font-family:var(--mono);font-size:12px;color:var(--text-faint);line-height:1.7;border-left:2px solid var(--border);padding-left:16px}
@@ -179,51 +164,13 @@ h3{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.02em;m
 .case-row.element{margin-top:16px;padding:10px 12px;background:var(--header);border-bottom:none}
 .case-row.element .layer-name{color:var(--text);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
 
-/* specs */
-.specs-wrap{border:1px solid var(--border-l);background:var(--panel)}
-.specs-row{display:grid;grid-template-columns:1fr 3fr;padding:20px 32px;border-bottom:1px solid var(--border-l);align-items:start}
-.specs-row:last-child{border-bottom:none}
-.specs-row:nth-child(even){background:rgba(12,24,36,.4)}
-.specs-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--petro-br);padding-top:2px}
-.specs-value{font-family:var(--mono);font-size:13px;color:var(--text-dim);line-height:1.7}
-.specs-value strong{color:var(--text);font-weight:500}
-
-.cta-section{padding:140px 48px;text-align:center;position:relative;overflow:hidden}
-.cta-section::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(212,168,75,.1) 0%,transparent 50%);z-index:-1}
-.cta-section h2{margin:0 auto 24px;max-width:900px;text-align:center}
-.cta-section .section-lede{margin:0 auto 48px;text-align:center}
-.cta-row{display:flex;gap:16px;justify-content:center}
-.cta-note{font-family:var(--mono);font-size:11px;color:var(--text-faint);margin-top:32px;letter-spacing:.08em}
-
-footer{border-top:1px solid var(--border-l);padding:48px 48px 28px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;font-family:var(--mono);font-size:12px;color:var(--text-dim);background:var(--header);position:relative;z-index:2}
-footer .foot-title{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);margin-bottom:14px}
-footer ul{list-style:none}
-footer ul li{padding:4px 0}
-footer a{color:var(--text-dim);text-decoration:none}
-footer a:hover{color:var(--text)}
-.foot-brand{font-family:var(--serif);font-style:italic;font-weight:300;font-size:18px;color:var(--text);margin-bottom:10px}
-.foot-copy{font-size:11px;color:var(--text-faint);grid-column:1/-1;padding-top:24px;border-top:1px solid var(--border-l);display:flex;justify-content:space-between}
-
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
 @media(max-width:1100px){
-  .hero{grid-template-columns:1fr;padding:140px 32px 60px}
-  .strip{grid-template-columns:repeat(3,1fr);gap:24px;padding:32px}
-  section{padding:80px 32px}
   .elements-intro,.composite-grid,.confidence-grid,.case-header,.case-viz-container,.hierarchy-grid{grid-template-columns:1fr;gap:40px}
   .elements-grid{grid-template-columns:repeat(3,1fr)}
   .evidence-grid{grid-template-columns:1fr 1fr}
-  nav{padding:14px 24px}
-  nav ul{display:none}
-  footer{grid-template-columns:1fr 1fr;padding:32px 24px}
 }
 @media(max-width:600px){
-  .strip{grid-template-columns:1fr}
   .elements-grid,.evidence-grid{grid-template-columns:1fr}
-  .hero-cta{flex-direction:column;align-items:stretch}
-  nav{padding:12px 16px}
-  section{padding:60px 20px}
 }
 </style>
 </head>
@@ -257,12 +204,12 @@ footer a:hover{color:var(--text)}
       surface.
       <span class="stack">
         <span>Basin-scale risk mapping</span>
-        <span class="plus">·</span>
+        <span class="plus">Â·</span>
         <span>reproducible, auditable, quantitative</span>
       </span>
     </h1>
     <p class="hero-lede">
-      The method the industry has used for three decades — now in a <strong>commercial-grade desktop application</strong>.
+      The method the industry has used for three decades â€” now in a <strong>commercial-grade desktop application</strong>.
       Score reservoir, source, seal, trap, and charge evidence into calibrated [0, 1] surfaces. Propagate with explicit
       spatial models. Combine into a composite Common Risk Segment map with <strong>paired confidence</strong>
       and full provenance audit trail.
@@ -361,18 +308,18 @@ footer a:hover{color:var(--text)}
       </g>
     </svg>
     <div class="hero-meta">
-      <span>fig. 01 · complete petroleum system</span>
-      <span>reservoir · source · seal · trap · charge</span>
+      <span>fig. 01 Â· complete petroleum system</span>
+      <span>reservoir Â· source Â· seal Â· trap Â· charge</span>
     </div>
   </div>
 </header>
 
 <!-- STATS STRIP -->
 <div class="strip">
-  <div class="strip-item"><div class="strip-num">74</div><div class="strip-label">GDE library entries<br>reservoir · source · seal</div></div>
-  <div class="strip-item"><div class="strip-num">81</div><div class="strip-label">Lithology entries<br>reservoir quality · seal quality</div></div>
-  <div class="strip-item"><div class="strip-num">64</div><div class="strip-label">Structural domains<br>trap · seal integrity · migration</div></div>
-  <div class="strip-item"><div class="strip-num">4</div><div class="strip-label">Hierarchy levels<br>play · element · component · proxy</div></div>
+  <div class="strip-item"><div class="strip-num">74</div><div class="strip-label">GDE library entries<br>reservoir Â· source Â· seal</div></div>
+  <div class="strip-item"><div class="strip-num">81</div><div class="strip-label">Lithology entries<br>reservoir quality Â· seal quality</div></div>
+  <div class="strip-item"><div class="strip-num">64</div><div class="strip-label">Structural domains<br>trap Â· seal integrity Â· migration</div></div>
+  <div class="strip-item"><div class="strip-num">4</div><div class="strip-label">Hierarchy levels<br>play Â· element Â· component Â· proxy</div></div>
   <div class="strip-item"><div class="strip-num">5</div><div class="strip-label">Combination methods<br>geometric mean default</div></div>
 </div>
 
@@ -390,7 +337,7 @@ footer a:hover{color:var(--text)}
   <div class="elements-intro">
     <div class="coincidence-viz">
       <svg viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg">
-        <!-- Five overlapping circles — petroleum elements -->
+        <!-- Five overlapping circles â€” petroleum elements -->
         <defs>
           <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2E86AB" stop-opacity=".45"/><stop offset="100%" stop-color="#2E86AB" stop-opacity=".05"/></radialGradient>
           <radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D4553A" stop-opacity=".45"/><stop offset="100%" stop-color="#D4553A" stop-opacity=".05"/></radialGradient>
@@ -421,14 +368,14 @@ footer a:hover{color:var(--text)}
         Each element decomposes into components.
       </h3>
       <p style="font-size:15px;color:var(--text-dim);line-height:1.75;margin-bottom:18px">
-        Reservoir is not a single number — it decomposes into <strong style="color:var(--text)">Presence</strong>
+        Reservoir is not a single number â€” it decomposes into <strong style="color:var(--text)">Presence</strong>
         (is there sand at all?) and <strong style="color:var(--text)">Effectiveness</strong> (does it have adequate
         porosity and permeability?). Source decomposes into Presence, Richness, and Maturity. The PFA application
-        supports this hierarchy natively: Play → Element → Component → Proxy, with combination at each level.
+        supports this hierarchy natively: Play â†’ Element â†’ Component â†’ Proxy, with combination at each level.
       </p>
       <p style="font-size:15px;color:var(--text-dim);line-height:1.75">
         The same GDE polygon map can serve as a proxy for Reservoir Presence, Source Presence, and Seal Presence
-        simultaneously — the system reads the appropriate column from the <strong style="color:var(--text)">74-entry
+        simultaneously â€” the system reads the appropriate column from the <strong style="color:var(--text)">74-entry
         GDE Library</strong> for each context. Multi-context reuse of data layers is not a workaround; it is the
         designed workflow.
       </p>
@@ -442,10 +389,10 @@ footer a:hover{color:var(--text)}
       <div class="element-subtitle">presence + effectiveness</div>
       <p class="element-body">Does porous, permeable rock exist at the target horizon? The GDE Library provides reservoir_presence_prob directly as a calibrated [0, 1] value. Effectiveness scored from porosity, N:G, and permeability data.</p>
       <ul class="element-components">
-        <li><span>GDE map (reservoir presence)</span><span class="kind">polygon · GDE</span></li>
-        <li><span>Porosity (log-derived)</span><span class="kind">points · kriging</span></li>
-        <li><span>Net-to-Gross</span><span class="kind">points · interp.</span></li>
-        <li><span>Lithology (reservoir quality)</span><span class="kind">polygon · lookup</span></li>
+        <li><span>GDE map (reservoir presence)</span><span class="kind">polygon Â· GDE</span></li>
+        <li><span>Porosity (log-derived)</span><span class="kind">points Â· kriging</span></li>
+        <li><span>Net-to-Gross</span><span class="kind">points Â· interp.</span></li>
+        <li><span>Lithology (reservoir quality)</span><span class="kind">polygon Â· lookup</span></li>
       </ul>
     </div>
     <div class="element-card src">
@@ -454,10 +401,10 @@ footer a:hover{color:var(--text)}
       <div class="element-subtitle">presence + richness + maturity</div>
       <p class="element-body">Has organic-rich rock been buried deeply enough to generate hydrocarbons? Source potential from GDE Library, richness from TOC measurements, maturity from vitrinite reflectance and Tmax.</p>
       <ul class="element-components">
-        <li><span>GDE map (source potential)</span><span class="kind">polygon · GDE</span></li>
-        <li><span>TOC (wt%)</span><span class="kind">points · wells</span></li>
-        <li><span>Vitrinite reflectance (Ro%)</span><span class="kind">points · wells</span></li>
-        <li><span>Tmax (°C)</span><span class="kind">points · wells</span></li>
+        <li><span>GDE map (source potential)</span><span class="kind">polygon Â· GDE</span></li>
+        <li><span>TOC (wt%)</span><span class="kind">points Â· wells</span></li>
+        <li><span>Vitrinite reflectance (Ro%)</span><span class="kind">points Â· wells</span></li>
+        <li><span>Tmax (Â°C)</span><span class="kind">points Â· wells</span></li>
       </ul>
     </div>
     <div class="element-card seal">
@@ -466,10 +413,10 @@ footer a:hover{color:var(--text)}
       <div class="element-subtitle">presence + effectiveness</div>
       <p class="element-body">Is there a laterally continuous, ductile, low-permeability cap above the reservoir? GDE and Lithology Libraries provide seal scoring. Thickness and capillary pressure data quantify effectiveness.</p>
       <ul class="element-components">
-        <li><span>GDE map (seal potential)</span><span class="kind">polygon · GDE</span></li>
-        <li><span>Lithology (seal quality)</span><span class="kind">polygon · lookup</span></li>
-        <li><span>Seal thickness (isopach)</span><span class="kind">raster · seismic</span></li>
-        <li><span>Capillary entry pressure</span><span class="kind">points · lab</span></li>
+        <li><span>GDE map (seal potential)</span><span class="kind">polygon Â· GDE</span></li>
+        <li><span>Lithology (seal quality)</span><span class="kind">polygon Â· lookup</span></li>
+        <li><span>Seal thickness (isopach)</span><span class="kind">raster Â· seismic</span></li>
+        <li><span>Capillary entry pressure</span><span class="kind">points Â· lab</span></li>
       </ul>
     </div>
     <div class="element-card trap">
@@ -478,10 +425,10 @@ footer a:hover{color:var(--text)}
       <div class="element-subtitle">presence + integrity</div>
       <p class="element-body">Is there a structural or stratigraphic geometry that focuses hydrocarbon accumulation? Structural closure maps, four-way dip closure, and fault-seal risk from the Structure Library.</p>
       <ul class="element-components">
-        <li><span>Structural closure</span><span class="kind">raster · depth map</span></li>
+        <li><span>Structural closure</span><span class="kind">raster Â· depth map</span></li>
         <li><span>Fault seal risk</span><span class="kind">structure lookup</span></li>
-        <li><span>Four-way dip closure</span><span class="kind">raster · derived</span></li>
-        <li><span>Stratigraphic pinchout</span><span class="kind">raster · seismic</span></li>
+        <li><span>Four-way dip closure</span><span class="kind">raster Â· derived</span></li>
+        <li><span>Stratigraphic pinchout</span><span class="kind">raster Â· seismic</span></li>
       </ul>
     </div>
     <div class="element-card chg">
@@ -490,9 +437,9 @@ footer a:hover{color:var(--text)}
       <div class="element-subtitle">migration + timing</div>
       <p class="element-body">Did hydrocarbons migrate to the trap, and did the trap exist when charge arrived? Kitchen proximity, migration fairway modeling, and burial-history timing constraints.</p>
       <ul class="element-components">
-        <li><span>Kitchen proximity</span><span class="kind">raster · distance</span></li>
-        <li><span>Migration fairway model</span><span class="kind">raster · modeled</span></li>
-        <li><span>Burial history (timing)</span><span class="kind">raster · 1D model</span></li>
+        <li><span>Kitchen proximity</span><span class="kind">raster Â· distance</span></li>
+        <li><span>Migration fairway model</span><span class="kind">raster Â· modeled</span></li>
+        <li><span>Burial history (timing)</span><span class="kind">raster Â· 1D model</span></li>
       </ul>
     </div>
   </div>
@@ -527,7 +474,7 @@ footer a:hover{color:var(--text)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">polygon · depositional</div>
+        <div class="evidence-kind">polygon Â· depositional</div>
         <div class="evidence-name">GDE Map</div>
         <p class="evidence-desc">The workhorse of petroleum PFA. The 74-entry GDE Library auto-populates reservoir_presence_prob, source_potential, and seal_potential. One map, three element contexts.</p>
         <div class="evidence-format"><span class="fmt">SHP</span><span class="fmt">GeoJSON</span></div>
@@ -558,7 +505,7 @@ footer a:hover{color:var(--text)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point · geochemical</div>
+        <div class="evidence-kind">point Â· geochemical</div>
         <div class="evidence-name">Source Rock TOC</div>
         <p class="evidence-desc">Total Organic Carbon measurements from well cuttings and cores. Scored with a piecewise-linear function: below 0.5 wt% = no source potential; above 2.5 wt% = excellent.</p>
         <div class="evidence-format"><span class="fmt">CSV</span><span class="fmt">LAS</span></div>
@@ -584,7 +531,7 @@ footer a:hover{color:var(--text)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point · petrophysical</div>
+        <div class="evidence-kind">point Â· petrophysical</div>
         <div class="evidence-name">Reservoir Porosity</div>
         <p class="evidence-desc">Log-derived effective porosity at reservoir depth. Scored monotonic-increasing with a minimum cutoff. Combined with N:G as proxies for the Reservoir Effectiveness component.</p>
         <div class="evidence-format"><span class="fmt">LAS</span><span class="fmt">CSV</span></div>
@@ -609,7 +556,7 @@ footer a:hover{color:var(--text)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster · structural</div>
+        <div class="evidence-kind">raster Â· structural</div>
         <div class="evidence-name">Structural Closure</div>
         <p class="evidence-desc">Depth-to-top-reservoir map from seismic interpretation. The system computes four-way dip closure and closure area. Scored with sigmoid: larger closure = higher trap probability.</p>
         <div class="evidence-format"><span class="fmt">GeoTIFF</span><span class="fmt">ZMAP</span></div>
@@ -633,9 +580,9 @@ footer a:hover{color:var(--text)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point · thermal</div>
+        <div class="evidence-kind">point Â· thermal</div>
         <div class="evidence-name">Vitrinite Reflectance</div>
-        <p class="evidence-desc">Ro% measurements defining thermal maturity windows: immature (&lt; 0.5%), oil window (0.6–1.3%), gas window (&gt; 1.3%). Scored with bell function peaked at the target hydrocarbon phase.</p>
+        <p class="evidence-desc">Ro% measurements defining thermal maturity windows: immature (&lt; 0.5%), oil window (0.6â€“1.3%), gas window (&gt; 1.3%). Scored with bell function peaked at the target hydrocarbon phase.</p>
         <div class="evidence-format"><span class="fmt">CSV</span><span class="fmt">LAS</span></div>
       </div>
     </div>
@@ -660,7 +607,7 @@ footer a:hover{color:var(--text)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster · stratigraphic</div>
+        <div class="evidence-kind">raster Â· stratigraphic</div>
         <div class="evidence-name">Seal Thickness</div>
         <p class="evidence-desc">Caprock isopach from seismic interpretation. Thicker seal = higher containment probability. Scored monotonic-increasing with a minimum-thickness cutoff for adequacy.</p>
         <div class="evidence-format"><span class="fmt">GeoTIFF</span><span class="fmt">ZMAP</span></div>
@@ -682,7 +629,7 @@ footer a:hover{color:var(--text)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster · potential field</div>
+        <div class="evidence-kind">raster Â· potential field</div>
         <div class="evidence-name">Bouguer Gravity</div>
         <p class="evidence-desc">Regional gravity grid illuminates basement architecture, basin depth, and structural geometry. Gravity lows track deep basins (mature source kitchens); gradients localize buried faults.</p>
         <div class="evidence-format"><span class="fmt">GeoTIFF</span><span class="fmt">ZMAP</span></div>
@@ -710,7 +657,7 @@ footer a:hover{color:var(--text)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster · modeled</div>
+        <div class="evidence-kind">raster Â· modeled</div>
         <div class="evidence-name">Kitchen Proximity</div>
         <p class="evidence-desc">Euclidean or fairway-model distance from the mature source kitchen. Scored monotonic-decreasing: closer to the kitchen = higher charge probability. Structural grain controls migration directionality.</p>
         <div class="evidence-format"><span class="fmt">GeoTIFF</span><span class="fmt">ZMAP</span></div>
@@ -722,7 +669,7 @@ footer a:hover{color:var(--text)}
 <!-- HIERARCHY -->
 <section id="hierarchy" class="hierarchy-section">
   <div class="eyebrow"><span class="num">03</span> Hierarchical Scoring</div>
-  <h2>Play → Element → Component → Proxy. <em>Combination at every level.</em></h2>
+  <h2>Play â†’ Element â†’ Component â†’ Proxy. <em>Combination at every level.</em></h2>
   <p class="section-lede">
     The SWSS v2.0 scoring system operates on a <strong>four-level hierarchy</strong>. Each proxy produces a scored raster.
     Proxies combine into component scores. Components combine into element CRS maps. Elements combine into the
@@ -819,8 +766,8 @@ footer a:hover{color:var(--text)}
 
         <!-- combination arrows -->
         <g font-family="IBM Plex Mono" font-size="7" fill="#d4a84b">
-          <text x="320" y="60" text-anchor="middle">∏ pᵢ<tspan font-size="5" baseline-shift="super">wᵢ</tspan></text>
-          <text x="80" y="150" text-anchor="middle">∏ wgm</text>
+          <text x="320" y="60" text-anchor="middle">âˆ páµ¢<tspan font-size="5" baseline-shift="super">wáµ¢</tspan></text>
+          <text x="80" y="150" text-anchor="middle">âˆ wgm</text>
         </g>
       </svg>
     </div>
@@ -828,9 +775,9 @@ footer a:hover{color:var(--text)}
       <h3>Every level has its own combination.</h3>
       <ul class="hierarchy-levels">
         <li><div class="level-badge">Proxy</div><div class="level-desc"><strong>Score one data layer.</strong> Apply a scoring function (continuous or categorical) and a spatial influence model. Output: one scored raster [0, 1].</div></li>
-        <li><div class="level-badge">Component</div><div class="level-desc"><strong>Combine proxies → component.</strong> Reservoir Effectiveness = f(porosity, N:G, permeability). Default: weighted geometric mean. Single-proxy components skip combination.</div></li>
-        <li><div class="level-badge">Element</div><div class="level-desc"><strong>Combine components → element CRS.</strong> Reservoir = f(Presence, Effectiveness). Output: the Common Risk Segment map for one petroleum system element.</div></li>
-        <li><div class="level-badge">Play</div><div class="level-desc"><strong>Combine elements → CCRS.</strong> Composite = f(Reservoir, Source, Seal, Trap, Charge). Output: the play-level prospectivity surface with paired confidence.</div></li>
+        <li><div class="level-badge">Component</div><div class="level-desc"><strong>Combine proxies â†’ component.</strong> Reservoir Effectiveness = f(porosity, N:G, permeability). Default: weighted geometric mean. Single-proxy components skip combination.</div></li>
+        <li><div class="level-badge">Element</div><div class="level-desc"><strong>Combine components â†’ element CRS.</strong> Reservoir = f(Presence, Effectiveness). Output: the Common Risk Segment map for one petroleum system element.</div></li>
+        <li><div class="level-badge">Play</div><div class="level-desc"><strong>Combine elements â†’ CCRS.</strong> Composite = f(Reservoir, Source, Seal, Trap, Charge). Output: the play-level prospectivity surface with paired confidence.</div></li>
       </ul>
       <div style="margin-top:24px;padding:16px 18px;background:rgba(212,168,75,.08);border-left:2px solid var(--petro-br);font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--text-dim)">
         <strong style="color:var(--petro-br)">Multiple plays per project.</strong> A basin may host several concurrent plays
@@ -848,7 +795,7 @@ footer a:hover{color:var(--text)}
 
   <div class="composite-grid">
     <div class="composite-viz">
-      <div class="composite-title">CCRS — Composite Common Risk Segment</div>
+      <div class="composite-title">CCRS â€” Composite Common Risk Segment</div>
       <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="vir2" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#440154"/><stop offset="33%" stop-color="#3b528b"/><stop offset="66%" stop-color="#21918c"/><stop offset="100%" stop-color="#fde725"/></linearGradient>
@@ -881,20 +828,20 @@ footer a:hover{color:var(--text)}
     </div>
     <div>
       <ul class="combination-list">
-        <li><div><div class="method-name">GEOMETRIC MEAN</div><div class="method-formula">P = ∏ pᵢ<sup>wᵢ</sup> · floor 0.01</div></div>
+        <li><div><div class="method-name">GEOMETRIC MEAN</div><div class="method-formula">P = âˆ páµ¢<sup>wáµ¢</sup> Â· floor 0.01</div></div>
           <div class="method-desc"><strong>Petroleum default.</strong> Non-compensatory: if any element scores zero, the composite is near-zero. Weights control relative influence. Floor at 0.01 prevents exact-zero propagation from a single marginal element.</div></li>
-        <li><div><div class="method-name">MULTIPLICATION</div><div class="method-formula">P = ∏ pᵢ</div></div>
-          <div class="method-desc">Probabilistic AND. Assumes independence. <strong>Severely punishing</strong> — appropriate when elements are verifiably independent and the analyst wants the strictest possible risk assessment.</div></li>
-        <li><div><div class="method-name">MINIMUM</div><div class="method-formula">P = min(p₁, p₂, … pₙ)</div></div>
+        <li><div><div class="method-name">MULTIPLICATION</div><div class="method-formula">P = âˆ páµ¢</div></div>
+          <div class="method-desc">Probabilistic AND. Assumes independence. <strong>Severely punishing</strong> â€” appropriate when elements are verifiably independent and the analyst wants the strictest possible risk assessment.</div></li>
+        <li><div><div class="method-name">MINIMUM</div><div class="method-formula">P = min(pâ‚, pâ‚‚, â€¦ pâ‚™)</div></div>
           <div class="method-desc">Liebig limiting factor. Composite = weakest element. Useful when one element dominates risk (e.g., frontier source presence).</div></li>
-        <li><div><div class="method-name">OWA</div><div class="method-formula">P = Σ wᵢ · p<sub>(i)</sub></div></div>
+        <li><div><div class="method-name">OWA</div><div class="method-formula">P = Î£ wáµ¢ Â· p<sub>(i)</sub></div></div>
           <div class="method-desc">Ordered weighted average with adjustable AND-OR continuum. ORness = 0 is pure AND; ORness = 1 is pure OR. For sensitivity exploration.</div></li>
-        <li><div><div class="method-name">WEIGHTS OF EVIDENCE</div><div class="method-formula">log(P/1−P) = Σ Wᵢ⁺</div></div>
+        <li><div><div class="method-name">WEIGHTS OF EVIDENCE</div><div class="method-formula">log(P/1âˆ’P) = Î£ Wáµ¢âº</div></div>
           <div class="method-desc">Bayesian posterior on log-odds scale, calibrated from <strong>known discoveries and dry holes</strong>. The gold standard when training data exists.</div></li>
       </ul>
       <div class="petro-recommend">
         <strong>Petroleum recommendation</strong>
-        Default to <code style="font-family:var(--mono);color:var(--petro-br)">weighted geometric mean</code> — it is non-compensatory
+        Default to <code style="font-family:var(--mono);color:var(--petro-br)">weighted geometric mean</code> â€” it is non-compensatory
         (a zero element kills the composite) but less punishing than pure multiplication for sparse frontier data. In mature basins
         with discovery/failure calibration, switch to <code style="font-family:var(--mono);color:var(--petro-br)">weights-of-evidence</code>.
         Always run weight-perturbation sensitivity before committing to a prospect ranking.
@@ -909,7 +856,7 @@ footer a:hover{color:var(--text)}
   <h2>A prospect ranking without confidence is <em>a guess with a grid behind it</em>.</h2>
   <p class="section-lede">
     The PFA system generates a paired confidence surface for every CCRS. Confidence is computed via
-    <strong>kernel density estimation</strong> (Sheather–Jones bandwidth), independent of the interpolation decay.
+    <strong>kernel density estimation</strong> (Sheatherâ€“Jones bandwidth), independent of the interpolation decay.
     Well-explored fairways show high confidence; frontier blocks show low. The composite can be confidence-weighted
     so that poorly constrained anomalies cannot outrank well-constrained leads.
   </p>
@@ -919,25 +866,25 @@ footer a:hover{color:var(--text)}
         <div class="conf-panel"><div class="conf-panel-title">Prospectivity</div>
           <svg viewBox="0 0 200 150"><defs><radialGradient id="pf" cx="50%" cy="45%" r="38%"><stop offset="0%" stop-color="#fde725"/><stop offset="35%" stop-color="#5ec962"/><stop offset="70%" stop-color="#21918c"/><stop offset="100%" stop-color="#3b528b"/></radialGradient></defs>
             <rect width="200" height="150" fill="#440154"/><rect width="200" height="150" fill="url(#pf)" opacity=".9"/></svg>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">viridis · [0–1]</div></div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">viridis Â· [0â€“1]</div></div>
         <div class="conf-panel"><div class="conf-panel-title">Confidence (KDE)</div>
           <svg viewBox="0 0 200 150"><defs><radialGradient id="pk" cx="45%" cy="50%" r="28%"><stop offset="0%" stop-color="#fff" stop-opacity=".85"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="pk2" cx="70%" cy="35%" r="18%"><stop offset="0%" stop-color="#fff" stop-opacity=".65"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
             <rect width="200" height="150" fill="#0c1824"/><rect width="200" height="150" fill="url(#pk)"/><rect width="200" height="150" fill="url(#pk2)"/>
             <g fill="#d4a84b"><circle cx="90" cy="75" r="1.8"/><circle cx="75" cy="85" r="1.8"/><circle cx="100" cy="65" r="1.8"/><circle cx="140" cy="52" r="1.5"/><circle cx="85" cy="62" r="1.5"/></g></svg>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">grayscale · well density</div></div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">grayscale Â· well density</div></div>
         <div class="conf-panel"><div class="conf-panel-title">Alpha-Weighted</div>
           <svg viewBox="0 0 200 150"><defs><radialGradient id="pw" cx="50%" cy="45%" r="38%"><stop offset="0%" stop-color="#fde725"/><stop offset="35%" stop-color="#5ec962"/><stop offset="70%" stop-color="#21918c"/><stop offset="100%" stop-color="#3b528b"/></radialGradient><radialGradient id="pa" cx="45%" cy="50%" r="32%"><stop offset="0%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".88"/></radialGradient></defs>
             <rect width="200" height="150" fill="#0c1824"/><rect width="200" height="150" fill="url(#pw)" opacity=".9"/><rect width="200" height="150" fill="url(#pa)"/></svg>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">prospectivity × confidence</div></div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">prospectivity Ã— confidence</div></div>
       </div>
       <div class="conf-legend"><div style="line-height:1.7">Low-confidence areas fade via alpha blending. The explorer sees one integrated view: prospects are only vivid where data density supports the score.</div></div>
     </div>
     <div>
       <ul class="conf-principles">
-        <li><strong>KDE confidence</strong>Gaussian kernel, Sheather–Jones bandwidth, Silverman fallback. Bandwidth decoupled from interpolation decay — they answer different questions.</li>
+        <li><strong>KDE confidence</strong>Gaussian kernel, Sheatherâ€“Jones bandwidth, Silverman fallback. Bandwidth decoupled from interpolation decay â€” they answer different questions.</li>
         <li><strong>Domain-aware</strong>KDE bounded by the project AOI polygon. Prevents edge artefacts where coastal wells would project zero confidence offshore into the study area.</li>
-        <li><strong>Weight-perturbation ensemble</strong>Monte Carlo mode: ±15% perturbation across N realizations. If a prospect's rank flips, the discrimination is weight-sensitive. The system reports rank-stability per cell.</li>
-        <li><strong>Audit trail</strong>Every parameter — kernel, bandwidth, decay, background, weight — serialized to the H2 project database. The audit report exports to DOCX or Markdown for peer review.</li>
+        <li><strong>Weight-perturbation ensemble</strong>Monte Carlo mode: Â±15% perturbation across N realizations. If a prospect's rank flips, the discrimination is weight-sensitive. The system reports rank-stability per cell.</li>
+        <li><strong>Audit trail</strong>Every parameter â€” kernel, bandwidth, decay, background, weight â€” serialized to the H2 project database. The audit report exports to DOCX or Markdown for peer review.</li>
       </ul>
     </div>
   </div>
@@ -948,12 +895,12 @@ footer a:hover{color:var(--text)}
   <div class="eyebrow"><span class="num">06</span> Case Study</div>
   <div class="case-header">
     <div>
-      <h2 style="margin-bottom:14px">Frontier basin evaluation — <em>from data ingest to prospect ranking in one session.</em></h2>
+      <h2 style="margin-bottom:14px">Frontier basin evaluation â€” <em>from data ingest to prospect ranking in one session.</em></h2>
       <p style="font-size:16px;color:var(--text-dim);line-height:1.7;max-width:700px">
         A regional explorer opens a new project, imports five evidence layers (TOC, N:G, seal thickness, structural
         closure, Bouguer gravity), tags each with a play element, and runs the scoring pipeline. In under 15 minutes
         the application produces a composite CCRS map with confidence transparency, identifying two leads and one
-        prospect — all with full audit trail and sensitivity analysis ready for peer review.
+        prospect â€” all with full audit trail and sensitivity analysis ready for peer review.
       </p>
     </div>
     <div class="case-citation">
@@ -962,7 +909,7 @@ footer a:hover{color:var(--text)}
       <div style="margin-top:10px">Play Fairway Analysis approach</div>
       <div>as established by USGS, AAPG, and</div>
       <div>industry best practice since the 1990s.</div>
-      <span>Basin evaluation workflow · Illustrative</span>
+      <span>Basin evaluation workflow Â· Illustrative</span>
     </div>
   </div>
   <div class="case-viz-container">
@@ -986,17 +933,17 @@ footer a:hover{color:var(--text)}
         <!-- grid -->
         <g stroke="#2a3a4a" stroke-width=".3" opacity=".4"><line x1="140" y1="40" x2="140" y2="440"/><line x1="280" y1="40" x2="280" y2="440"/><line x1="420" y1="40" x2="420" y2="440"/><line x1="60" y1="140" x2="500" y2="140"/><line x1="60" y1="280" x2="500" y2="280"/></g>
         <!-- prospect labels -->
-        <g transform="translate(240,200)"><circle r="5" fill="none" stroke="#fff" stroke-width="1.3"/><line x1="5" y1="-5" x2="50" y2="-40" stroke="#fff" stroke-width=".8"/><text x="54" y="-44" font-family="IBM Plex Mono" font-size="9" fill="#fff">PROSPECT ALPHA</text><text x="54" y="-33" font-family="IBM Plex Mono" font-size="8" fill="#fde725">CCRS 0.76 · high conf.</text></g>
-        <g transform="translate(340,280)"><circle r="4" fill="none" stroke="#5ec962" stroke-width="1"/><line x1="4" y1="4" x2="25" y2="25" stroke="#5ec962" stroke-width=".8"/><text x="28" y="28" font-family="IBM Plex Mono" font-size="9" fill="#5ec962">LEAD BETA</text><text x="28" y="38" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">CCRS 0.52 · mod. conf.</text></g>
-        <g transform="translate(190,330)"><circle r="3" fill="none" stroke="#21918c" stroke-width="1"/><line x1="-3" y1="3" x2="-20" y2="15" stroke="#21918c" stroke-width=".8"/><text x="-22" y="28" font-family="IBM Plex Mono" font-size="9" fill="#21918c" text-anchor="end">LEAD GAMMA</text><text x="-22" y="18" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4" text-anchor="end">CCRS 0.41 · low conf.</text></g>
-        <g transform="translate(40,30)"><text font-family="IBM Plex Mono" font-size="10" fill="#f0cc7a" letter-spacing=".08em">FRONTIER BASIN · CCRS</text><text y="12" font-family="IBM Plex Mono" font-size="8" fill="#4a6a8a">EPSG:32637 · WGM · background=0.5</text></g>
+        <g transform="translate(240,200)"><circle r="5" fill="none" stroke="#fff" stroke-width="1.3"/><line x1="5" y1="-5" x2="50" y2="-40" stroke="#fff" stroke-width=".8"/><text x="54" y="-44" font-family="IBM Plex Mono" font-size="9" fill="#fff">PROSPECT ALPHA</text><text x="54" y="-33" font-family="IBM Plex Mono" font-size="8" fill="#fde725">CCRS 0.76 Â· high conf.</text></g>
+        <g transform="translate(340,280)"><circle r="4" fill="none" stroke="#5ec962" stroke-width="1"/><line x1="4" y1="4" x2="25" y2="25" stroke="#5ec962" stroke-width=".8"/><text x="28" y="28" font-family="IBM Plex Mono" font-size="9" fill="#5ec962">LEAD BETA</text><text x="28" y="38" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">CCRS 0.52 Â· mod. conf.</text></g>
+        <g transform="translate(190,330)"><circle r="3" fill="none" stroke="#21918c" stroke-width="1"/><line x1="-3" y1="3" x2="-20" y2="15" stroke="#21918c" stroke-width=".8"/><text x="-22" y="28" font-family="IBM Plex Mono" font-size="9" fill="#21918c" text-anchor="end">LEAD GAMMA</text><text x="-22" y="18" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4" text-anchor="end">CCRS 0.41 Â· low conf.</text></g>
+        <g transform="translate(40,30)"><text font-family="IBM Plex Mono" font-size="10" fill="#f0cc7a" letter-spacing=".08em">FRONTIER BASIN Â· CCRS</text><text y="12" font-family="IBM Plex Mono" font-size="8" fill="#4a6a8a">EPSG:32637 Â· WGM Â· background=0.5</text></g>
         <g transform="translate(500,80)"><path d="M0 -18 L-6 8 L0 2 L6 8 Z" fill="#c8d4e0"/><text x="0" y="22" font-family="IBM Plex Mono" font-size="8" fill="#c8d4e0" text-anchor="middle">N</text></g>
         <g transform="translate(40,450)"><rect width="480" height="6" fill="url(#vircase)"/><text x="0" y="-2" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">0.0</text><text x="480" y="-2" text-anchor="end" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">1.0 prospectivity</text></g>
       </svg>
-      <div class="case-caption">Composite prospectivity surface from a five-element PFA. Prospect Alpha occupies the convergence of all five favorable elements. Illustrative — methodology-demonstration data.</div>
+      <div class="case-caption">Composite prospectivity surface from a five-element PFA. Prospect Alpha occupies the convergence of all five favorable elements. Illustrative â€” methodology-demonstration data.</div>
     </div>
     <div class="case-table">
-      <div class="case-table-title">Scenario Manifest · 14 Layers · 5 Elements</div>
+      <div class="case-table-title">Scenario Manifest Â· 14 Layers Â· 5 Elements</div>
       <div class="case-row element" style="border-left:3px solid var(--el-res)"><span class="layer-name">Reservoir</span><span class="layer-weight" style="color:var(--el-res)">w = 0.25</span></div>
       <div class="case-row"><span class="layer-name">GDE map (res. presence)</span><span class="layer-weight">0.40</span></div>
       <div class="case-row"><span class="layer-name">Porosity (log-derived)</span><span class="layer-weight">0.35</span></div>
@@ -1016,7 +963,7 @@ footer a:hover{color:var(--text)}
       <div class="case-row"><span class="layer-name">Bouguer gravity (basin depth)</span><span class="layer-weight">0.45</span></div>
       <div style="margin-top:24px;padding:14px 12px;background:rgba(212,168,75,.06);border-left:2px solid var(--petro-br);font-size:11px;color:var(--text-dim);line-height:1.6">
         <strong style="color:var(--petro-br);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px">Combination</strong>
-        Per-component: weighted geometric mean. Per-element: weighted geometric mean. Across elements: <strong style="color:var(--text);font-family:var(--mono)">weighted geometric mean</strong> (floor 0.01). Weight perturbation: ±15% over 200 runs — Prospect Alpha ranked #1 in 97% of realizations.
+        Per-component: weighted geometric mean. Per-element: weighted geometric mean. Across elements: <strong style="color:var(--text);font-family:var(--mono)">weighted geometric mean</strong> (floor 0.01). Weight perturbation: Â±15% over 200 runs â€” Prospect Alpha ranked #1 in 97% of realizations.
       </div>
     </div>
   </div>
@@ -1027,15 +974,15 @@ footer a:hover{color:var(--text)}
   <div class="eyebrow"><span class="num">07</span> Technical Specifications</div>
   <h2>Desktop. Offline. <em>Your basin model stays on your machine.</em></h2>
   <div class="specs-wrap">
-    <div class="specs-row"><div class="specs-label">Platform</div><div class="specs-value"><strong>Java 21 · JavaFX 25</strong> · Windows, macOS, Linux. No cloud, no telemetry.</div></div>
-    <div class="specs-row"><div class="specs-label">Spatial Engine</div><div class="specs-value"><strong>GeoTools 34.2</strong> · GridCoverage2D · StreamingRenderer · SLD · 6,000+ EPSG CRS · on-the-fly reprojection.</div></div>
-    <div class="specs-row"><div class="specs-label">Database</div><div class="specs-value"><strong>H2 2.x + H2GIS</strong> · single-file <code style="color:var(--petro-br)">.pfa</code> project · 317 attribute library entries across 5 tables (GDE 74, Lithology 81, Structure 64, Alteration 52, Hydrogeology 46) · 49 scoring contexts.</div></div>
-    <div class="specs-row"><div class="specs-label">Hierarchy</div><div class="specs-value">4-level: Play → Element → Component → Proxy. Standard 5-element template + custom elements. Multiple named plays per project. Up to 50 scenarios with A/B comparison.</div></div>
+    <div class="specs-row"><div class="specs-label">Platform</div><div class="specs-value"><strong>Java 21 Â· JavaFX 25</strong> Â· Windows, macOS, Linux. No cloud, no telemetry.</div></div>
+    <div class="specs-row"><div class="specs-label">Spatial Engine</div><div class="specs-value"><strong>GeoTools 34.2</strong> Â· GridCoverage2D Â· StreamingRenderer Â· SLD Â· 6,000+ EPSG CRS Â· on-the-fly reprojection.</div></div>
+    <div class="specs-row"><div class="specs-label">Database</div><div class="specs-value"><strong>H2 2.x + H2GIS</strong> Â· single-file <code style="color:var(--petro-br)">.pfa</code> project Â· 317 attribute library entries across 5 tables (GDE 74, Lithology 81, Structure 64, Alteration 52, Hydrogeology 46) Â· 49 scoring contexts.</div></div>
+    <div class="specs-row"><div class="specs-label">Hierarchy</div><div class="specs-value">4-level: Play â†’ Element â†’ Component â†’ Proxy. Standard 5-element template + custom elements. Multiple named plays per project. Up to 50 scenarios with A/B comparison.</div></div>
     <div class="specs-row"><div class="specs-label">Scoring</div><div class="specs-value"><strong>5 continuous functions</strong> (monotonic, bell, sigmoid, piecewise-linear, Gaussian) + <strong>categorical lookup</strong> from 5 attribute libraries. GDE Library auto-populates reservoir, source, seal scores. All mappings per-scenario editable with override audit.</div></div>
-    <div class="specs-row"><div class="specs-label">Interpolation</div><div class="specs-value">Gaussian decay · IDW · ordinary kriging · thin-plate spline · minimum curvature · anisotropy (azimuth + ratio).</div></div>
-    <div class="specs-row"><div class="specs-label">Combination</div><div class="specs-value">Weighted geometric mean (default) · multiplication · minimum · OWA · weights-of-evidence. At every hierarchy level independently.</div></div>
-    <div class="specs-row"><div class="specs-label">Confidence</div><div class="specs-value">KDE (Sheather–Jones) · kriging variance · weight-perturbation Monte Carlo · rank-stability reporting.</div></div>
-    <div class="specs-row"><div class="specs-label">Import</div><div class="specs-value"><strong>Vector:</strong> Shapefile, GeoJSON, KML · <strong>Raster:</strong> GeoTIFF, ZMap+, ASCII, Surfer · <strong>Well:</strong> LAS 2.0/3.0, CSV · <strong>Tabular:</strong> CSV, TSV, Excel.</div></div>
+    <div class="specs-row"><div class="specs-label">Interpolation</div><div class="specs-value">Gaussian decay Â· IDW Â· ordinary kriging Â· thin-plate spline Â· minimum curvature Â· anisotropy (azimuth + ratio).</div></div>
+    <div class="specs-row"><div class="specs-label">Combination</div><div class="specs-value">Weighted geometric mean (default) Â· multiplication Â· minimum Â· OWA Â· weights-of-evidence. At every hierarchy level independently.</div></div>
+    <div class="specs-row"><div class="specs-label">Confidence</div><div class="specs-value">KDE (Sheatherâ€“Jones) Â· kriging variance Â· weight-perturbation Monte Carlo Â· rank-stability reporting.</div></div>
+    <div class="specs-row"><div class="specs-label">Import</div><div class="specs-value"><strong>Vector:</strong> Shapefile, GeoJSON, KML Â· <strong>Raster:</strong> GeoTIFF, ZMap+, ASCII, Surfer Â· <strong>Well:</strong> LAS 2.0/3.0, CSV Â· <strong>Tabular:</strong> CSV, TSV, Excel.</div></div>
     <div class="specs-row"><div class="specs-label">Audit</div><div class="specs-value">Full provenance: every scoring function, decay parameter, weight, and combination method serialized to H2 database as JSON. Export to DOCX or Markdown for peer review.</div></div>
   </div>
 </section>
@@ -1046,7 +993,7 @@ footer a:hover{color:var(--text)}
   <h2>The method is three decades old. <em>The tooling finally catches up.</em></h2>
   <p class="section-lede">
     We are working with exploration teams, new ventures groups, and research partnerships. If you are evaluating
-    a frontier basin, ranking a portfolio of leads, or building a regional prospectivity atlas — the PFA application
+    a frontier basin, ranking a portfolio of leads, or building a regional prospectivity atlas â€” the PFA application
     is the tool that was missing.
   </p>
   <div class="cta-row">
@@ -1055,14 +1002,14 @@ footer a:hover{color:var(--text)}
     </a>
     <a href="#" class="btn-secondary">Download data sheet</a>
   </div>
-  <div class="cta-note">Basin evaluation · New ventures · Portfolio ranking</div>
+  <div class="cta-note">Basin evaluation Â· New ventures Â· Portfolio ranking</div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div><div class="foot-title">Technical</div><ul><li><a href="#specs">Specifications</a></li><li><a href="#">Data model</a></li><li><a href="#">Scoring engine</a></li><li><a href="#">API reference</a></li></ul></div>
   <div><div class="foot-title">Resources</div><ul><li><a href="#">Documentation</a></li><li><a href="#">Case studies</a></li><li><a href="#">Release notes</a></li><li><a href="#">Contact</a></li></ul></div>
-  <div class="foot-copy"><div>© 2026 Meridian Geoscience Ltd</div><div>v0.1.0-dev · Petroleum Domain Module</div></div>
+  <div class="foot-copy"><div>Â© 2026 Meridian Geoscience Ltd</div><div>v0.1.0-dev Â· Petroleum Domain Module</div></div>
 </footer>
 
 <script>
@@ -1075,3 +1022,5 @@ document.querySelectorAll('section, .strip-item, .element-card, .evidence-card')
 </script>
 </body>
 </html>
+
+

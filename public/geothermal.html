@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,200;0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
 <style>
 :root {
   --bg:         #0a1420;
@@ -43,323 +44,58 @@
   --sans: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
   --serif:'IBM Plex Serif', Georgia, serif;
   --mono: 'IBM Plex Mono', 'Consolas', 'Menlo', monospace;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--text);
-  font-weight: 400;
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: var(--heat); color: var(--bg); }
-
-/* ───── grid overlay + noise atmosphere ───── */
-body::before {
-  content: "";
-  position: fixed; inset: 0;
-  background-image:
+  --page-selection: var(--heat);
+  --overlay-grid-image:
     linear-gradient(to right, rgba(90,138,181,.025) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(90,138,181,.025) 1px, transparent 1px);
-  background-size: 80px 80px;
-  pointer-events: none;
-  z-index: 1;
-}
-body::after {
-  content: "";
-  position: fixed; inset: 0;
-  background-image: radial-gradient(circle at 20% 30%, rgba(226,122,63,.04) 0%, transparent 40%),
-                    radial-gradient(circle at 80% 70%, rgba(92,196,163,.04) 0%, transparent 40%);
-  pointer-events: none;
-  z-index: 0;
+  --overlay-glow-image: radial-gradient(circle at 20% 30%, rgba(226,122,63,.04) 0%, transparent 40%),radial-gradient(circle at 80% 70%, rgba(92,196,163,.04) 0%, transparent 40%);
+  --nav-link-gap: 32px;
+  --hero-columns: 1.1fr 1fr;
+  --hero-gap: 48px;
+  --hero-glow-top: 50%;
+  --hero-glow-right: -200px;
+  --hero-glow-left: auto;
+  --hero-glow-width: 800px;
+  --hero-glow-height: 800px;
+  --hero-glow-transform: translateY(-50%);
+  --hero-glow: radial-gradient(circle, rgba(226,122,63,.15) 0%, rgba(226,122,63,.03) 40%, transparent 70%);
+  --hero-tag-color: var(--heat-br);
+  --hero-tag-border: rgba(226,122,63,.3);
+  --hero-tag-bg: rgba(226,122,63,.05);
+  --hero-tag-dot: var(--heat-br);
+  --hero-meta-margin-top: 16px;
+  --hero-lede-max-width: 560px;
+  --btn-primary-bg: var(--heat-br);
+  --eyebrow-color: var(--accent-br);
+  --logo-domain-color: var(--heat-br);
+  --h1-font: var(--serif);
+  --h1-size: clamp(44px, 5.6vw, 80px);
+  --h2-font: var(--serif);
+  --h2-size: clamp(32px, 3.8vw, 52px);
+  --section-lede-margin-bottom: 60px;
+  --strip-columns: repeat(4, 1fr);
+  --strip-gap: 48px;
+  --strip-item-padding-left: 20px;
+  --strip-number-font: var(--serif);
+  --strip-number-weight: 300;
+  --strip-number-size: 46px;
+  --strip-unit-size: 13px;
+  --strip-label-size: 11px;
+  --strip-label-margin-top: 10px;
+  --specs-accent: var(--accent-br);
+  --cta-glow: radial-gradient(ellipse at center, rgba(226,122,63,.1) 0%, transparent 50%);
+  --strip-columns-tablet: repeat(3, 1fr);
 }
 
-/* ───── nav ───── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0;
-  background: rgba(10,20,32,.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-l);
-  z-index: 100;
-  padding: 14px 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.logo {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: .08em;
-  color: var(--text);
-  text-decoration: none;
-}
-.logo .mark {
-  width: 20px; height: 20px;
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.logo .mark svg { width: 20px; height: 20px; }
-.logo .sep { color: var(--text-faint); }
-.logo .domain { color: var(--heat-br); font-weight: 400; }
-nav ul {
-  display: flex; gap: 32px;
-  list-style: none;
-  font-size: 12px;
-  font-family: var(--mono);
-  letter-spacing: .05em;
-}
-nav ul a {
-  color: var(--text-dim);
-  text-decoration: none;
-  transition: color .15s;
-}
-nav ul a:hover { color: var(--text); }
-.nav-cta {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .1em;
-  color: var(--bg);
-  background: var(--heat-br);
-  padding: 8px 16px;
-  border: none;
-  cursor: pointer;
-  text-transform: uppercase;
-  transition: background .15s;
-}
 .nav-cta:hover { background: var(--heat); color: var(--text); }
+h1 em { font-style: italic; font-weight: 300; color: var(--heat-br); }
+h2 em { font-style: italic; color: var(--heat-br); }
 
-/* ───── hero ───── */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  padding: 160px 48px 80px;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 48px;
-  align-items: center;
-  z-index: 2;
-  overflow: hidden;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  right: -200px; top: 50%;
-  width: 800px; height: 800px;
-  transform: translateY(-50%);
-  background: radial-gradient(circle, rgba(226,122,63,.15) 0%, rgba(226,122,63,.03) 40%, transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-  filter: blur(20px);
-}
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--heat-br);
-  margin-bottom: 40px;
-  padding: 6px 12px;
-  border: 1px solid rgba(226,122,63,.3);
-  background: rgba(226,122,63,.05);
-  width: fit-content;
-}
-.hero-tag::before {
-  content: "";
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--heat-br);
-  box-shadow: 0 0 10px var(--heat-br);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .3; }
-}
-h1 {
-  font-family: var(--serif);
-  font-weight: 200;
-  font-size: clamp(44px, 5.6vw, 80px);
-  line-height: 1.02;
-  letter-spacing: -.02em;
-  margin-bottom: 32px;
-  color: var(--text);
-}
-h1 em {
-  font-style: italic;
-  font-weight: 300;
-  color: var(--heat-br);
-}
-h1 .stack {
-  display: block;
-  font-family: var(--sans);
-  font-size: .42em;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .16em;
-  color: var(--text-dim);
-  margin-top: 20px;
-}
-h1 .stack span { display: inline-block; margin-right: 18px; }
-h1 .stack .plus { color: var(--text-faint); margin: 0 4px; }
-.hero-lede {
-  font-size: 17px;
-  color: var(--text-dim);
-  max-width: 560px;
-  margin-bottom: 40px;
-  line-height: 1.65;
-}
-.hero-lede strong { color: var(--text); font-weight: 500; }
-.hero-cta {
-  display: flex; gap: 16px; align-items: center;
-}
-.btn-primary, .btn-secondary {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  padding: 14px 24px;
-  border: none;
-  cursor: pointer;
-  transition: all .2s;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.btn-primary {
-  background: var(--heat-br);
-  color: var(--bg);
-}
-.btn-primary:hover { background: #fff; }
-.btn-secondary {
-  background: transparent;
-  color: var(--text-dim);
-  border: 1px solid var(--border);
-}
-.btn-secondary:hover { color: var(--text); border-color: var(--accent); }
-
-/* hero cross-section svg */
-.hero-viz {
-  position: relative;
-  width: 100%;
-}
-.hero-viz svg { width: 100%; height: auto; display: block; }
-.hero-meta {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 16px;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text-faint);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-/* ───── stats strip ───── */
-.strip {
-  position: relative;
-  z-index: 2;
-  padding: 40px 48px;
-  border-top: 1px solid var(--border-l);
-  border-bottom: 1px solid var(--border-l);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 48px;
-  background: rgba(10,20,32,.5);
-}
-.strip-item {
-  border-left: 2px solid var(--heat);
-  padding-left: 20px;
-}
+.strip-item { border-left: 2px solid var(--heat); }
 .strip-item:nth-child(2) { border-color: var(--perm); }
 .strip-item:nth-child(3) { border-color: var(--fluid); }
 .strip-item:nth-child(4) { border-color: var(--accent); }
-.strip-num {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: 46px;
-  line-height: 1;
-  color: var(--text);
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-.strip-num .unit {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--text-dim);
-  font-weight: 400;
-}
-.strip-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  color: var(--text-dim);
-  margin-top: 10px;
-}
 
-/* ───── sections ───── */
-section {
-  position: relative;
-  z-index: 2;
-  padding: 120px 48px;
-  max-width: 1440px;
-  margin: 0 auto;
-}
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--accent-br);
-  margin-bottom: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.eyebrow::before {
-  content: "§";
-  color: var(--text-faint);
-}
-.eyebrow .num {
-  color: var(--text-faint);
-  font-weight: 300;
-}
-h2 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(32px, 3.8vw, 52px);
-  line-height: 1.1;
-  letter-spacing: -.01em;
-  margin-bottom: 32px;
-  max-width: 900px;
-}
-h2 em { font-style: italic; color: var(--heat-br); }
-h3 {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 16px;
-  letter-spacing: .02em;
-  margin-bottom: 12px;
-  color: var(--text);
-}
-.section-lede {
-  font-size: 17px;
-  color: var(--text-dim);
-  max-width: 760px;
-  line-height: 1.7;
-  margin-bottom: 60px;
-}
-.section-lede strong { color: var(--text); font-weight: 500; }
-
-/* ───── three-element section ───── */
 .elements-intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -438,7 +174,6 @@ h3 {
   letter-spacing: .06em;
 }
 
-/* ───── evidence section (maps grid) ───── */
 .evidence-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -506,7 +241,6 @@ h3 {
   border: 1px solid var(--border-l);
 }
 
-/* ───── pipeline section ───── */
 .pipeline-section {
   background: linear-gradient(180deg, transparent 0%, rgba(15,28,42,.5) 50%, transparent 100%);
 }
@@ -571,7 +305,6 @@ h3 {
 }
 .callout strong { color: var(--heat-br); font-weight: 500; }
 
-/* ───── composite section ───── */
 .composite-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -594,9 +327,7 @@ h3 {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-l);
 }
-.combination-list {
-  list-style: none;
-}
+.combination-list { list-style: none; }
 .combination-list li {
   padding: 18px 0;
   border-bottom: 1px solid var(--border-l);
@@ -637,7 +368,6 @@ h3 {
 }
 .geothermal-recommend strong { color: var(--perm-br); display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 
-/* ───── confidence section ───── */
 .confidence-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -674,9 +404,7 @@ h3 {
   font-size: 11px;
   color: var(--text-dim);
 }
-.conf-principles {
-  list-style: none;
-}
+.conf-principles { list-style: none; }
 .conf-principles li {
   padding: 14px 0;
   border-bottom: 1px solid var(--border-l);
@@ -695,7 +423,6 @@ h3 {
   letter-spacing: .05em;
 }
 
-/* ───── case study ───── */
 .case-study {
   background: linear-gradient(180deg, transparent 0%, rgba(15,28,42,.6) 50%, transparent 100%);
 }
@@ -736,10 +463,7 @@ h3 {
   margin-top: 12px;
   letter-spacing: .05em;
 }
-.case-table {
-  font-family: var(--mono);
-  font-size: 12px;
-}
+.case-table { font-family: var(--mono); font-size: 12px; }
 .case-table-title {
   font-size: 10px;
   letter-spacing: .12em;
@@ -772,7 +496,7 @@ h3 {
   border-left: 3px solid var(--heat-br);
 }
 .case-row.element:nth-of-type(4) { border-left-color: var(--perm-br); }
-.case-row.element:nth-of-type(8) { border-left-color: var(--fluid-br); }
+.case-row.element:nth-of-type(9) { border-left-color: var(--fluid-br); }
 .case-row.element .layer-name {
   color: var(--text);
   font-weight: 500;
@@ -781,165 +505,20 @@ h3 {
   font-size: 11px;
 }
 
-/* ───── specs table ───── */
-.specs-wrap {
-  border: 1px solid var(--border-l);
-  background: var(--panel);
+@media(max-width:1100px){
+  .elements-intro,.composite-grid,.confidence-grid,.case-header,.case-viz-container,.pipeline-detail{grid-template-columns:1fr;gap:40px}
+  .elements-grid{grid-template-columns:repeat(2,1fr)}
+  .evidence-grid{grid-template-columns:1fr 1fr}
 }
-.specs-row {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  padding: 20px 32px;
-  border-bottom: 1px solid var(--border-l);
-  align-items: start;
-}
-.specs-row:last-child { border-bottom: none; }
-.specs-row:nth-child(even) { background: rgba(12,24,36,.4); }
-.specs-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--accent-br);
-  padding-top: 2px;
-}
-.specs-value {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--text-dim);
-  line-height: 1.7;
-}
-.specs-value strong {
-  color: var(--text);
-  font-weight: 500;
-}
-
-/* ───── CTA ───── */
-.cta-section {
-  padding: 140px 48px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.cta-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, rgba(226,122,63,.12) 0%, transparent 50%);
-  z-index: -1;
-}
-.cta-section h2 {
-  margin: 0 auto 24px;
-  max-width: 900px;
-  text-align: center;
-}
-.cta-section .section-lede {
-  margin: 0 auto 48px;
-  text-align: center;
-}
-.cta-row {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  align-items: center;
-}
-.cta-note {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--text-faint);
-  margin-top: 32px;
-  letter-spacing: .08em;
-}
-
-/* ───── footer ───── */
-footer {
-  border-top: 1px solid var(--border-l);
-  padding: 48px 48px 28px;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 48px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--text-dim);
-  background: var(--header);
-  position: relative;
-  z-index: 2;
-}
-footer .foot-title {
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  margin-bottom: 14px;
-}
-footer ul { list-style: none; }
-footer ul li { padding: 4px 0; }
-footer a { color: var(--text-dim); text-decoration: none; }
-footer a:hover { color: var(--text); }
-.foot-brand {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: 18px;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-.foot-copy {
-  font-size: 11px;
-  color: var(--text-faint);
-  grid-column: 1 / -1;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-l);
-  display: flex;
-  justify-content: space-between;
-}
-
-/* ───── sr only + scroll reveal ───── */
-.sr-only { position:absolute; left:-9999px; }
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ───── responsive ───── */
-@media (max-width: 1100px) {
-  .hero { grid-template-columns: 1fr; padding: 140px 32px 60px; }
-  .hero-viz { margin-top: 40px; }
-  .strip { grid-template-columns: 1fr 1fr; gap: 32px; padding: 32px; }
-  section { padding: 80px 32px; }
-  .elements-intro,
-  .composite-grid,
-  .confidence-grid,
-  .case-header,
-  .case-viz-container { grid-template-columns: 1fr; gap: 40px; }
-  .elements-grid,
-  .evidence-grid { grid-template-columns: 1fr 1fr; }
-  .pipeline-detail { grid-template-columns: 1fr; }
-  nav { padding: 14px 24px; }
-  nav ul { display: none; }
-  footer { grid-template-columns: 1fr 1fr; padding: 32px 24px; }
-}
-@media (max-width: 600px) {
-  .strip { grid-template-columns: 1fr; }
-  .elements-grid,
-  .evidence-grid { grid-template-columns: 1fr; }
-  .hero-cta { flex-direction: column; align-items: stretch; }
-  h1 .stack span { display: block; margin: 8px 0; }
-  h1 .stack .plus { display: none; }
-  nav { padding: 12px 16px; }
-  .logo { font-size: 11px; }
-  section { padding: 60px 20px; }
+@media(max-width:600px){
+  .elements-grid,.evidence-grid{grid-template-columns:1fr}
+  .pipeline-diagram{padding:20px}
 }
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• NAV â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <nav>
   <div class="logo">
     <span class="mark">
@@ -966,20 +545,20 @@ footer a:hover { color: var(--text); }
   <button class="nav-cta">Request Demo</button>
 </nav>
 
-<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• HERO â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <header class="hero">
   <div class="hero-copy">
     <div class="hero-tag">Geothermal Favorability Mapping</div>
     <h1>
       <span class="stack">
         <span>Systematic favorability mapping</span>
-        <span class="plus">·</span>
+        <span class="plus">Â·</span>
         <span>quantitative, reproducible, auditable</span>
       </span>
     </h1>
     <p class="hero-lede">
       A commercial-grade desktop application for <strong>geothermal exploration geoscientists</strong>. Ingest heterogeneous
-      evidence — heat-flow points, fault traces, lithology polygons, geochemistry, seismicity — score each into a common
+      evidence â€” heat-flow points, fault traces, lithology polygons, geochemistry, seismicity â€” score each into a common
       [0, 1] favorability scale, propagate with explicit spatial influence, and combine into a composite
       prospectivity surface with <strong>quantified uncertainty</strong>.
     </p>
@@ -1105,19 +684,19 @@ footer a:hover { color: var(--text); }
       <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#c8d4e0" letter-spacing=".05em">
         <text x="300" y="14" text-anchor="middle" fill="#e27a3f" font-weight="500">SURFACE MANIFESTATION</text>
         <text x="295" y="295" text-anchor="middle" fill="#f7a56a" font-size="8">HYDROTHERMAL RESERVOIR</text>
-        <text x="190" y="370" font-size="8" fill="#8aa0b4">FAULT-CONTROLLED PERMEABILITY →</text>
+        <text x="190" y="370" font-size="8" fill="#8aa0b4">FAULT-CONTROLLED PERMEABILITY â†’</text>
         <text x="320" y="495" text-anchor="middle" fill="#fde725" font-weight="500">MAGMATIC HEAT SOURCE</text>
         <text x="80" y="105" font-size="8" fill="#8ac0f0">METEORIC RECHARGE</text>
       </g>
     </svg>
     <div class="hero-meta">
-      <span>fig. 01 · schematic geothermal play</span>
-      <span>v · e: 2×</span>
+      <span>fig. 01 Â· schematic geothermal play</span>
+      <span>v Â· e: 2Ã—</span>
     </div>
   </div>
 </header>
 
-<!-- ═══════════════════════ STATS STRIP ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• STATS STRIP â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <div class="strip">
   <div class="strip-item">
     <div class="strip-num">81</div>
@@ -1137,12 +716,12 @@ footer a:hover { color: var(--text); }
   </div>
 </div>
 
-<!-- ═══════════════════════ FRAMEWORK / THREE-ELEMENT MODEL ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• FRAMEWORK / THREE-ELEMENT MODEL â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section id="framework">
   <div class="eyebrow"><span class="num">01</span> The Framework</div>
   <h2>A geothermal play exists where <em>three independent elements</em> coincide in space.</h2>
   <p class="section-lede">
-    Unlike petroleum systems — where buoyant hydrocarbons migrate through a charge–trap–seal architecture — geothermal
+    Unlike petroleum systems â€” where buoyant hydrocarbons migrate through a chargeâ€“trapâ€“seal architecture â€” geothermal
     systems are <strong>static coincidence problems</strong>. The question is not whether a fluid has accumulated;
     it is whether sufficient heat, open permeability, and circulating fluid occupy the same rock volume. The PFA application
     treats each element as an independent risk surface, scores it from geoscience evidence, and combines the three into
@@ -1191,7 +770,7 @@ footer a:hover { color: var(--text); }
 
         <!-- axis marks -->
         <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#4a6a8a" letter-spacing=".05em">
-          <text x="240" y="410" text-anchor="middle">∩ H ∩ P ∩ F</text>
+          <text x="240" y="410" text-anchor="middle">âˆ© H âˆ© P âˆ© F</text>
         </g>
       </svg>
     </div>
@@ -1202,14 +781,14 @@ footer a:hover { color: var(--text); }
       </h3>
       <p style="font-size:15px;color:var(--text-dim);line-height:1.75;margin-bottom:18px">
         A critical implementation rule: favorability scoring is applied at the data point, then the <em>scored</em>
-        surface is interpolated. Reversing this order — interpolating raw data, then scoring — violates Jensen's
+        surface is interpolated. Reversing this order â€” interpolating raw data, then scoring â€” violates Jensen's
         inequality for any non-linear scoring function, and it smooths genuine anomalies into the background.
       </p>
       <p style="font-size:15px;color:var(--text-dim);line-height:1.75">
         Element confidence is tracked as a separate surface, propagated independently via
-        <strong style="color:var(--text);font-weight:500">kernel density estimation</strong> with Sheather–Jones
+        <strong style="color:var(--text);font-weight:500">kernel density estimation</strong> with Sheatherâ€“Jones
         bandwidth. Well-drilled regions show high confidence; frontier basins show low confidence. The composite
-        output carries both signals — never one without the other.
+        output carries both signals â€” never one without the other.
       </p>
     </div>
   </div>
@@ -1232,9 +811,9 @@ footer a:hover { color: var(--text); }
           <path d="M40 28 C34 42, 30 48, 34 56 C36 62, 40 66, 40 66 C40 66, 44 62, 46 56 C50 48, 46 42, 40 28 Z" fill="#fde725" opacity=".7"/>
         </svg>
       </div>
-      <div class="element-tag">Element · I</div>
+      <div class="element-tag">Element Â· I</div>
       <div class="element-title">Heat</div>
-      <div class="element-subtitle">thermal anomaly · magmatic / radiogenic / crustal</div>
+      <div class="element-subtitle">thermal anomaly Â· magmatic / radiogenic / crustal</div>
       <p class="element-body">
         Does anomalous heat reach the exploration depth? The PFA stack aggregates direct measurements (heat-flow wells,
         BHT, equilibrated temperature logs) with proxy evidence: Quaternary volcanism proximity, crustal thinning,
@@ -1242,11 +821,11 @@ footer a:hover { color: var(--text); }
         and regional thermal gradient gridding.
       </p>
       <ul class="element-proxies">
-        <li><span>Heat flow · BHT corrected</span><span class="kind">points · raster</span></li>
-        <li><span>Quaternary volcanic proximity</span><span class="kind">polygon · KDE</span></li>
+        <li><span>Heat flow Â· BHT corrected</span><span class="kind">points Â· raster</span></li>
+        <li><span>Quaternary volcanic proximity</span><span class="kind">polygon Â· KDE</span></li>
         <li><span>Radiogenic heat production</span><span class="kind">lithology lookup</span></li>
         <li><span>Curie-point depth</span><span class="kind">magnetic inversion</span></li>
-        <li><span>Gradient from temperature logs</span><span class="kind">points · kriging</span></li>
+        <li><span>Gradient from temperature logs</span><span class="kind">points Â· kriging</span></li>
       </ul>
     </div>
 
@@ -1269,9 +848,9 @@ footer a:hover { color: var(--text); }
           </g>
         </svg>
       </div>
-      <div class="element-tag">Element · II</div>
+      <div class="element-tag">Element Â· II</div>
       <div class="element-title">Permeability</div>
-      <div class="element-subtitle">structurally controlled · fracture network</div>
+      <div class="element-subtitle">structurally controlled Â· fracture network</div>
       <p class="element-body">
         Heat without fluid pathways is unreachable. Permeability is dominantly fracture-controlled in crystalline
         and competent sedimentary settings. The system ingests mapped fault traces, computes density via KDE,
@@ -1279,11 +858,11 @@ footer a:hover { color: var(--text); }
         from the Structure Library, and layers in stress regime favorability and seismicity-derived strain.
       </p>
       <ul class="element-proxies">
-        <li><span>Fault density (KDE)</span><span class="kind">lines · raster</span></li>
+        <li><span>Fault density (KDE)</span><span class="kind">lines Â· raster</span></li>
         <li><span>Fault slip-tendency</span><span class="kind">stress inversion</span></li>
         <li><span>Fracture susceptibility</span><span class="kind">lithology lookup</span></li>
-        <li><span>Earthquake hypocenter density</span><span class="kind">points · KDE</span></li>
-        <li><span>Strain rate · geodetic</span><span class="kind">GPS / InSAR raster</span></li>
+        <li><span>Earthquake hypocenter density</span><span class="kind">points Â· KDE</span></li>
+        <li><span>Strain rate Â· geodetic</span><span class="kind">GPS / InSAR raster</span></li>
       </ul>
     </div>
 
@@ -1297,28 +876,28 @@ footer a:hover { color: var(--text); }
           <circle cx="38" cy="44" r="2" fill="#fff" opacity=".4"/>
         </svg>
       </div>
-      <div class="element-tag">Element · III</div>
+      <div class="element-tag">Element Â· III</div>
       <div class="element-title">Fluid</div>
-      <div class="element-subtitle">meteoric recharge · geochemical signal</div>
+      <div class="element-subtitle">meteoric recharge Â· geochemical signal</div>
       <p class="element-body">
         Sufficient fluid volume must circulate through the permeable horizon to harvest the thermal energy. Evidence:
-        recharge-zone elevation and catchment area, cation geothermometry (Na–K, Na–K–Ca), spring and seep inventories,
+        recharge-zone elevation and catchment area, cation geothermometry (Naâ€“K, Naâ€“Kâ€“Ca), spring and seep inventories,
         and hydrogeological unit context from the <span style="font-family:var(--mono);font-size:11px;color:var(--fluid-br)">hydrogeology_library</span>.
-        Isotopic signatures (δ¹⁸O, δ²H) separate deep-circulated fluids from shallow aquifer water.
+        Isotopic signatures (Î´Â¹â¸O, Î´Â²H) separate deep-circulated fluids from shallow aquifer water.
       </p>
       <ul class="element-proxies">
-        <li><span>Spring and seep inventory</span><span class="kind">points · KDE</span></li>
-        <li><span>Cation geothermometry (T<sub>SiO₂</sub>, Na–K)</span><span class="kind">points · interp.</span></li>
+        <li><span>Spring and seep inventory</span><span class="kind">points Â· KDE</span></li>
+        <li><span>Cation geothermometry (T<sub>SiOâ‚‚</sub>, Naâ€“K)</span><span class="kind">points Â· interp.</span></li>
         <li><span>Meteoric recharge catchment</span><span class="kind">DEM-derived raster</span></li>
         <li><span>Hydrogeological unit</span><span class="kind">polygon lookup</span></li>
-        <li><span>Isotope signature (δ¹⁸O, δ²H, ³H)</span><span class="kind">points · screening</span></li>
+        <li><span>Isotope signature (Î´Â¹â¸O, Î´Â²H, Â³H)</span><span class="kind">points Â· screening</span></li>
       </ul>
     </div>
 
   </div>
 </section>
 
-<!-- ═══════════════════════ EVIDENCE LAYERS GALLERY ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• EVIDENCE LAYERS GALLERY â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section id="evidence">
   <div class="eyebrow"><span class="num">02</span> Evidence Layers</div>
   <h2>Ingest the data you have. <em>In every format exploration actually produces.</em></h2>
@@ -1378,12 +957,12 @@ footer a:hover { color: var(--text); }
               </linearGradient>
             </defs>
             <text x="0" y="-2" font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4">40</text>
-            <text x="64" y="-2" font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4">180 mW/m²</text>
+            <text x="64" y="-2" font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4">180 mW/mÂ²</text>
           </g>
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point · thermal</div>
+        <div class="evidence-kind">point Â· thermal</div>
         <div class="evidence-name">Heat Flow Measurements</div>
         <p class="evidence-desc">Direct surface heat-flow values from temperature-gradient and thermal-conductivity measurements in wells. Scored with monotonic-increasing function above basin-average background.</p>
         <div class="evidence-format">
@@ -1430,7 +1009,7 @@ footer a:hover { color: var(--text); }
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">line · structural</div>
+        <div class="evidence-kind">line Â· structural</div>
         <div class="evidence-name">Mapped Fault Traces</div>
         <p class="evidence-desc">Vector line features from state geological survey mapping. The system computes fault density via Gaussian KDE and scores against the Structure Library's permeability enhancement class.</p>
         <div class="evidence-format">
@@ -1460,7 +1039,7 @@ footer a:hover { color: var(--text); }
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">polygon · compositional</div>
+        <div class="evidence-kind">polygon Â· compositional</div>
         <div class="evidence-name">Lithology Map</div>
         <p class="evidence-desc">Polygon layer with <code style="font-family:var(--mono);font-size:11px;color:var(--perm-br)">lith_code</code> attributes. Auto-populates scores from the Lithology Library using the geothermal reservoir class and fracture susceptibility.</p>
         <div class="evidence-format">
@@ -1501,9 +1080,9 @@ footer a:hover { color: var(--text); }
           </g>
           <!-- legend -->
           <g font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4">
-            <text x="12" y="16">Mw 1–2</text>
-            <text x="12" y="28">Mw 2–3</text>
-            <text x="12" y="40">Mw 3–4+</text>
+            <text x="12" y="16">Mw 1â€“2</text>
+            <text x="12" y="28">Mw 2â€“3</text>
+            <text x="12" y="40">Mw 3â€“4+</text>
           </g>
           <circle cx="55" cy="14" r="1.5" fill="#fde725"/>
           <circle cx="55" cy="26" r="2.5" fill="#c97b1a" fill-opacity=".4" stroke="#c97b1a" stroke-width=".6"/>
@@ -1511,9 +1090,9 @@ footer a:hover { color: var(--text); }
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point · seismic</div>
+        <div class="evidence-kind">point Â· seismic</div>
         <div class="evidence-name">Earthquake Catalog</div>
-        <p class="evidence-desc">Hypocenter locations with magnitude. Active seismicity indicates contemporary strain and open fault systems — a direct proxy for in-situ permeability at depth.</p>
+        <p class="evidence-desc">Hypocenter locations with magnitude. Active seismicity indicates contemporary strain and open fault systems â€” a direct proxy for in-situ permeability at depth.</p>
         <div class="evidence-format">
           <span class="format-chip">CSV</span><span class="format-chip">QuakeML</span>
         </div>
@@ -1552,7 +1131,7 @@ footer a:hover { color: var(--text); }
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">polygon · kinematic</div>
+        <div class="evidence-kind">polygon Â· kinematic</div>
         <div class="evidence-name">Structural Domains</div>
         <p class="evidence-desc">Tectonic regime polygons keyed to the Structure Library. Extensional and transtensional domains score highest for permeability enhancement and stress favorability.</p>
         <div class="evidence-format">
@@ -1579,23 +1158,23 @@ footer a:hover { color: var(--text); }
           <g font-family="IBM Plex Mono" font-size="8" fill="#fde725">
             <g transform="translate(80,70)">
               <circle r="3.5" fill="#fde725" stroke="#0c1824" stroke-width="1"/>
-              <text x="6" y="3">186°C</text>
+              <text x="6" y="3">186Â°C</text>
             </g>
             <g transform="translate(140,110)">
               <circle r="3.5" fill="#f7a56a" stroke="#0c1824" stroke-width="1"/>
-              <text x="6" y="3" fill="#f7a56a">154°C</text>
+              <text x="6" y="3" fill="#f7a56a">154Â°C</text>
             </g>
             <g transform="translate(55,130)">
               <circle r="2.5" fill="#c97b1a" stroke="#0c1824" stroke-width="1"/>
-              <text x="6" y="3" fill="#c97b1a">92°C</text>
+              <text x="6" y="3" fill="#c97b1a">92Â°C</text>
             </g>
             <g transform="translate(180,80)">
               <circle r="2.5" fill="#c97b1a" stroke="#0c1824" stroke-width="1"/>
-              <text x="6" y="3" fill="#c97b1a">78°C</text>
+              <text x="6" y="3" fill="#c97b1a">78Â°C</text>
             </g>
             <g transform="translate(200,140)">
               <circle r="2" fill="#5cc4a3" stroke="#0c1824" stroke-width="1"/>
-              <text x="-28" y="3" fill="#5cc4a3">32°C</text>
+              <text x="-28" y="3" fill="#5cc4a3">32Â°C</text>
             </g>
           </g>
           <!-- legend -->
@@ -1603,7 +1182,7 @@ footer a:hover { color: var(--text); }
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point · geochemical</div>
+        <div class="evidence-kind">point Â· geochemical</div>
         <div class="evidence-name">Geothermometry</div>
         <p class="evidence-desc">Cation and silica geothermometers from spring samples estimate deep reservoir temperature by equilibrium-based inversion. Used as a direct heat proxy where thermal gradient wells are absent.</p>
         <div class="evidence-format">
@@ -1642,12 +1221,12 @@ footer a:hover { color: var(--text); }
           <path d="M20 110 L220 110" stroke="#fde725" stroke-width=".7" stroke-dasharray="3,3" opacity=".7"/>
           <text font-family="IBM Plex Mono" font-size="7" fill="#fde725" x="120" y="107">basin axis</text>
           <g font-family="IBM Plex Mono" font-size="7" fill="#8aa0b4">
-            <text x="12" y="168">Bouguer anomaly · mGal</text>
+            <text x="12" y="168">Bouguer anomaly Â· mGal</text>
           </g>
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster · potential field</div>
+        <div class="evidence-kind">raster Â· potential field</div>
         <div class="evidence-name">Bouguer Gravity</div>
         <p class="evidence-desc">Regional gravity grid illuminates basement structure and sedimentary basin architecture. Complete Bouguer anomaly lows track basin axes; gradients localize concealed faults.</p>
         <div class="evidence-format">
@@ -1675,7 +1254,7 @@ footer a:hover { color: var(--text); }
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">polygon · alteration</div>
+        <div class="evidence-kind">polygon Â· alteration</div>
         <div class="evidence-name">Hydrothermal Alteration</div>
         <p class="evidence-desc">Zoned alteration haloes from remote sensing (SWIR) or field mapping. The Alteration Library encodes paleo-temperature and fluid-chemistry indicators: silicic cores mark upflow, propylitic margins mark outflow.</p>
         <div class="evidence-format">
@@ -1687,15 +1266,15 @@ footer a:hover { color: var(--text); }
   </div>
 </section>
 
-<!-- ═══════════════════════ SCORING PIPELINE ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• SCORING PIPELINE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section id="favorability" class="pipeline-section">
   <div class="eyebrow"><span class="num">03</span> Favorability Pipeline</div>
   <h2>From <em>raw measurements</em> to a calibrated [0, 1] favorability surface.</h2>
   <p class="section-lede">
     Every evidence layer follows the same three-stage transformation: <strong>score</strong> the data at its native
     geometry, <strong>propagate</strong> the scored values into the target grid with an explicit spatial model,
-    and <strong>combine</strong> across elements. Every parameter — scoring function, decay kernel, background value,
-    combination weight — is recorded to the project database for audit.
+    and <strong>combine</strong> across elements. Every parameter â€” scoring function, decay kernel, background value,
+    combination weight â€” is recorded to the project database for audit.
   </p>
 
   <!-- Full workflow diagram -->
@@ -1718,31 +1297,31 @@ footer a:hover { color: var(--text); }
 
       <!-- column headers -->
       <g font-family="IBM Plex Mono" font-size="10" fill="#5a8ab5" letter-spacing=".1em">
-        <text x="90" y="20">STAGE I · SCORE</text>
-        <text x="400" y="20">STAGE II · PROPAGATE</text>
-        <text x="745" y="20">STAGE III · COMBINE</text>
+        <text x="90" y="20">STAGE I Â· SCORE</text>
+        <text x="400" y="20">STAGE II Â· PROPAGATE</text>
+        <text x="745" y="20">STAGE III Â· COMBINE</text>
       </g>
 
       <!-- Input data types (column 1) -->
       <g>
         <rect x="40" y="40" width="180" height="38" fill="#0f1c2a" stroke="#2a3a4a"/>
-        <text x="50" y="56" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">points · continuous</text>
-        <text x="50" y="70" font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a">heat flow · BHT · geochem</text>
+        <text x="50" y="56" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">points Â· continuous</text>
+        <text x="50" y="70" font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a">heat flow Â· BHT Â· geochem</text>
 
         <rect x="40" y="90" width="180" height="38" fill="#0f1c2a" stroke="#2a3a4a"/>
-        <text x="50" y="106" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">lines · density</text>
+        <text x="50" y="106" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">lines Â· density</text>
         <text x="50" y="120" font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a">mapped fault traces</text>
 
         <rect x="40" y="140" width="180" height="38" fill="#0f1c2a" stroke="#2a3a4a"/>
-        <text x="50" y="156" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">polygons · categorical</text>
-        <text x="50" y="170" font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a">lithology · structure · hydrogeo</text>
+        <text x="50" y="156" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">polygons Â· categorical</text>
+        <text x="50" y="170" font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a">lithology Â· structure Â· hydrogeo</text>
 
         <rect x="40" y="190" width="180" height="38" fill="#0f1c2a" stroke="#2a3a4a"/>
-        <text x="50" y="206" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">raster · continuous</text>
-        <text x="50" y="220" font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a">gravity · magnetics · DEM</text>
+        <text x="50" y="206" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">raster Â· continuous</text>
+        <text x="50" y="220" font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a">gravity Â· magnetics Â· DEM</text>
 
         <rect x="40" y="240" width="180" height="38" fill="#0f1c2a" stroke="#2a3a4a"/>
-        <text x="50" y="256" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">points · event</text>
+        <text x="50" y="256" font-family="IBM Plex Mono" font-size="11" fill="#c8d4e0">points Â· event</text>
         <text x="50" y="270" font-family="IBM Plex Mono" font-size="9" fill="#5a7a9a">seismicity catalog</text>
       </g>
 
@@ -1752,7 +1331,7 @@ footer a:hover { color: var(--text); }
         <text x="295" y="80" font-family="IBM Plex Sans" font-weight="500" font-size="12" fill="#7ab0d8">Scoring Functions</text>
         <!-- mini function curves -->
         <g transform="translate(295, 95)">
-          <text font-family="IBM Plex Mono" font-size="9" fill="#8aa0b4" y="-2">monotonic-↑</text>
+          <text font-family="IBM Plex Mono" font-size="9" fill="#8aa0b4" y="-2">monotonic-â†‘</text>
           <rect width="60" height="24" fill="#0a1420"/>
           <path d="M2 22 Q30 18 58 4" stroke="#5cc4a3" stroke-width="1.3" fill="none"/>
         </g>
@@ -1781,7 +1360,7 @@ footer a:hover { color: var(--text); }
             <rect x="83" y="2" width="27" height="28" fill="#5ec962" opacity=".7"/>
             <rect x="110" y="2" width="23" height="28" fill="#21918c" opacity=".7"/>
           </g>
-          <text x="67" y="46" font-family="IBM Plex Mono" font-size="8" fill="#5a7a9a" text-anchor="middle">NONE → EXCELLENT</text>
+          <text x="67" y="46" font-family="IBM Plex Mono" font-size="8" fill="#5a7a9a" text-anchor="middle">NONE â†’ EXCELLENT</text>
         </g>
       </g>
 
@@ -1799,13 +1378,13 @@ footer a:hover { color: var(--text); }
         <rect x="520" y="60" width="200" height="200" fill="#0f1c2a" stroke="#2a3a4a"/>
         <text x="535" y="80" font-family="IBM Plex Sans" font-weight="500" font-size="12" fill="#7ab0d8">Spatial Influence</text>
         <g font-family="IBM Plex Mono" font-size="10" fill="#c8d4e0">
-          <text x="535" y="102">· gaussian decay</text>
-          <text x="535" y="120">· inverse distance</text>
-          <text x="535" y="138">· kriging (ordinary)</text>
-          <text x="535" y="156">· thin-plate spline</text>
-          <text x="535" y="174">· minimum curvature</text>
-          <text x="535" y="192">· polygon raster</text>
-          <text x="535" y="210">· anisotropy (az,ratio)</text>
+          <text x="535" y="102">Â· gaussian decay</text>
+          <text x="535" y="120">Â· inverse distance</text>
+          <text x="535" y="138">Â· kriging (ordinary)</text>
+          <text x="535" y="156">Â· thin-plate spline</text>
+          <text x="535" y="174">Â· minimum curvature</text>
+          <text x="535" y="192">Â· polygon raster</text>
+          <text x="535" y="210">Â· anisotropy (az,ratio)</text>
         </g>
         <g transform="translate(535, 220)">
           <text font-family="IBM Plex Mono" font-size="9" fill="#8aa0b4">background:</text>
@@ -1853,11 +1432,11 @@ footer a:hover { color: var(--text); }
         <rect x="900" y="60" width="180" height="200" fill="#0c1824" stroke="#7ab0d8" stroke-width="1.3"/>
         <text x="915" y="82" font-family="IBM Plex Sans" font-weight="500" font-size="12" fill="#7ab0d8">Combine</text>
         <g font-family="IBM Plex Mono" font-size="10" fill="#c8d4e0">
-          <text x="915" y="104">× multiplication</text>
-          <text x="915" y="122">× geometric mean</text>
-          <text x="915" y="140">× minimum (limit)</text>
-          <text x="915" y="158">× OWA / linear</text>
-          <text x="915" y="176">× W.of.Evidence</text>
+          <text x="915" y="104">Ã— multiplication</text>
+          <text x="915" y="122">Ã— geometric mean</text>
+          <text x="915" y="140">Ã— minimum (limit)</text>
+          <text x="915" y="158">Ã— OWA / linear</text>
+          <text x="915" y="176">Ã— W.of.Evidence</text>
         </g>
         <g transform="translate(915, 190)">
           <text font-family="IBM Plex Mono" font-size="9" fill="#8aa0b4">output:</text>
@@ -1881,8 +1460,8 @@ footer a:hover { color: var(--text); }
 
       <!-- bottom annotations -->
       <g font-family="IBM Plex Mono" font-size="9" fill="#4a6a8a">
-        <text x="40" y="310">─ Score at native point / polygon geometry, not after interpolation. Jensen's inequality.</text>
-        <text x="40" y="324">─ Confidence surface is independent of decay kernel. KDE with Sheather–Jones bandwidth, Silverman fallback.</text>
+        <text x="40" y="310">â”€ Score at native point / polygon geometry, not after interpolation. Jensen's inequality.</text>
+        <text x="40" y="324">â”€ Confidence surface is independent of decay kernel. KDE with Sheatherâ€“Jones bandwidth, Silverman fallback.</text>
       </g>
     </svg>
   </div>
@@ -1895,13 +1474,13 @@ footer a:hover { color: var(--text); }
       <p class="pipeline-body">
         Each measurement is transformed into a [0, 1] favorability value by a calibrated scoring function. For continuous
         data, the user selects from <code>monotonic</code>, <code>bell</code>, <code>sigmoid</code>, <code>piecewise-linear</code>
-        and specifies parameters (thresholds, inflection points). For categorical polygon layers — lithology, structure,
-        hydrogeology, alteration — scores auto-populate from the built-in 5-tier ordinal mapping
-        (<code>NONE→0.0</code>, <code>POOR→0.15</code>, <code>FAIR→0.35</code>, <code>GOOD→0.70</code>,
-        <code>EXCELLENT→0.90</code>). Every mapping is per-scenario editable and audit-tracked.
+        and specifies parameters (thresholds, inflection points). For categorical polygon layers â€” lithology, structure,
+        hydrogeology, alteration â€” scores auto-populate from the built-in 5-tier ordinal mapping
+        (<code>NONEâ†’0.0</code>, <code>POORâ†’0.15</code>, <code>FAIRâ†’0.35</code>, <code>GOODâ†’0.70</code>,
+        <code>EXCELLENTâ†’0.90</code>). Every mapping is per-scenario editable and audit-tracked.
       </p>
       <div class="callout">
-        <strong>Principle</strong> — Scoring happens at the native geometry of the evidence. A heat-flow point is scored
+        <strong>Principle</strong> â€” Scoring happens at the native geometry of the evidence. A heat-flow point is scored
         before interpolation; a polygon is scored before rasterization. Reversing the order biases the result toward
         the background value.
       </div>
@@ -1912,12 +1491,12 @@ footer a:hover { color: var(--text); }
       <div class="pipeline-title">Spatial influence</div>
       <p class="pipeline-body">
         Scored values are propagated into a common grid. Point evidence uses Gaussian decay, IDW, kriging, thin-plate
-        spline or minimum curvature — anisotropy (azimuth + ratio) is first-class. Polygon evidence is center-point
+        spline or minimum curvature â€” anisotropy (azimuth + ratio) is first-class. Polygon evidence is center-point
         rasterized with the layer score. Cells outside evidence extent receive an
         explicit <code>background</code>: pessimistic (0), <code>agnostic</code> (0.5), optimistic (1), or <code>no-data</code>.
       </p>
       <div class="callout">
-        <strong>Anti-pattern</strong> — Defaulting the background to zero biases results toward drilled regions. The
+        <strong>Anti-pattern</strong> â€” Defaulting the background to zero biases results toward drilled regions. The
         system's default is <code>agnostic 0.5</code>; pessimistic must be chosen deliberately.
       </div>
     </div>
@@ -1931,21 +1510,21 @@ footer a:hover { color: var(--text); }
         perturbable. Output is the Composite Composite Risk Surface (CCRS) plus a paired composite confidence surface.
       </p>
       <div class="callout">
-        <strong>For geothermal</strong> — The <code>minimum</code> combiner encodes the limiting-factor nature of the
+        <strong>For geothermal</strong> â€” The <code>minimum</code> combiner encodes the limiting-factor nature of the
         three-element problem. A site can have abundant heat and permeability, but with no fluid it is not a play.
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════ COMPOSITE / CCRS ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• COMPOSITE / CCRS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section id="composite">
   <div class="eyebrow"><span class="num">04</span> Composite Favorability</div>
   <h2>Choose the combination method that matches <em>the geology</em>, not the software default.</h2>
 
   <div class="composite-grid">
     <div class="composite-viz">
-      <div class="composite-title">CCRS — Composite Composite Risk Surface</div>
+      <div class="composite-title">CCRS â€” Composite Composite Risk Surface</div>
       <!-- CCRS visualization: layered result maps -->
       <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -2020,7 +1599,7 @@ footer a:hover { color: var(--text); }
         <li>
           <div>
             <div class="method-name">MULTIPLICATION</div>
-            <div class="method-formula">P = ∏ pᵢ</div>
+            <div class="method-formula">P = âˆ páµ¢</div>
           </div>
           <div class="method-desc">
             Probabilistic AND. Assumes independence of elements. <strong>Severely punishing</strong>: any element at 0.1 drags the composite near zero. Appropriate when elements are verifiably independent and none is redundant.
@@ -2029,7 +1608,7 @@ footer a:hover { color: var(--text); }
         <li>
           <div>
             <div class="method-name">GEOMETRIC MEAN</div>
-            <div class="method-formula">P = ∏ pᵢ<sup>wᵢ</sup></div>
+            <div class="method-formula">P = âˆ páµ¢<sup>wáµ¢</sup></div>
           </div>
           <div class="method-desc">
             Weighted AND. Softer than multiplication because weights re-scale. <strong>Common default</strong> for petroleum; workable for geothermal when elements are not strictly co-limiting.
@@ -2038,16 +1617,16 @@ footer a:hover { color: var(--text); }
         <li>
           <div>
             <div class="method-name">MINIMUM</div>
-            <div class="method-formula">P = min(p₁, p₂, … pₙ)</div>
+            <div class="method-formula">P = min(pâ‚, pâ‚‚, â€¦ pâ‚™)</div>
           </div>
           <div class="method-desc">
-            Liebig limiting-factor. The composite equals the <strong>weakest element</strong>. Unforgiving — but geothermal systems genuinely fail when any of heat, permeability, or fluid is absent.
+            Liebig limiting-factor. The composite equals the <strong>weakest element</strong>. Unforgiving â€” but geothermal systems genuinely fail when any of heat, permeability, or fluid is absent.
           </div>
         </li>
         <li>
           <div>
             <div class="method-name">OWA</div>
-            <div class="method-formula">P = Σ wᵢ · p<sub>(i)</sub></div>
+            <div class="method-formula">P = Î£ wáµ¢ Â· p<sub>(i)</sub></div>
           </div>
           <div class="method-desc">
             Ordered weighted average. The user controls the <strong>AND-OR continuum</strong> via the ORness parameter (0 = AND, 1 = OR). Useful for sensitivity studies.
@@ -2056,7 +1635,7 @@ footer a:hover { color: var(--text); }
         <li>
           <div>
             <div class="method-name">WEIGHTS OF EVIDENCE</div>
-            <div class="method-formula">log(P/1−P) = Σ Wᵢ⁺</div>
+            <div class="method-formula">log(P/1âˆ’P) = Î£ Wáµ¢âº</div>
           </div>
           <div class="method-desc">
             Bayesian posterior on a log-odds scale. Weights are learned from <strong>known training sites</strong> (here: confirmed hydrothermal systems). Valuable when calibration data exists.
@@ -2072,14 +1651,14 @@ footer a:hover { color: var(--text); }
   </div>
 </section>
 
-<!-- ═══════════════════════ CONFIDENCE ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• CONFIDENCE â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section id="confidence">
   <div class="eyebrow"><span class="num">05</span> Confidence &amp; Uncertainty</div>
   <h2>A prospect map without a confidence surface is <em>an assertion, not a result</em>.</h2>
   <p class="section-lede">
     The PFA system treats favorability and confidence as <strong>paired surfaces</strong>. Confidence is computed
-    independently of the decay kernel via Kernel Density Estimation with Sheather–Jones bandwidth (Silverman fallback),
-    domain-bounded by the project AOI polygon. Users see both layers side by side — and the composite
+    independently of the decay kernel via Kernel Density Estimation with Sheatherâ€“Jones bandwidth (Silverman fallback),
+    domain-bounded by the project AOI polygon. Users see both layers side by side â€” and the composite
     can be confidence-weighted, so poorly sampled cells cannot masquerade as high-confidence anomalies.
   </p>
 
@@ -2101,7 +1680,7 @@ footer a:hover { color: var(--text); }
             <rect width="200" height="150" fill="#440154"/>
             <rect width="200" height="150" fill="url(#fav1)" opacity=".9"/>
           </svg>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">viridis · [0–1]</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">viridis Â· [0â€“1]</div>
         </div>
         <!-- panel 2: confidence surface -->
         <div class="conf-panel">
@@ -2132,7 +1711,7 @@ footer a:hover { color: var(--text); }
               <circle cx="145" cy="75" r="1.5"/>
             </g>
           </svg>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">grayscale · sample density</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">grayscale Â· sample density</div>
         </div>
         <!-- panel 3: confidence-weighted result (alpha blend) -->
         <div class="conf-panel">
@@ -2154,7 +1733,7 @@ footer a:hover { color: var(--text); }
             <rect width="200" height="150" fill="url(#w1)" opacity=".9"/>
             <rect width="200" height="150" fill="url(#alpha)"/>
           </svg>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">favorability × confidence</div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px;letter-spacing:.05em">favorability Ã— confidence</div>
         </div>
       </div>
       <div class="conf-legend">
@@ -2169,7 +1748,7 @@ footer a:hover { color: var(--text); }
       <ul class="conf-principles">
         <li>
           <strong>KDE confidence</strong>
-          Kernel density estimation with a Gaussian kernel and Sheather–Jones bandwidth. Bandwidth is decoupled from the decay-distance used in interpolation — they answer different questions (decay = spatial influence model; KDE bandwidth = sampling-density estimator).
+          Kernel density estimation with a Gaussian kernel and Sheatherâ€“Jones bandwidth. Bandwidth is decoupled from the decay-distance used in interpolation â€” they answer different questions (decay = spatial influence model; KDE bandwidth = sampling-density estimator).
         </li>
         <li>
           <strong>Domain-aware</strong>
@@ -2177,33 +1756,33 @@ footer a:hover { color: var(--text); }
         </li>
         <li>
           <strong>Kriging variance path</strong>
-          When ordinary kriging is the interpolator, confidence = 1 − (variance / sill) is an alternative selectable mode, giving a statistically grounded uncertainty directly from the variogram.
+          When ordinary kriging is the interpolator, confidence = 1 âˆ’ (variance / sill) is an alternative selectable mode, giving a statistically grounded uncertainty directly from the variogram.
         </li>
         <li>
           <strong>Weight perturbation</strong>
-          A built-in Monte-Carlo mode perturbs element weights within user-specified bounds (e.g. ±20%) across N realizations. The output is a <em>confidence ensemble</em>: cells whose rank flips between realizations are flagged as weight-sensitive.
+          A built-in Monte-Carlo mode perturbs element weights within user-specified bounds (e.g. Â±20%) across N realizations. The output is a <em>confidence ensemble</em>: cells whose rank flips between realizations are flagged as weight-sensitive.
         </li>
         <li>
           <strong>Auditable</strong>
-          Every parameter — kernel, bandwidth, decay, background, weight — is recorded in the H2 project database as a JSON provenance blob, reproducible by scenario ID.
+          Every parameter â€” kernel, bandwidth, decay, background, weight â€” is recorded in the H2 project database as a JSON provenance blob, reproducible by scenario ID.
         </li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════ CASE STUDY: Snake River Plain ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• CASE STUDY: Snake River Plain â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section id="case" class="case-study">
   <div class="eyebrow"><span class="num">06</span> Case Study</div>
 
   <div class="case-header">
     <div>
-      <h2 style="margin-bottom:14px">The Snake River Plain — <em>the reference dataset</em> for geothermal PFA.</h2>
+      <h2 style="margin-bottom:14px">The Snake River Plain â€” <em>the reference dataset</em> for geothermal PFA.</h2>
       <p style="font-size:16px;color:var(--text-dim);line-height:1.7;max-width:700px">
         The most methodologically mature geothermal play-fairway study is the DOE-funded Snake River Plain PFA
         (Shervais et al., Geothermics 2024). The PFA application loads the published evidence layers natively and
         reproduces the composite within the scoring system described above. It also exposes the levers the original
-        study did not formally vary — weights, background values, decay lengths — so explorers can stress-test the
+        study did not formally vary â€” weights, background values, decay lengths â€” so explorers can stress-test the
         conclusions rather than consume them as given.
       </p>
     </div>
@@ -2213,7 +1792,7 @@ footer a:hover { color: var(--text); }
       <div>Final report on resource risk and favorability.</div>
       <div style="margin-top:10px">DeAngelo, J. et al., 2024.</div>
       <div>USGS data release, geothermal favorability.</div>
-      <span>Geothermics (published 2024) · DOI: — · Reviewed</span>
+      <span>Geothermics (published 2024) Â· DOI: â€” Â· Reviewed</span>
     </div>
   </div>
 
@@ -2287,19 +1866,19 @@ footer a:hover { color: var(--text); }
             <circle r="3" fill="#fde725"/>
             <line x1="3" y1="-3" x2="18" y2="-14" stroke="#fde725" stroke-width=".6"/>
             <text x="22" y="-13" letter-spacing=".04em">KIMAMA BLIND</text>
-            <text x="22" y="-2" font-size="8" fill="#c97b1a">CCRS 0.81 · blind target</text>
+            <text x="22" y="-2" font-size="8" fill="#c97b1a">CCRS 0.81 Â· blind target</text>
           </g>
           <g transform="translate(340, 255)">
             <circle r="3" fill="#5ec962"/>
             <line x1="3" y1="3" x2="18" y2="14" stroke="#5ec962" stroke-width=".6"/>
             <text x="22" y="18" fill="#5ec962" letter-spacing=".04em">MOUNTAIN HOME</text>
-            <text x="22" y="28" font-size="8" fill="#8aa0b4">CCRS 0.68 · confirmed</text>
+            <text x="22" y="28" font-size="8" fill="#8aa0b4">CCRS 0.68 Â· confirmed</text>
           </g>
           <g transform="translate(140, 290)">
             <circle r="3" fill="#21918c"/>
             <line x1="-3" y1="3" x2="-18" y2="14" stroke="#21918c" stroke-width=".6"/>
             <text x="-22" y="28" fill="#21918c" text-anchor="end" letter-spacing=".04em">RAFT RIVER</text>
-            <text x="-22" y="18" font-size="8" fill="#8aa0b4" text-anchor="end">CCRS 0.55 · producing</text>
+            <text x="-22" y="18" font-size="8" fill="#8aa0b4" text-anchor="end">CCRS 0.55 Â· producing</text>
           </g>
         </g>
 
@@ -2320,8 +1899,8 @@ footer a:hover { color: var(--text); }
 
         <!-- title bar -->
         <g transform="translate(40, 30)">
-          <text font-family="IBM Plex Mono" font-size="10" fill="#7ab0d8" letter-spacing=".08em">SNAKE RIVER PLAIN · CCRS</text>
-          <text y="12" font-family="IBM Plex Mono" font-size="8" fill="#4a6a8a" letter-spacing=".04em">EPSG:32612 · combination=MIN · background=0.5</text>
+          <text font-family="IBM Plex Mono" font-size="10" fill="#7ab0d8" letter-spacing=".08em">SNAKE RIVER PLAIN Â· CCRS</text>
+          <text y="12" font-family="IBM Plex Mono" font-size="8" fill="#4a6a8a" letter-spacing=".04em">EPSG:32612 Â· combination=MIN Â· background=0.5</text>
         </g>
 
         <!-- colorbar -->
@@ -2339,7 +1918,7 @@ footer a:hover { color: var(--text); }
 
     <!-- Case layer manifest -->
     <div class="case-table">
-      <div class="case-table-title">Scenario Manifest · 12 Layers · 3 Elements</div>
+      <div class="case-table-title">Scenario Manifest Â· 12 Layers Â· 3 Elements</div>
 
       <div class="case-row element">
         <span class="layer-name">Heat</span>
@@ -2355,7 +1934,7 @@ footer a:hover { color: var(--text); }
         <span class="layer-weight" style="color:var(--perm-br)">w = 0.30</span>
       </div>
       <div class="case-row"><span class="layer-name">Fault density (KDE)</span><span class="layer-weight">0.40</span></div>
-      <div class="case-row"><span class="layer-name">Slip-tendency (σ-inversion)</span><span class="layer-weight">0.25</span></div>
+      <div class="case-row"><span class="layer-name">Slip-tendency (Ïƒ-inversion)</span><span class="layer-weight">0.25</span></div>
       <div class="case-row"><span class="layer-name">Seismicity density</span><span class="layer-weight">0.20</span></div>
       <div class="case-row"><span class="layer-name">Fracture susceptibility</span><span class="layer-weight">0.15</span></div>
 
@@ -2364,23 +1943,23 @@ footer a:hover { color: var(--text); }
         <span class="layer-weight" style="color:var(--fluid-br)">w = 0.30</span>
       </div>
       <div class="case-row"><span class="layer-name">Meteoric recharge</span><span class="layer-weight">0.40</span></div>
-      <div class="case-row"><span class="layer-name">Geothermometry (SiO₂, Na-K)</span><span class="layer-weight">0.35</span></div>
+      <div class="case-row"><span class="layer-name">Geothermometry (SiOâ‚‚, Na-K)</span><span class="layer-weight">0.35</span></div>
       <div class="case-row"><span class="layer-name">Spring density (KDE)</span><span class="layer-weight">0.25</span></div>
 
       <div style="margin-top:24px;padding:14px 12px;background:rgba(122,176,216,.06);border-left:2px solid var(--accent-br);font-size:11px;color:var(--text-dim);line-height:1.6">
         <strong style="color:var(--accent-br);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px">Combination</strong>
-        Per-element: weighted geometric mean. Across elements: <strong style="color:var(--text);font-family:var(--mono)">minimum</strong> (limiting factor). Confidence: KDE. Weights perturbed ±15% over 200 realizations; the three identified prospects remained top-ranked in &gt; 92% of runs.
+        Per-element: weighted geometric mean. Across elements: <strong style="color:var(--text);font-family:var(--mono)">minimum</strong> (limiting factor). Confidence: KDE. Weights perturbed Â±15% over 200 realizations; the three identified prospects remained top-ranked in &gt; 92% of runs.
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════ TECHNICAL SPECS ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TECHNICAL SPECS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section id="specs">
   <div class="eyebrow"><span class="num">07</span> Technical Specifications</div>
   <h2>Desktop. <em>Offline-capable.</em> Your data stays on your machine.</h2>
   <p class="section-lede">
-    Geothermal exploration datasets are often proprietary — state-survey compilations, partner well data, unpublished
+    Geothermal exploration datasets are often proprietary â€” state-survey compilations, partner well data, unpublished
     gradient surveys. The application is a native desktop product with an embedded spatial database. No upload,
     no cloud round-trip, no third-party data sharing. Projects are single files that can be versioned like any engineering artefact.
   </p>
@@ -2389,35 +1968,35 @@ footer a:hover { color: var(--text); }
     <div class="specs-row">
       <div class="specs-label">Platform</div>
       <div class="specs-value">
-        <strong>Java 21 · JavaFX 25</strong><br>
+        <strong>Java 21 Â· JavaFX 25</strong><br>
         Native desktop application for Windows, macOS, Linux. No browser, no cloud dependency, no background telemetry. Single-file installer or portable zip distribution.
       </div>
     </div>
     <div class="specs-row">
       <div class="specs-label">Spatial Engine</div>
       <div class="specs-value">
-        <strong>GeoTools 34.2</strong> · GridCoverage2D raster model · StreamingRenderer pyramidal drawing · SLD styling · EPSG database covering over 6,000 coordinate reference systems. Reprojection on-the-fly via <code style="color:var(--accent-br)">MathTransform</code>.
+        <strong>GeoTools 34.2</strong> Â· GridCoverage2D raster model Â· StreamingRenderer pyramidal drawing Â· SLD styling Â· EPSG database covering over 6,000 coordinate reference systems. Reprojection on-the-fly via <code style="color:var(--accent-br)">MathTransform</code>.
       </div>
     </div>
     <div class="specs-row">
       <div class="specs-label">Database</div>
       <div class="specs-value">
-        <strong>H2 2.x + H2GIS</strong> embedded · single-file <code style="color:var(--accent-br)">.pfa</code> project · full spatial SQL · pure Java, zero install. Metadata, layer registry, well data, vector features, GDE + Lithology + Structure + Alteration + Hydrogeology libraries, and scoring scenarios all persist transactionally. Raster tiles live on filesystem; the database indexes them.
+        <strong>H2 2.x + H2GIS</strong> embedded Â· single-file <code style="color:var(--accent-br)">.pfa</code> project Â· full spatial SQL Â· pure Java, zero install. Metadata, layer registry, well data, vector features, GDE + Lithology + Structure + Alteration + Hydrogeology libraries, and scoring scenarios all persist transactionally. Raster tiles live on filesystem; the database indexes them.
       </div>
     </div>
     <div class="specs-row">
       <div class="specs-label">Coordinate Reference</div>
       <div class="specs-value">
-        <strong>Full EPSG support</strong> · per-layer CRS assignment · explicit reprojection with transform selection · gridded datum transformations (NTv2) · geographic and projected CRS · user-defined CRS via WKT2 · automatic CRS reconciliation warnings at combination time.
+        <strong>Full EPSG support</strong> Â· per-layer CRS assignment Â· explicit reprojection with transform selection Â· gridded datum transformations (NTv2) Â· geographic and projected CRS Â· user-defined CRS via WKT2 Â· automatic CRS reconciliation warnings at combination time.
       </div>
     </div>
     <div class="specs-row">
       <div class="specs-label">Input Formats</div>
       <div class="specs-value">
-        <strong>Vector</strong> — ESRI Shapefile, GeoJSON, KML<br>
-        <strong>Raster</strong> — GeoTIFF (incl. BigTIFF), ZMAP+, ESRI ASCII Grid, Surfer 6/7<br>
-        <strong>Well data</strong> — LAS 2.0 / 3.0, CSV with configurable column mapping, WITSML<br>
-        <strong>Tabular</strong> — CSV, TSV, Excel (.xlsx) · well-header autodetect
+        <strong>Vector</strong> â€” ESRI Shapefile, GeoJSON, KML<br>
+        <strong>Raster</strong> â€” GeoTIFF (incl. BigTIFF), ZMAP+, ESRI ASCII Grid, Surfer 6/7<br>
+        <strong>Well data</strong> â€” LAS 2.0 / 3.0, CSV with configurable column mapping, WITSML<br>
+        <strong>Tabular</strong> â€” CSV, TSV, Excel (.xlsx) Â· well-header autodetect
       </div>
     </div>
     <div class="specs-row">
@@ -2429,26 +2008,26 @@ footer a:hover { color: var(--text); }
     <div class="specs-row">
       <div class="specs-label">Scoring Engine</div>
       <div class="specs-value">
-        <strong>5 continuous scoring functions</strong> (monotonic, bell, sigmoid, piecewise-linear, Gaussian) · <strong>categorical lookup</strong> from 5 built-in attribute libraries (81 lithologies, 64 structural classes, 52 alteration facies, 46 hydrogeological units, 74 GDE entries) · editable per-scenario · full override audit.
+        <strong>5 continuous scoring functions</strong> (monotonic, bell, sigmoid, piecewise-linear, Gaussian) Â· <strong>categorical lookup</strong> from 5 built-in attribute libraries (81 lithologies, 64 structural classes, 52 alteration facies, 46 hydrogeological units, 74 GDE entries) Â· editable per-scenario Â· full override audit.
       </div>
     </div>
     <div class="specs-row">
       <div class="specs-label">Interpolation</div>
       <div class="specs-value">
-        Gaussian decay · inverse-distance · ordinary kriging (with variogram fitting) · thin-plate spline · minimum curvature · anisotropy (azimuth + ratio) on all kernels.
+        Gaussian decay Â· inverse-distance Â· ordinary kriging (with variogram fitting) Â· thin-plate spline Â· minimum curvature Â· anisotropy (azimuth + ratio) on all kernels.
       </div>
     </div>
     <div class="specs-row">
       <div class="specs-label">Combination</div>
       <div class="specs-value">
-        Weighted geometric mean · multiplication · minimum · OWA (adjustable ORness) · weights-of-evidence.<br>
+        Weighted geometric mean Â· multiplication Â· minimum Â· OWA (adjustable ORness) Â· weights-of-evidence.<br>
         Sensitivity mode: Monte-Carlo weight perturbation with rank-stability output.
       </div>
     </div>
     <div class="specs-row">
       <div class="specs-label">Performance</div>
       <div class="specs-value">
-        Tiled raster I/O for gigapixel coverages · concurrent evidence-layer scoring · incremental composite recomputation on parameter change · target responsiveness &lt; 500 ms per parameter change on a 2000×2000 grid.
+        Tiled raster I/O for gigapixel coverages Â· concurrent evidence-layer scoring Â· incremental composite recomputation on parameter change Â· target responsiveness &lt; 500 ms per parameter change on a 2000Ã—2000 grid.
       </div>
     </div>
     <div class="specs-row">
@@ -2466,13 +2045,13 @@ footer a:hover { color: var(--text); }
   </div>
 </section>
 
-<!-- ═══════════════════════ CTA ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• CTA â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section class="cta-section">
   <div class="eyebrow" style="justify-content:center;display:flex"><span class="num">08</span> Get In Touch</div>
   <h2>Built for the geothermal <em>frontier</em>. <br>Not repurposed from petroleum.</h2>
   <p class="section-lede">
     We are actively working with academic partners and commercial explorers. If you are running a favorability study
-    on a basin-scale or regional dataset — conventional hydrothermal, EGS, or sedimentary low-temperature — we would
+    on a basin-scale or regional dataset â€” conventional hydrothermal, EGS, or sedimentary low-temperature â€” we would
     like to talk.
   </p>
   <div class="cta-row">
@@ -2481,10 +2060,10 @@ footer a:hover { color: var(--text); }
     </a>
     <a href="#" class="btn-secondary">Download data sheet</a>
   </div>
-  <div class="cta-note">Engaging with Project InterSpace · Geothermal Rising</div>
+  <div class="cta-note">Engaging with Project InterSpace Â· Geothermal Rising</div>
 </section>
 
-<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• FOOTER â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <footer>
   <div>
     <div class="foot-title">Technical</div>
@@ -2505,8 +2084,8 @@ footer a:hover { color: var(--text); }
     </ul>
   </div>
   <div class="foot-copy">
-    <div>© 2026 Meridian Geoscience Ltd</div>
-    <div>v0.1.0-dev · Geothermal Domain Module</div>
+    <div>Â© 2026 Meridian Geoscience Ltd</div>
+    <div>v0.1.0-dev Â· Geothermal Domain Module</div>
   </div>
 </footer>
 
@@ -2531,3 +2110,5 @@ document.querySelectorAll('section, .strip-item, .element-card, .evidence-card, 
 
 </body>
 </html>
+
+
