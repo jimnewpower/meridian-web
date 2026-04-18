@@ -204,12 +204,12 @@ h2 em{font-style:italic;color:var(--petro-br)}
       surface.
       <span class="stack">
         <span>Basin-scale risk mapping</span>
-        <span class="plus">Â·</span>
+        <span class="plus">·</span>
         <span>reproducible, auditable, quantitative</span>
       </span>
     </h1>
     <p class="hero-lede">
-      The method the industry has used for three decades â€” now in a <strong>commercial-grade desktop application</strong>.
+      The method the industry has used for three decades — now in a <strong>commercial-grade desktop application</strong>.
       Score reservoir, source, seal, trap, and charge evidence into calibrated [0, 1] surfaces. Propagate with explicit
       spatial models. Combine into a composite Common Risk Segment map with <strong>paired confidence</strong>
       and full provenance audit trail.
@@ -308,18 +308,18 @@ h2 em{font-style:italic;color:var(--petro-br)}
       </g>
     </svg>
     <div class="hero-meta">
-      <span>fig. 01 Â· complete petroleum system</span>
-      <span>reservoir Â· source Â· seal Â· trap Â· charge</span>
+      <span>fig. 01 · complete petroleum system</span>
+      <span>reservoir · source · seal · trap · charge</span>
     </div>
   </div>
 </header>
 
 <!-- STATS STRIP -->
 <div class="strip">
-  <div class="strip-item"><div class="strip-num">74</div><div class="strip-label">GDE library entries<br>reservoir Â· source Â· seal</div></div>
-  <div class="strip-item"><div class="strip-num">81</div><div class="strip-label">Lithology entries<br>reservoir quality Â· seal quality</div></div>
-  <div class="strip-item"><div class="strip-num">64</div><div class="strip-label">Structural domains<br>trap Â· seal integrity Â· migration</div></div>
-  <div class="strip-item"><div class="strip-num">4</div><div class="strip-label">Hierarchy levels<br>play Â· element Â· component Â· proxy</div></div>
+  <div class="strip-item"><div class="strip-num">74</div><div class="strip-label">GDE library entries<br>reservoir · source · seal</div></div>
+  <div class="strip-item"><div class="strip-num">81</div><div class="strip-label">Lithology entries<br>reservoir quality · seal quality</div></div>
+  <div class="strip-item"><div class="strip-num">64</div><div class="strip-label">Structural domains<br>trap · seal integrity · migration</div></div>
+  <div class="strip-item"><div class="strip-num">4</div><div class="strip-label">Hierarchy levels<br>play · element · component · proxy</div></div>
   <div class="strip-item"><div class="strip-num">5</div><div class="strip-label">Combination methods<br>geometric mean default</div></div>
 </div>
 
@@ -389,10 +389,10 @@ h2 em{font-style:italic;color:var(--petro-br)}
       <div class="element-subtitle">presence + effectiveness</div>
       <p class="element-body">Does porous, permeable rock exist at the target horizon? The GDE Library provides reservoir_presence_prob directly as a calibrated [0, 1] value. Effectiveness scored from porosity, N:G, and permeability data.</p>
       <ul class="element-components">
-        <li><span>GDE map (reservoir presence)</span><span class="kind">polygon Â· GDE</span></li>
-        <li><span>Porosity (log-derived)</span><span class="kind">points Â· kriging</span></li>
-        <li><span>Net-to-Gross</span><span class="kind">points Â· interp.</span></li>
-        <li><span>Lithology (reservoir quality)</span><span class="kind">polygon Â· lookup</span></li>
+        <li><span>GDE map (reservoir presence)</span><span class="kind">polygon · GDE</span></li>
+        <li><span>Porosity (log-derived)</span><span class="kind">points · kriging</span></li>
+        <li><span>Net-to-Gross</span><span class="kind">points · interp.</span></li>
+        <li><span>Lithology (reservoir quality)</span><span class="kind">polygon · lookup</span></li>
       </ul>
     </div>
     <div class="element-card src">
@@ -401,10 +401,10 @@ h2 em{font-style:italic;color:var(--petro-br)}
       <div class="element-subtitle">presence + richness + maturity</div>
       <p class="element-body">Has organic-rich rock been buried deeply enough to generate hydrocarbons? Source potential from GDE Library, richness from TOC measurements, maturity from vitrinite reflectance and Tmax.</p>
       <ul class="element-components">
-        <li><span>GDE map (source potential)</span><span class="kind">polygon Â· GDE</span></li>
-        <li><span>TOC (wt%)</span><span class="kind">points Â· wells</span></li>
-        <li><span>Vitrinite reflectance (Ro%)</span><span class="kind">points Â· wells</span></li>
-        <li><span>Tmax (Â°C)</span><span class="kind">points Â· wells</span></li>
+        <li><span>GDE map (source potential)</span><span class="kind">polygon · GDE</span></li>
+        <li><span>TOC (wt%)</span><span class="kind">points · wells</span></li>
+        <li><span>Vitrinite reflectance (Ro%)</span><span class="kind">points · wells</span></li>
+        <li><span>Tmax (Â°C)</span><span class="kind">points · wells</span></li>
       </ul>
     </div>
     <div class="element-card seal">
@@ -413,10 +413,10 @@ h2 em{font-style:italic;color:var(--petro-br)}
       <div class="element-subtitle">presence + effectiveness</div>
       <p class="element-body">Is there a laterally continuous, ductile, low-permeability cap above the reservoir? GDE and Lithology Libraries provide seal scoring. Thickness and capillary pressure data quantify effectiveness.</p>
       <ul class="element-components">
-        <li><span>GDE map (seal potential)</span><span class="kind">polygon Â· GDE</span></li>
-        <li><span>Lithology (seal quality)</span><span class="kind">polygon Â· lookup</span></li>
-        <li><span>Seal thickness (isopach)</span><span class="kind">raster Â· seismic</span></li>
-        <li><span>Capillary entry pressure</span><span class="kind">points Â· lab</span></li>
+        <li><span>GDE map (seal potential)</span><span class="kind">polygon · GDE</span></li>
+        <li><span>Lithology (seal quality)</span><span class="kind">polygon · lookup</span></li>
+        <li><span>Seal thickness (isopach)</span><span class="kind">raster · seismic</span></li>
+        <li><span>Capillary entry pressure</span><span class="kind">points · lab</span></li>
       </ul>
     </div>
     <div class="element-card trap">
@@ -425,10 +425,10 @@ h2 em{font-style:italic;color:var(--petro-br)}
       <div class="element-subtitle">presence + integrity</div>
       <p class="element-body">Is there a structural or stratigraphic geometry that focuses hydrocarbon accumulation? Structural closure maps, four-way dip closure, and fault-seal risk from the Structure Library.</p>
       <ul class="element-components">
-        <li><span>Structural closure</span><span class="kind">raster Â· depth map</span></li>
+        <li><span>Structural closure</span><span class="kind">raster · depth map</span></li>
         <li><span>Fault seal risk</span><span class="kind">structure lookup</span></li>
-        <li><span>Four-way dip closure</span><span class="kind">raster Â· derived</span></li>
-        <li><span>Stratigraphic pinchout</span><span class="kind">raster Â· seismic</span></li>
+        <li><span>Four-way dip closure</span><span class="kind">raster · derived</span></li>
+        <li><span>Stratigraphic pinchout</span><span class="kind">raster · seismic</span></li>
       </ul>
     </div>
     <div class="element-card chg">
@@ -437,9 +437,9 @@ h2 em{font-style:italic;color:var(--petro-br)}
       <div class="element-subtitle">migration + timing</div>
       <p class="element-body">Did hydrocarbons migrate to the trap, and did the trap exist when charge arrived? Kitchen proximity, migration fairway modeling, and burial-history timing constraints.</p>
       <ul class="element-components">
-        <li><span>Kitchen proximity</span><span class="kind">raster Â· distance</span></li>
-        <li><span>Migration fairway model</span><span class="kind">raster Â· modeled</span></li>
-        <li><span>Burial history (timing)</span><span class="kind">raster Â· 1D model</span></li>
+        <li><span>Kitchen proximity</span><span class="kind">raster · distance</span></li>
+        <li><span>Migration fairway model</span><span class="kind">raster · modeled</span></li>
+        <li><span>Burial history (timing)</span><span class="kind">raster · 1D model</span></li>
       </ul>
     </div>
   </div>
@@ -474,7 +474,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">polygon Â· depositional</div>
+        <div class="evidence-kind">polygon · depositional</div>
         <div class="evidence-name">GDE Map</div>
         <p class="evidence-desc">The workhorse of petroleum PFA. The 74-entry GDE Library auto-populates reservoir_presence_prob, source_potential, and seal_potential. One map, three element contexts.</p>
         <div class="evidence-format"><span class="fmt">SHP</span><span class="fmt">GeoJSON</span></div>
@@ -505,7 +505,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point Â· geochemical</div>
+        <div class="evidence-kind">point · geochemical</div>
         <div class="evidence-name">Source Rock TOC</div>
         <p class="evidence-desc">Total Organic Carbon measurements from well cuttings and cores. Scored with a piecewise-linear function: below 0.5 wt% = no source potential; above 2.5 wt% = excellent.</p>
         <div class="evidence-format"><span class="fmt">CSV</span><span class="fmt">LAS</span></div>
@@ -531,7 +531,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point Â· petrophysical</div>
+        <div class="evidence-kind">point · petrophysical</div>
         <div class="evidence-name">Reservoir Porosity</div>
         <p class="evidence-desc">Log-derived effective porosity at reservoir depth. Scored monotonic-increasing with a minimum cutoff. Combined with N:G as proxies for the Reservoir Effectiveness component.</p>
         <div class="evidence-format"><span class="fmt">LAS</span><span class="fmt">CSV</span></div>
@@ -556,7 +556,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster Â· structural</div>
+        <div class="evidence-kind">raster · structural</div>
         <div class="evidence-name">Structural Closure</div>
         <p class="evidence-desc">Depth-to-top-reservoir map from seismic interpretation. The system computes four-way dip closure and closure area. Scored with sigmoid: larger closure = higher trap probability.</p>
         <div class="evidence-format"><span class="fmt">GeoTIFF</span><span class="fmt">ZMAP</span></div>
@@ -580,7 +580,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">point Â· thermal</div>
+        <div class="evidence-kind">point · thermal</div>
         <div class="evidence-name">Vitrinite Reflectance</div>
         <p class="evidence-desc">Ro% measurements defining thermal maturity windows: immature (&lt; 0.5%), oil window (0.6â€“1.3%), gas window (&gt; 1.3%). Scored with bell function peaked at the target hydrocarbon phase.</p>
         <div class="evidence-format"><span class="fmt">CSV</span><span class="fmt">LAS</span></div>
@@ -607,7 +607,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster Â· stratigraphic</div>
+        <div class="evidence-kind">raster · stratigraphic</div>
         <div class="evidence-name">Seal Thickness</div>
         <p class="evidence-desc">Caprock isopach from seismic interpretation. Thicker seal = higher containment probability. Scored monotonic-increasing with a minimum-thickness cutoff for adequacy.</p>
         <div class="evidence-format"><span class="fmt">GeoTIFF</span><span class="fmt">ZMAP</span></div>
@@ -629,7 +629,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster Â· potential field</div>
+        <div class="evidence-kind">raster · potential field</div>
         <div class="evidence-name">Bouguer Gravity</div>
         <p class="evidence-desc">Regional gravity grid illuminates basement architecture, basin depth, and structural geometry. Gravity lows track deep basins (mature source kitchens); gradients localize buried faults.</p>
         <div class="evidence-format"><span class="fmt">GeoTIFF</span><span class="fmt">ZMAP</span></div>
@@ -657,7 +657,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
         </svg>
       </div>
       <div class="evidence-meta">
-        <div class="evidence-kind">raster Â· modeled</div>
+        <div class="evidence-kind">raster · modeled</div>
         <div class="evidence-name">Kitchen Proximity</div>
         <p class="evidence-desc">Euclidean or fairway-model distance from the mature source kitchen. Scored monotonic-decreasing: closer to the kitchen = higher charge probability. Structural grain controls migration directionality.</p>
         <div class="evidence-format"><span class="fmt">GeoTIFF</span><span class="fmt">ZMAP</span></div>
@@ -828,13 +828,13 @@ h2 em{font-style:italic;color:var(--petro-br)}
     </div>
     <div>
       <ul class="combination-list">
-        <li><div><div class="method-name">GEOMETRIC MEAN</div><div class="method-formula">P = âˆ páµ¢<sup>wáµ¢</sup> Â· floor 0.01</div></div>
+        <li><div><div class="method-name">GEOMETRIC MEAN</div><div class="method-formula">P = âˆ páµ¢<sup>wáµ¢</sup> · floor 0.01</div></div>
           <div class="method-desc"><strong>Petroleum default.</strong> Non-compensatory: if any element scores zero, the composite is near-zero. Weights control relative influence. Floor at 0.01 prevents exact-zero propagation from a single marginal element.</div></li>
         <li><div><div class="method-name">MULTIPLICATION</div><div class="method-formula">P = âˆ páµ¢</div></div>
           <div class="method-desc">Probabilistic AND. Assumes independence. <strong>Severely punishing</strong> â€” appropriate when elements are verifiably independent and the analyst wants the strictest possible risk assessment.</div></li>
         <li><div><div class="method-name">MINIMUM</div><div class="method-formula">P = min(pâ‚, pâ‚‚, â€¦ pâ‚™)</div></div>
           <div class="method-desc">Liebig limiting factor. Composite = weakest element. Useful when one element dominates risk (e.g., frontier source presence).</div></li>
-        <li><div><div class="method-name">OWA</div><div class="method-formula">P = Î£ wáµ¢ Â· p<sub>(i)</sub></div></div>
+        <li><div><div class="method-name">OWA</div><div class="method-formula">P = Î£ wáµ¢ · p<sub>(i)</sub></div></div>
           <div class="method-desc">Ordered weighted average with adjustable AND-OR continuum. ORness = 0 is pure AND; ORness = 1 is pure OR. For sensitivity exploration.</div></li>
         <li><div><div class="method-name">WEIGHTS OF EVIDENCE</div><div class="method-formula">log(P/1âˆ’P) = Î£ Wáµ¢âº</div></div>
           <div class="method-desc">Bayesian posterior on log-odds scale, calibrated from <strong>known discoveries and dry holes</strong>. The gold standard when training data exists.</div></li>
@@ -866,12 +866,12 @@ h2 em{font-style:italic;color:var(--petro-br)}
         <div class="conf-panel"><div class="conf-panel-title">Prospectivity</div>
           <svg viewBox="0 0 200 150"><defs><radialGradient id="pf" cx="50%" cy="45%" r="38%"><stop offset="0%" stop-color="#fde725"/><stop offset="35%" stop-color="#5ec962"/><stop offset="70%" stop-color="#21918c"/><stop offset="100%" stop-color="#3b528b"/></radialGradient></defs>
             <rect width="200" height="150" fill="#440154"/><rect width="200" height="150" fill="url(#pf)" opacity=".9"/></svg>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">viridis Â· [0â€“1]</div></div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">viridis · [0â€“1]</div></div>
         <div class="conf-panel"><div class="conf-panel-title">Confidence (KDE)</div>
           <svg viewBox="0 0 200 150"><defs><radialGradient id="pk" cx="45%" cy="50%" r="28%"><stop offset="0%" stop-color="#fff" stop-opacity=".85"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="pk2" cx="70%" cy="35%" r="18%"><stop offset="0%" stop-color="#fff" stop-opacity=".65"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
             <rect width="200" height="150" fill="#0c1824"/><rect width="200" height="150" fill="url(#pk)"/><rect width="200" height="150" fill="url(#pk2)"/>
             <g fill="#d4a84b"><circle cx="90" cy="75" r="1.8"/><circle cx="75" cy="85" r="1.8"/><circle cx="100" cy="65" r="1.8"/><circle cx="140" cy="52" r="1.5"/><circle cx="85" cy="62" r="1.5"/></g></svg>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">grayscale Â· well density</div></div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-faint);margin-top:6px">grayscale · well density</div></div>
         <div class="conf-panel"><div class="conf-panel-title">Alpha-Weighted</div>
           <svg viewBox="0 0 200 150"><defs><radialGradient id="pw" cx="50%" cy="45%" r="38%"><stop offset="0%" stop-color="#fde725"/><stop offset="35%" stop-color="#5ec962"/><stop offset="70%" stop-color="#21918c"/><stop offset="100%" stop-color="#3b528b"/></radialGradient><radialGradient id="pa" cx="45%" cy="50%" r="32%"><stop offset="0%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".88"/></radialGradient></defs>
             <rect width="200" height="150" fill="#0c1824"/><rect width="200" height="150" fill="url(#pw)" opacity=".9"/><rect width="200" height="150" fill="url(#pa)"/></svg>
@@ -909,7 +909,7 @@ h2 em{font-style:italic;color:var(--petro-br)}
       <div style="margin-top:10px">Play Fairway Analysis approach</div>
       <div>as established by USGS, AAPG, and</div>
       <div>industry best practice since the 1990s.</div>
-      <span>Basin evaluation workflow Â· Illustrative</span>
+      <span>Basin evaluation workflow · Illustrative</span>
     </div>
   </div>
   <div class="case-viz-container">
@@ -933,17 +933,17 @@ h2 em{font-style:italic;color:var(--petro-br)}
         <!-- grid -->
         <g stroke="#2a3a4a" stroke-width=".3" opacity=".4"><line x1="140" y1="40" x2="140" y2="440"/><line x1="280" y1="40" x2="280" y2="440"/><line x1="420" y1="40" x2="420" y2="440"/><line x1="60" y1="140" x2="500" y2="140"/><line x1="60" y1="280" x2="500" y2="280"/></g>
         <!-- prospect labels -->
-        <g transform="translate(240,200)"><circle r="5" fill="none" stroke="#fff" stroke-width="1.3"/><line x1="5" y1="-5" x2="50" y2="-40" stroke="#fff" stroke-width=".8"/><text x="54" y="-44" font-family="IBM Plex Mono" font-size="9" fill="#fff">PROSPECT ALPHA</text><text x="54" y="-33" font-family="IBM Plex Mono" font-size="8" fill="#fde725">CCRS 0.76 Â· high conf.</text></g>
-        <g transform="translate(340,280)"><circle r="4" fill="none" stroke="#5ec962" stroke-width="1"/><line x1="4" y1="4" x2="25" y2="25" stroke="#5ec962" stroke-width=".8"/><text x="28" y="28" font-family="IBM Plex Mono" font-size="9" fill="#5ec962">LEAD BETA</text><text x="28" y="38" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">CCRS 0.52 Â· mod. conf.</text></g>
-        <g transform="translate(190,330)"><circle r="3" fill="none" stroke="#21918c" stroke-width="1"/><line x1="-3" y1="3" x2="-20" y2="15" stroke="#21918c" stroke-width=".8"/><text x="-22" y="28" font-family="IBM Plex Mono" font-size="9" fill="#21918c" text-anchor="end">LEAD GAMMA</text><text x="-22" y="18" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4" text-anchor="end">CCRS 0.41 Â· low conf.</text></g>
-        <g transform="translate(40,30)"><text font-family="IBM Plex Mono" font-size="10" fill="#f0cc7a" letter-spacing=".08em">FRONTIER BASIN Â· CCRS</text><text y="12" font-family="IBM Plex Mono" font-size="8" fill="#4a6a8a">EPSG:32637 Â· WGM Â· background=0.5</text></g>
+        <g transform="translate(240,200)"><circle r="5" fill="none" stroke="#fff" stroke-width="1.3"/><line x1="5" y1="-5" x2="50" y2="-40" stroke="#fff" stroke-width=".8"/><text x="54" y="-44" font-family="IBM Plex Mono" font-size="9" fill="#fff">PROSPECT ALPHA</text><text x="54" y="-33" font-family="IBM Plex Mono" font-size="8" fill="#fde725">CCRS 0.76 · high conf.</text></g>
+        <g transform="translate(340,280)"><circle r="4" fill="none" stroke="#5ec962" stroke-width="1"/><line x1="4" y1="4" x2="25" y2="25" stroke="#5ec962" stroke-width=".8"/><text x="28" y="28" font-family="IBM Plex Mono" font-size="9" fill="#5ec962">LEAD BETA</text><text x="28" y="38" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">CCRS 0.52 · mod. conf.</text></g>
+        <g transform="translate(190,330)"><circle r="3" fill="none" stroke="#21918c" stroke-width="1"/><line x1="-3" y1="3" x2="-20" y2="15" stroke="#21918c" stroke-width=".8"/><text x="-22" y="28" font-family="IBM Plex Mono" font-size="9" fill="#21918c" text-anchor="end">LEAD GAMMA</text><text x="-22" y="18" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4" text-anchor="end">CCRS 0.41 · low conf.</text></g>
+        <g transform="translate(40,30)"><text font-family="IBM Plex Mono" font-size="10" fill="#f0cc7a" letter-spacing=".08em">FRONTIER BASIN · CCRS</text><text y="12" font-family="IBM Plex Mono" font-size="8" fill="#4a6a8a">EPSG:32637 · WGM · background=0.5</text></g>
         <g transform="translate(500,80)"><path d="M0 -18 L-6 8 L0 2 L6 8 Z" fill="#c8d4e0"/><text x="0" y="22" font-family="IBM Plex Mono" font-size="8" fill="#c8d4e0" text-anchor="middle">N</text></g>
         <g transform="translate(40,450)"><rect width="480" height="6" fill="url(#vircase)"/><text x="0" y="-2" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">0.0</text><text x="480" y="-2" text-anchor="end" font-family="IBM Plex Mono" font-size="8" fill="#8aa0b4">1.0 prospectivity</text></g>
       </svg>
       <div class="case-caption">Composite prospectivity surface from a five-element PFA. Prospect Alpha occupies the convergence of all five favorable elements. Illustrative â€” methodology-demonstration data.</div>
     </div>
     <div class="case-table">
-      <div class="case-table-title">Scenario Manifest Â· 14 Layers Â· 5 Elements</div>
+      <div class="case-table-title">Scenario Manifest · 14 Layers · 5 Elements</div>
       <div class="case-row element" style="border-left:3px solid var(--el-res)"><span class="layer-name">Reservoir</span><span class="layer-weight" style="color:var(--el-res)">w = 0.25</span></div>
       <div class="case-row"><span class="layer-name">GDE map (res. presence)</span><span class="layer-weight">0.40</span></div>
       <div class="case-row"><span class="layer-name">Porosity (log-derived)</span><span class="layer-weight">0.35</span></div>
@@ -974,15 +974,15 @@ h2 em{font-style:italic;color:var(--petro-br)}
   <div class="eyebrow"><span class="num">07</span> Technical Specifications</div>
   <h2>Desktop. Offline. <em>Your basin model stays on your machine.</em></h2>
   <div class="specs-wrap">
-    <div class="specs-row"><div class="specs-label">Platform</div><div class="specs-value"><strong>Java 21 Â· JavaFX 25</strong> Â· Windows, macOS, Linux. No cloud, no telemetry.</div></div>
-    <div class="specs-row"><div class="specs-label">Spatial Engine</div><div class="specs-value"><strong>GeoTools 34.2</strong> Â· GridCoverage2D Â· StreamingRenderer Â· SLD Â· 6,000+ EPSG CRS Â· on-the-fly reprojection.</div></div>
-    <div class="specs-row"><div class="specs-label">Database</div><div class="specs-value"><strong>H2 2.x + H2GIS</strong> Â· single-file <code style="color:var(--petro-br)">.pfa</code> project Â· 317 attribute library entries across 5 tables (GDE 74, Lithology 81, Structure 64, Alteration 52, Hydrogeology 46) Â· 49 scoring contexts.</div></div>
+    <div class="specs-row"><div class="specs-label">Platform</div><div class="specs-value"><strong>Java 21 · JavaFX 25</strong> · Windows, macOS, Linux. No cloud, no telemetry.</div></div>
+    <div class="specs-row"><div class="specs-label">Spatial Engine</div><div class="specs-value"><strong>GeoTools 34.2</strong> · GridCoverage2D · StreamingRenderer · SLD · 6,000+ EPSG CRS · on-the-fly reprojection.</div></div>
+    <div class="specs-row"><div class="specs-label">Database</div><div class="specs-value"><strong>H2 2.x + H2GIS</strong> · single-file <code style="color:var(--petro-br)">.pfa</code> project · 317 attribute library entries across 5 tables (GDE 74, Lithology 81, Structure 64, Alteration 52, Hydrogeology 46) · 49 scoring contexts.</div></div>
     <div class="specs-row"><div class="specs-label">Hierarchy</div><div class="specs-value">4-level: Play â†’ Element â†’ Component â†’ Proxy. Standard 5-element template + custom elements. Multiple named plays per project. Up to 50 scenarios with A/B comparison.</div></div>
     <div class="specs-row"><div class="specs-label">Scoring</div><div class="specs-value"><strong>5 continuous functions</strong> (monotonic, bell, sigmoid, piecewise-linear, Gaussian) + <strong>categorical lookup</strong> from 5 attribute libraries. GDE Library auto-populates reservoir, source, seal scores. All mappings per-scenario editable with override audit.</div></div>
-    <div class="specs-row"><div class="specs-label">Interpolation</div><div class="specs-value">Gaussian decay Â· IDW Â· ordinary kriging Â· thin-plate spline Â· minimum curvature Â· anisotropy (azimuth + ratio).</div></div>
-    <div class="specs-row"><div class="specs-label">Combination</div><div class="specs-value">Weighted geometric mean (default) Â· multiplication Â· minimum Â· OWA Â· weights-of-evidence. At every hierarchy level independently.</div></div>
-    <div class="specs-row"><div class="specs-label">Confidence</div><div class="specs-value">KDE (Sheatherâ€“Jones) Â· kriging variance Â· weight-perturbation Monte Carlo Â· rank-stability reporting.</div></div>
-    <div class="specs-row"><div class="specs-label">Import</div><div class="specs-value"><strong>Vector:</strong> Shapefile, GeoJSON, KML Â· <strong>Raster:</strong> GeoTIFF, ZMap+, ASCII, Surfer Â· <strong>Well:</strong> LAS 2.0/3.0, CSV Â· <strong>Tabular:</strong> CSV, TSV, Excel.</div></div>
+    <div class="specs-row"><div class="specs-label">Interpolation</div><div class="specs-value">Gaussian decay · IDW · ordinary kriging · thin-plate spline · minimum curvature · anisotropy (azimuth + ratio).</div></div>
+    <div class="specs-row"><div class="specs-label">Combination</div><div class="specs-value">Weighted geometric mean (default) · multiplication · minimum · OWA · weights-of-evidence. At every hierarchy level independently.</div></div>
+    <div class="specs-row"><div class="specs-label">Confidence</div><div class="specs-value">KDE (Sheatherâ€“Jones) · kriging variance · weight-perturbation Monte Carlo · rank-stability reporting.</div></div>
+    <div class="specs-row"><div class="specs-label">Import</div><div class="specs-value"><strong>Vector:</strong> Shapefile, GeoJSON, KML · <strong>Raster:</strong> GeoTIFF, ZMap+, ASCII, Surfer · <strong>Well:</strong> LAS 2.0/3.0, CSV · <strong>Tabular:</strong> CSV, TSV, Excel.</div></div>
     <div class="specs-row"><div class="specs-label">Audit</div><div class="specs-value">Full provenance: every scoring function, decay parameter, weight, and combination method serialized to H2 database as JSON. Export to DOCX or Markdown for peer review.</div></div>
   </div>
 </section>
@@ -1002,14 +1002,14 @@ h2 em{font-style:italic;color:var(--petro-br)}
     </a>
     <a href="#" class="btn-secondary">Download data sheet</a>
   </div>
-  <div class="cta-note">Basin evaluation Â· New ventures Â· Portfolio ranking</div>
+  <div class="cta-note">Basin evaluation · New ventures · Portfolio ranking</div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div><div class="foot-title">Technical</div><ul><li><a href="#specs">Specifications</a></li><li><a href="#">Data model</a></li><li><a href="#">Scoring engine</a></li><li><a href="#">API reference</a></li></ul></div>
   <div><div class="foot-title">Resources</div><ul><li><a href="#">Documentation</a></li><li><a href="#">Case studies</a></li><li><a href="#">Release notes</a></li><li><a href="#">Contact</a></li></ul></div>
-  <div class="foot-copy"><div>Â© 2026 Meridian Geoscience Ltd</div><div>v0.1.0-dev Â· Petroleum Domain Module</div></div>
+  <div class="foot-copy"><div>Â© 2026 Meridian Geoscience Ltd</div><div>v0.1.0-dev · Petroleum Domain Module</div></div>
 </footer>
 
 <script>
