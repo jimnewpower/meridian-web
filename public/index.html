@@ -184,7 +184,7 @@ dialog.coming-soon p{font-size:14px;color:var(--text-dim);line-height:1.7;margin
     <li><a href="#crs">Coordinate Systems</a></li>
     <li><a href="#principles">Why Meridian</a></li>
   </ul>
-  <button class="nav-cta" data-download>Download</button>
+  <button class="nav-cta" data-modal="download">Download</button>
 </nav>
 
 <!-- ═══════ HERO ═══════ -->
@@ -367,10 +367,10 @@ dialog.coming-soon p{font-size:14px;color:var(--text-dim);line-height:1.7;margin
     Start with the base. Add domains when you need them.
   </p>
   <div class="cta-row">
-    <a href="#" class="btn-primary" data-download>Download Meridian
+    <a href="#" class="btn-primary" data-modal="download">Download Meridian
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v8M2 6l4 4 4-4" stroke="currentColor" stroke-width="1.3"/></svg>
     </a>
-    <a href="#" class="btn-secondary">View documentation</a>
+    <a href="#" class="btn-secondary" data-modal="docs">View documentation</a>
   </div>
   <div class="cta-note">Windows · macOS · Linux · Java runtime bundled</div>
 </section>
@@ -405,10 +405,10 @@ dialog.coming-soon p{font-size:14px;color:var(--text-dim);line-height:1.7;margin
   <div>
     <div class="foot-title">Resources</div>
     <ul>
-      <li><a href="#">Documentation</a></li>
-      <li><a href="#">Release notes</a></li>
-      <li><a href="#">Support</a></li>
-      <li><a href="#">Contact</a></li>
+      <li><a href="#" data-modal="docs">Documentation</a></li>
+      <li><a href="#" data-modal="releases">Release notes</a></li>
+      <li><a href="#" data-modal="support">Support</a></li>
+      <li><a href="#" data-modal="contact">Contact</a></li>
     </ul>
   </div>
   <div class="foot-copy">
@@ -417,16 +417,13 @@ dialog.coming-soon p{font-size:14px;color:var(--text-dim);line-height:1.7;margin
   </div>
 </footer>
 
-<!-- ═══════ COMING SOON MODAL ═══════ -->
-<dialog class="coming-soon" id="coming-soon">
-  <div class="modal-tag">Coming soon</div>
-  <h3>Downloads aren't live yet.</h3>
-  <p>
-    Meridian GIS is being prepared for release. Installers for Windows, macOS,
-    and Linux will be available here soon.
-  </p>
+<!-- ═══════ SITE MODAL ═══════ -->
+<dialog class="coming-soon" id="site-modal">
+  <div class="modal-tag" id="site-modal-tag">Coming soon</div>
+  <h3 id="site-modal-title"></h3>
+  <p id="site-modal-body"></p>
   <div class="modal-actions">
-    <button class="btn-primary" id="coming-soon-close">Got it</button>
+    <button class="btn-primary" id="site-modal-close">Got it</button>
   </div>
 </dialog>
 
@@ -438,12 +435,52 @@ document.querySelectorAll('section, .feature-media, .principle').forEach(el => {
   el.classList.add('reveal'); io.observe(el);
 });
 
-const comingSoon = document.getElementById('coming-soon');
-document.querySelectorAll('[data-download]').forEach(el => {
-  el.addEventListener('click', e => { e.preventDefault(); comingSoon.showModal(); });
+const MODAL_CONTENT = {
+  download: {
+    tag: 'Coming soon',
+    title: "Downloads aren't live yet.",
+    body: 'Meridian GIS is being prepared for release. Installers for Windows, macOS, and Linux will be available here soon.'
+  },
+  docs: {
+    tag: 'Coming soon',
+    title: 'Documentation is on the way.',
+    body: 'The user guide and reference are being written alongside the 1.0 release and will be published here.'
+  },
+  releases: {
+    tag: 'Coming soon',
+    title: 'No releases yet.',
+    body: 'Release notes will appear here once the first public build of Meridian GIS ships.'
+  },
+  support: {
+    tag: 'Coming soon',
+    title: "Support isn't open yet.",
+    body: 'The support portal launches with the 1.0 release. Early-access questions are welcome through the contact channel.'
+  },
+  contact: {
+    tag: 'Get in touch',
+    title: 'Contact options are coming.',
+    body: 'A contact form is on its way. Check back soon — we want to hear how you plan to use Meridian.'
+  }
+};
+
+const siteModal = document.getElementById('site-modal');
+const modalTag = document.getElementById('site-modal-tag');
+const modalTitle = document.getElementById('site-modal-title');
+const modalBody = document.getElementById('site-modal-body');
+
+document.querySelectorAll('[data-modal]').forEach(el => {
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    const content = MODAL_CONTENT[el.dataset.modal];
+    if (!content) return;
+    modalTag.textContent = content.tag;
+    modalTitle.textContent = content.title;
+    modalBody.textContent = content.body;
+    siteModal.showModal();
+  });
 });
-document.getElementById('coming-soon-close').addEventListener('click', () => comingSoon.close());
-comingSoon.addEventListener('click', e => { if (e.target === comingSoon) comingSoon.close(); });
+document.getElementById('site-modal-close').addEventListener('click', () => siteModal.close());
+siteModal.addEventListener('click', e => { if (e.target === siteModal) siteModal.close(); });
 </script>
 </body>
 </html>
